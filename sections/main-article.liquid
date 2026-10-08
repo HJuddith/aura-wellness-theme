@@ -1,0 +1,32 @@
+{% render 'dev-style', section: section %}
+<article class="article color-{{ section.settings.color_scheme }} section-pad {% render 'dev-classes', section: section %}">
+  <div class="page-width page--narrow">
+    <h1>{{ article.title }}</h1>
+    <p class="muted small"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d/%m/%Y' }}</time>{% if article.author != blank %} · {{ article.author }}{% endif %}</p>
+    {%- if article.image -%}{{ article.image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '600,900,1200', sizes: '(min-width: 990px) 800px, 100vw', alt: article.image.alt | default: article.title }}{%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+    <a class="link-arrow" href="{{ blog.url }}">{{ 'general.back_to' | t: title: blog.title }}</a>
+  </div>
+</article>
+{% schema %}
+{ "name": "Article", "settings": [
+  { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" },
+  {"type": "header", "content": "Mode Développeur"},
+    {"type": "checkbox", "id": "dev_mode", "label": "Activer le mode développeur", "info": "Expose bordures, couleur de texte, ID HTML, classes CSS, marges et paddings.", "default": false},
+    {"type": "range", "id": "dev_border_top", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure haut", "default": 0},
+    {"type": "range", "id": "dev_border_right", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure droite", "default": 0},
+    {"type": "range", "id": "dev_border_bottom", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure bas", "default": 0},
+    {"type": "range", "id": "dev_border_left", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure gauche", "default": 0},
+    {"type": "color", "id": "dev_border_color", "label": "Couleur de bordure"},
+    {"type": "color", "id": "dev_text_color", "label": "Couleur de texte (indépendante du schéma)"},
+    {"type": "text", "id": "dev_html_id", "label": "ID HTML (ancre)", "info": "Lien : #votre-id"},
+    {"type": "text", "id": "dev_css_classes", "label": "Classes CSS personnalisées"},
+    {"type": "range", "id": "dev_margin_top", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge haut", "default": 0},
+    {"type": "range", "id": "dev_margin_right", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge droite", "default": 0},
+    {"type": "range", "id": "dev_margin_bottom", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge bas", "default": 0},
+    {"type": "range", "id": "dev_margin_left", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge gauche", "default": 0},
+    {"type": "range", "id": "dev_padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding haut", "default": 0},
+    {"type": "range", "id": "dev_padding_right", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding droite", "default": 0},
+    {"type": "range", "id": "dev_padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bas", "default": 0},
+    {"type": "range", "id": "dev_padding_left", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding gauche", "default": 0} ] }
+{% endschema %}

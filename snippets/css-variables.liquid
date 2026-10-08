@@ -1,0 +1,92 @@
+{%- comment -%}
+  DESIGN TOKENS — toutes les variables CSS du thème.
+  Inclut : couleurs (schémas), typographies, espacements, focus AAA,
+  bascule visiteur (data-vs) entre palettes et surcharges par marché.
+{%- endcomment -%}
+{%- assign country = localization.country.iso_code -%}
+<style>
+  {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+  {{ settings.type_body_font | font_face: font_display: 'swap' }}
+  {%- for i in (1..3) -%}
+    {%- assign ck = 'market_' | append: i | append: '_codes' -%}
+    {%- assign codes = settings[ck] | upcase | remove: ' ' | split: ',' -%}
+    {%- if codes contains country -%}
+      {%- assign ok = 'market_' | append: i | append: '_override_fonts' -%}
+      {%- assign hk = 'market_' | append: i | append: '_heading_font' -%}
+      {%- assign bk = 'market_' | append: i | append: '_body_font' -%}
+      {%- if settings[ok] %}{{ settings[hk] | font_face: font_display: 'swap' }}{{ settings[bk] | font_face: font_display: 'swap' }}{% endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  :root {
+    --font-heading: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    --font-heading-weight: {{ settings.type_heading_font.weight }};
+    --font-body: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    --font-body-size: {{ settings.type_body_size }}px;
+    --heading-scale: {{ settings.type_heading_scale | divided_by: 100.0 }};
+    --heading-transform: {% if settings.heading_uppercase %}uppercase{% else %}none{% endif %};
+    --letter-spacing-heading: {{ settings.heading_letter_spacing | divided_by: 100.0 }}em;
+
+    --page-width: {{ settings.page_width }}px;
+    --gutter: {{ settings.gutter }}px;
+    --space-section: {{ settings.section_spacing }}px;
+    --space-section-mobile: {{ settings.section_spacing | times: 0.6 | round }}px;
+    --radius: {{ settings.radius }}px;
+    --btn-radius: {{ settings.button_radius }}px;
+    --btn-transform: {% if settings.button_uppercase %}uppercase{% else %}none{% endif %};
+    --btn-weight: {{ settings.button_weight }};
+    --header-h: 72px;
+
+    --focus-color: {{ settings.focus_color }};
+    --focus-width: {{ settings.focus_width }}px;
+    --touch-target: 44px;
+    --transition: {{ settings.animation_speed }}ms ease;
+  }
+
+  {%- comment -%} Un bloc de variables par schéma de couleurs (classe .color-scheme-N) {%- endcomment -%}
+  {%- for scheme in settings.color_schemes -%}
+    {%- assign s = scheme.settings -%}
+    .color-{{ scheme.id }}{
+      --color-bg: {{ s.background }};
+      --color-text: {{ s.text }};
+      --color-muted: {{ s.muted }};
+      --color-border: {{ s.border }};
+      --color-accent: {{ s.accent }};
+      --color-button: {{ s.button }};
+      --color-button-label: {{ s.button_label }};
+      background-color: var(--color-bg);
+      color: var(--color-text);
+    }
+    {%- comment -%} Bascule visiteur : le sélecteur du header pose data-vs sur <html> {%- endcomment -%}
+    html[data-vs="{{ scheme.id }}"] [class*="color-scheme-"],
+    html[data-vs="{{ scheme.id }}"] body{
+      --color-bg: {{ s.background }};--color-text: {{ s.text }};--color-muted: {{ s.muted }};
+      --color-border: {{ s.border }};--color-accent: {{ s.accent }};
+      --color-button: {{ s.button }};--color-button-label: {{ s.button_label }};
+      background-color: var(--color-bg);color: var(--color-text);
+    }
+  {%- endfor -%}
+
+  {%- comment -%} Surcharges par marché (couleur d'accent + polices) {%- endcomment -%}
+  {%- for i in (1..3) -%}
+    {%- assign ck = 'market_' | append: i | append: '_codes' -%}
+    {%- assign codes = settings[ck] | upcase | remove: ' ' | split: ',' -%}
+    {%- if codes contains country -%}
+      {%- assign ak = 'market_' | append: i | append: '_accent' -%}
+      {%- assign ok = 'market_' | append: i | append: '_override_fonts' -%}
+      {%- assign hk = 'market_' | append: i | append: '_heading_font' -%}
+      {%- assign bk = 'market_' | append: i | append: '_body_font' -%}
+      :root,[class*="color-scheme-"]{
+        {%- if settings[ak] != blank %}--color-accent: {{ settings[ak] }};{% endif -%}
+        {%- if settings[ok] %}--font-heading: {{ settings[hk].family }}, {{ settings[hk].fallback_families }};{% endif -%}
+        {%- if settings[ok] %}--font-body: {{ settings[bk].family }}, {{ settings[bk].fallback_families }};{% endif -%}
+      }
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- unless settings.enable_animations %}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  {%- endunless %}
+</style>
+<link rel="preload" as="font" type="font/woff2" href="{{ settings.type_body_font | font_url }}" crossorigin>

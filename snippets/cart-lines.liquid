@@ -1,0 +1,21 @@
+{%- comment -%} Lignes du panier (drawer + page panier). Le JS gère +/-/supprimer via data-attributes. {%- endcomment -%}
+<ul class="cart-lines" role="list">
+{%- for item in cart.items -%}
+  <li class="cart-line" data-key="{{ item.key }}">
+    <a href="{{ item.url }}" class="cart-line__img">
+      {%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100,200', sizes: '100px', alt: item.image.alt | default: item.product.title }}{%- endif -%}
+    </a>
+    <div class="cart-line__info">
+      <a href="{{ item.url }}" class="cart-line__title">{{ item.product.title }}</a>
+      {%- unless item.product.has_only_default_variant -%}<p class="cart-line__variant">{{ item.variant.title }}</p>{%- endunless -%}
+      <p class="cart-line__price">{{ item.final_line_price | money }}</p>
+      <div class="qty" role="group" aria-label="{{ 'cart.quantity' | t }}">
+        <button type="button" class="qty__btn" data-qty="-1" data-key="{{ item.key }}" aria-label="{{ 'cart.decrease' | t }}">{% render 'icon', name: 'minus', size: 16 %}</button>
+        <input class="qty__input" type="number" min="0" value="{{ item.quantity }}" data-key="{{ item.key }}" aria-label="{{ 'cart.quantity' | t }}" inputmode="numeric">
+        <button type="button" class="qty__btn" data-qty="1" data-key="{{ item.key }}" aria-label="{{ 'cart.increase' | t }}">{% render 'icon', name: 'plus', size: 16 %}</button>
+      </div>
+    </div>
+    <button type="button" class="icon-btn" data-remove="{{ item.key }}" aria-label="{{ 'cart.remove' | t: title: item.product.title }}">{% render 'icon', name: 'close', size: 18 %}</button>
+  </li>
+{%- endfor -%}
+</ul>

@@ -1,0 +1,41 @@
+{%- comment -%}
+  Carte produit réutilisable.
+  Paramètres : product, badge_text, badge_bg, badge_color, eager (bool), sizes
+  - lazy loading par défaut, 2e image au survol (désactivée si reduce-motion)
+  - badges : custom (Best Seller…), promo, épuisé ; swatches couleur (options "Color/Couleur")
+{%- endcomment -%}
+{%- assign loading = 'lazy' -%}
+{%- if eager %}{% assign loading = 'eager' %}{% endif -%}
+{%- assign main_alt = product.featured_media.alt | default: product.title -%}
+<article class="product-card" data-product-card data-available="{{ product.available }}" data-price="{{ product.price }}" data-type="{{ product.type | escape }}">
+  <a href="{{ product.url }}" class="product-card__media" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 640 | image_tag: loading: loading, widths: '240,360,480,640', sizes: sizes | default: '(min-width: 990px) 25vw, 50vw', alt: main_alt, class: 'product-card__img' }}
+      {%- assign second = product.media[1] -%}
+      {%- if second and second.media_type == 'image' -%}
+        {{ second | image_url: width: 640 | image_tag: loading: 'lazy', widths: '240,360,480,640', sizes: sizes | default: '(min-width: 990px) 25vw, 50vw', alt: '', class: 'product-card__img product-card__img--alt' }}
+      {%- endif -%}
+    {%- else -%}
+      <div class="placeholder" role="img" aria-label="{{ product.title | escape }}"></div>
+    {%- endif -%}
+  </a>
+  <div class="product-card__badges">
+    {%- unless product.available %}<span class="badge badge--soldout">{{ 'products.sold_out' | t }}</span>{% endunless -%}
+    {%- if product.available and product.compare_at_price > product.price %}<span class="badge badge--promo">{{ 'products.sale' | t }}</span>{% endif -%}
+    {%- if badge_text != blank %}<span class="badge" style="{% if badge_bg != blank %}background:{{ badge_bg }};{% endif %}{% if badge_color != blank %}color:{{ badge_color }};{% endif %}">{{ badge_text }}</span>{% endif -%}
+  </div>
+  <div class="product-card__info">
+    <h3 class="product-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {% render 'price', product: product %}
+    {%- for option in product.options_with_values -%}
+      {%- assign oname = option.name | downcase -%}
+      {%- if oname == 'color' or oname == 'couleur' or oname == 'colour' -%}
+        <ul class="swatches" aria-label="{{ option.name | escape }}">
+          {%- for value in option.values limit: 6 -%}
+            {%- if value.swatch.color -%}<li class="swatch" style="background:{{ value.swatch.color }}" title="{{ value | escape }}"><span class="visually-hidden">{{ value }}</span></li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</article>

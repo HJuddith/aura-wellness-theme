@@ -1,0 +1,18 @@
+{%- comment -%}
+  MODE DÉVELOPPEUR — applique bordures par côté, couleur de texte indépendante,
+  marges/paddings par côté. Actif uniquement si section.settings.dev_mode = true.
+  Usage : {% render 'dev-style', section: section %}
+{%- endcomment -%}
+{%- if section.settings.dev_mode -%}
+  {%- assign s = section.settings -%}
+  <style>
+    #shopify-section-{{ section.id }}{
+      border-style:solid;border-color:{{ s.dev_border_color | default: 'currentColor' }};
+      border-width:{{ s.dev_border_top }}px {{ s.dev_border_right }}px {{ s.dev_border_bottom }}px {{ s.dev_border_left }}px;
+      margin:{{ s.dev_margin_top }}px {{ s.dev_margin_right }}px {{ s.dev_margin_bottom }}px {{ s.dev_margin_left }}px;
+      padding:{{ s.dev_padding_top }}px {{ s.dev_padding_right }}px {{ s.dev_padding_bottom }}px {{ s.dev_padding_left }}px;
+      {%- if s.dev_text_color != blank %}--color-text:{{ s.dev_text_color }};--color-muted:{{ s.dev_text_color }};color:{{ s.dev_text_color }};{% endif -%}
+    }
+  </style>
+  {%- if s.dev_html_id != blank -%}<a id="{{ s.dev_html_id | handleize }}" class="dev-anchor" tabindex="-1" aria-hidden="true"></a>{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,38 @@
+# ─── Fichiers OS ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── VS Code ───────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+
+# ─── Agents IA ─────────────────────────────────────────────
+.claude/
+CLAUDE.md
+AGENTS.md
+.cursor/
+.aider*
+
+# ─── CLI Shopify ───────────────────────────────────────────
+.shopify/
+*.shopify-cli.log
+
+# ─── Archives ──────────────────────────────────────────────
+*.zip
+*.bak
+_archive-*/
+
+# ─── Node ──────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# ─── Variables d'environnement ─────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─── Divers ────────────────────────────────────────────────
+*.log
+.tmp/

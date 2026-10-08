@@ -1,0 +1,3 @@
+{%- comment -%} Étoiles accessibles. Usage : {% render 'stars', rating: 4.5 %} {%- endcomment -%}
+{%- assign pct = rating | times: 20 | at_most: 100 -%}
+<span class="stars" role="img" aria-label="{{ 'reviews.rating_label' | t: rating: rating }}" style="--r:{{ pct }}%"></span>

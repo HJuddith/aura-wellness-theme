@@ -1,0 +1,41 @@
+{%- comment -%} Recommandations produits (API native, rendu via Section Rendering). {%- endcomment -%}
+{% render 'dev-style', section: section %}
+<section class="recs color-{{ section.settings.color_scheme }} section-pad {% render 'dev-classes', section: section %}" data-recs data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="page-width">
+      <h2>{{ section.settings.heading }}</h2>
+      <ul class="product-list product-list--carousel" role="list" style="--cols:4;--cols-m:2">
+        {%- for p in recommendations.products -%}<li>{% render 'product-card', product: p %}</li>{%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Product recommendations",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Vous aimerez aussi" },
+    { "type": "range", "id": "limit", "min": 2, "max": 10, "step": 1, "label": "Nombre de produits", "default": 4 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" },
+    {"type": "header", "content": "Mode Développeur"},
+    {"type": "checkbox", "id": "dev_mode", "label": "Activer le mode développeur", "info": "Expose bordures, couleur de texte, ID HTML, classes CSS, marges et paddings.", "default": false},
+    {"type": "range", "id": "dev_border_top", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure haut", "default": 0},
+    {"type": "range", "id": "dev_border_right", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure droite", "default": 0},
+    {"type": "range", "id": "dev_border_bottom", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure bas", "default": 0},
+    {"type": "range", "id": "dev_border_left", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure gauche", "default": 0},
+    {"type": "color", "id": "dev_border_color", "label": "Couleur de bordure"},
+    {"type": "color", "id": "dev_text_color", "label": "Couleur de texte (indépendante du schéma)"},
+    {"type": "text", "id": "dev_html_id", "label": "ID HTML (ancre)", "info": "Lien : #votre-id"},
+    {"type": "text", "id": "dev_css_classes", "label": "Classes CSS personnalisées"},
+    {"type": "range", "id": "dev_margin_top", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge haut", "default": 0},
+    {"type": "range", "id": "dev_margin_right", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge droite", "default": 0},
+    {"type": "range", "id": "dev_margin_bottom", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge bas", "default": 0},
+    {"type": "range", "id": "dev_margin_left", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge gauche", "default": 0},
+    {"type": "range", "id": "dev_padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding haut", "default": 0},
+    {"type": "range", "id": "dev_padding_right", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding droite", "default": 0},
+    {"type": "range", "id": "dev_padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bas", "default": 0},
+    {"type": "range", "id": "dev_padding_left", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding gauche", "default": 0}
+  ]
+}
+{% endschema %}

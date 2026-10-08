@@ -1,0 +1,8 @@
+{%- comment -%}
+  Bloc complet de réassurance (page produit, panier, footer).
+  Paramètres : kinds (ex. 'secure,shipping,returns,refund,support')
+{%- endcomment -%}
+{%- assign list = kinds | default: 'secure,shipping,returns,refund,support' | split: ',' -%}
+<ul class="trust-badges" role="list">
+  {%- for k in list -%}{% render 'trust-badge', kind: k %}{%- endfor -%}
+</ul>

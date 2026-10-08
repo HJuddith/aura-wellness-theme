@@ -1,0 +1,37 @@
+{%- comment -%}
+  UN badge de réassurance. Paramètre : kind = secure | shipping | returns | refund | support
+  Les valeurs (seuil livraison, jours de retour, horaires) viennent des réglages du thème.
+{%- endcomment -%}
+{%- liquid
+  case kind
+    when 'secure'
+      assign ic = 'shield'
+      assign title = 'trust.secure_payment' | t
+    when 'shipping'
+      assign ic = 'truck'
+      if settings.free_shipping_threshold > 0
+        assign amount = settings.free_shipping_threshold | times: 100 | money_without_trailing_zeros
+        assign title = 'trust.free_shipping_over' | t: amount: amount
+      else
+        assign title = 'trust.free_shipping' | t
+      endif
+    when 'returns'
+      assign ic = 'return'
+      assign title = 'trust.returns' | t: days: settings.return_days
+    when 'refund'
+      assign ic = 'refund'
+      assign title = 'trust.money_back' | t
+    when 'support'
+      assign ic = 'support'
+      assign title = 'trust.support' | t
+  endcase
+-%}
+<li class="trust-item">
+  <span class="trust-item__icon">{% render 'icon', name: ic, size: 28 %}</span>
+  <span class="trust-item__text">{{ title }}</span>
+  {%- if kind == 'secure' and show_payment_icons != false -%}
+    <span class="trust-item__pay" aria-hidden="true">
+      {%- for type in shop.enabled_payment_types limit: 4 -%}{{ type | payment_type_svg_tag: class: 'payment-icon' }}{%- endfor -%}
+    </span>
+  {%- endif -%}
+</li>

@@ -1,0 +1,338 @@
+{
+  "current": {
+    "default_scheme": "scheme-1",
+    "type_heading_font": "playfair_display_n4",
+    "type_body_font": "inter_n4",
+    "type_body_size": 16,
+    "type_heading_scale": 105,
+    "heading_uppercase": false,
+    "heading_letter_spacing": 0,
+    "page_width": 1400,
+    "gutter": 20,
+    "section_spacing": 104,
+    "radius": 10,
+    "button_radius": 999,
+    "button_uppercase": false,
+    "button_weight": "500",
+    "focus_color": "#0B3D91",
+    "focus_width": 3,
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#FBF4EA",
+          "text": "#2A1D12",
+          "muted": "#5C4A3A",
+          "border": "#D9C7A8",
+          "accent": "#6B4700",
+          "button": "#2A1D12",
+          "button_label": "#FBF4EA"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#F6F7F2",
+          "text": "#1F2A22",
+          "muted": "#44504A",
+          "border": "#C9D3C2",
+          "accent": "#365443",
+          "button": "#365443",
+          "button_label": "#FFFFFF"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#FFFFFF",
+          "text": "#000000",
+          "muted": "#3D3D3D",
+          "border": "#D0D0D0",
+          "accent": "#333333",
+          "button": "#000000",
+          "button_label": "#FFFFFF"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#F3E9E0",
+          "text": "#3B241A",
+          "muted": "#5A4136",
+          "border": "#D8C4B4",
+          "accent": "#7A3216",
+          "button": "#7A3216",
+          "button_label": "#FFFFFF"
+        }
+      }
+    },
+    "enable_animations": true,
+    "auto_reduce_motion": true,
+    "animation_speed": 250,
+    "js_budget_kb": 50,
+    "show_health_widget": true,
+    "free_shipping_threshold": 60,
+    "return_days": 30,
+    "cart_type": "drawer",
+    "market_1_codes": "FR",
+    "market_1_message": "Livraison offerte en France dès 60 €",
+    "market_2_codes": "BE,LU,NL,DE",
+    "market_2_message": "Free shipping in the EU",
+    "market_3_codes": "CA,US",
+    "market_3_message": "Free shipping over $90"
+  },
+  "presets": {
+    "Radiant Beauty": {
+      "default_scheme": "scheme-1",
+      "type_heading_font": "playfair_display_n4",
+      "type_body_font": "inter_n4",
+      "type_body_size": 16,
+      "type_heading_scale": 105,
+      "heading_uppercase": false,
+      "heading_letter_spacing": 0,
+      "page_width": 1400,
+      "gutter": 20,
+      "section_spacing": 104,
+      "radius": 10,
+      "button_radius": 999,
+      "button_uppercase": false,
+      "button_weight": "500",
+      "focus_color": "#0B3D91",
+      "focus_width": 3,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FBF4EA",
+            "text": "#2A1D12",
+            "muted": "#5C4A3A",
+            "border": "#D9C7A8",
+            "accent": "#6B4700",
+            "button": "#2A1D12",
+            "button_label": "#FBF4EA"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F6F7F2",
+            "text": "#1F2A22",
+            "muted": "#44504A",
+            "border": "#C9D3C2",
+            "accent": "#365443",
+            "button": "#365443",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#000000",
+            "muted": "#3D3D3D",
+            "border": "#D0D0D0",
+            "accent": "#333333",
+            "button": "#000000",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#F3E9E0",
+            "text": "#3B241A",
+            "muted": "#5A4136",
+            "border": "#D8C4B4",
+            "accent": "#7A3216",
+            "button": "#7A3216",
+            "button_label": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "Clean Wellness": {
+      "default_scheme": "scheme-2",
+      "type_heading_font": "lora_n4",
+      "type_body_font": "assistant_n4",
+      "type_body_size": 16,
+      "type_heading_scale": 100,
+      "heading_uppercase": false,
+      "heading_letter_spacing": 0,
+      "page_width": 1360,
+      "gutter": 24,
+      "section_spacing": 120,
+      "radius": 6,
+      "button_radius": 6,
+      "button_uppercase": false,
+      "button_weight": "500",
+      "focus_color": "#0B3D91",
+      "focus_width": 3,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FBF4EA",
+            "text": "#2A1D12",
+            "muted": "#5C4A3A",
+            "border": "#D9C7A8",
+            "accent": "#6B4700",
+            "button": "#2A1D12",
+            "button_label": "#FBF4EA"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F6F7F2",
+            "text": "#1F2A22",
+            "muted": "#44504A",
+            "border": "#C9D3C2",
+            "accent": "#365443",
+            "button": "#365443",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#000000",
+            "muted": "#3D3D3D",
+            "border": "#D0D0D0",
+            "accent": "#333333",
+            "button": "#000000",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#F3E9E0",
+            "text": "#3B241A",
+            "muted": "#5A4136",
+            "border": "#D8C4B4",
+            "accent": "#7A3216",
+            "button": "#7A3216",
+            "button_label": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "Bold Grooming": {
+      "default_scheme": "scheme-3",
+      "type_heading_font": "inter_n7",
+      "type_body_font": "inter_n4",
+      "type_body_size": 16,
+      "type_heading_scale": 110,
+      "heading_uppercase": true,
+      "heading_letter_spacing": 2,
+      "page_width": 1480,
+      "gutter": 20,
+      "section_spacing": 88,
+      "radius": 0,
+      "button_radius": 0,
+      "button_uppercase": true,
+      "button_weight": "700",
+      "focus_color": "#B00020",
+      "focus_width": 4,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FBF4EA",
+            "text": "#2A1D12",
+            "muted": "#5C4A3A",
+            "border": "#D9C7A8",
+            "accent": "#6B4700",
+            "button": "#2A1D12",
+            "button_label": "#FBF4EA"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F6F7F2",
+            "text": "#1F2A22",
+            "muted": "#44504A",
+            "border": "#C9D3C2",
+            "accent": "#365443",
+            "button": "#365443",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#000000",
+            "muted": "#3D3D3D",
+            "border": "#D0D0D0",
+            "accent": "#333333",
+            "button": "#000000",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#F3E9E0",
+            "text": "#3B241A",
+            "muted": "#5A4136",
+            "border": "#D8C4B4",
+            "accent": "#7A3216",
+            "button": "#7A3216",
+            "button_label": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "Spa Serenity": {
+      "default_scheme": "scheme-4",
+      "type_heading_font": "lora_n4",
+      "type_body_font": "assistant_n4",
+      "type_body_size": 17,
+      "type_heading_scale": 100,
+      "heading_uppercase": false,
+      "heading_letter_spacing": 1,
+      "page_width": 1320,
+      "gutter": 24,
+      "section_spacing": 128,
+      "radius": 16,
+      "button_radius": 24,
+      "button_uppercase": false,
+      "button_weight": "500",
+      "focus_color": "#0B3D91",
+      "focus_width": 3,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FBF4EA",
+            "text": "#2A1D12",
+            "muted": "#5C4A3A",
+            "border": "#D9C7A8",
+            "accent": "#6B4700",
+            "button": "#2A1D12",
+            "button_label": "#FBF4EA"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F6F7F2",
+            "text": "#1F2A22",
+            "muted": "#44504A",
+            "border": "#C9D3C2",
+            "accent": "#365443",
+            "button": "#365443",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#000000",
+            "muted": "#3D3D3D",
+            "border": "#D0D0D0",
+            "accent": "#333333",
+            "button": "#000000",
+            "button_label": "#FFFFFF"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#F3E9E0",
+            "text": "#3B241A",
+            "muted": "#5A4136",
+            "border": "#D8C4B4",
+            "accent": "#7A3216",
+            "button": "#7A3216",
+            "button_label": "#FFFFFF"
+          }
+        }
+      }
+    }
+  }
+}

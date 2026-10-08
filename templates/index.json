@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "hero": { "type": "image-banner", "settings": { "heading": "Votre rituel bien-être", "button_label": "Découvrir", "button_link": "shopify://collections/all" } },
+    "best_sellers": { "type": "best-sellers" },
+    "story": { "type": "scrolling-cards", "blocks": {
+      "c1": { "type": "card", "settings": { "heading": "Ingrédients naturels", "text": "<p>Des formules propres, respectueuses de la peau.</p>" } },
+      "c2": { "type": "card", "settings": { "heading": "Pour toutes et tous", "text": "<p>Des soins unisexes, efficaces et sensoriels.</p>" } },
+      "c3": { "type": "card", "settings": { "heading": "Rituels simples", "text": "<p>Trois gestes, dix minutes, un vrai moment pour soi.</p>" } }
+    }, "block_order": ["c1", "c2", "c3"] },
+    "market": { "type": "market-content", "blocks": { "m1": { "type": "message", "settings": { "countries": "FR", "heading": "Livraison offerte en France", "text": "<p>Dès 60 € d'achat.</p>" } }, "m2": { "type": "message", "settings": { "countries": "BE,NL,DE,ES,IT", "heading": "Free shipping in EU", "text": "<p>On orders over €90.</p>" } } }, "block_order": ["m1", "m2"] },
+    "trust": { "type": "trust-badges", "blocks": { "b1": { "type": "badge", "settings": { "kind": "secure" } }, "b2": { "type": "badge", "settings": { "kind": "shipping" } }, "b3": { "type": "badge", "settings": { "kind": "returns" } }, "b4": { "type": "badge", "settings": { "kind": "refund" } }, "b5": { "type": "badge", "settings": { "kind": "support" } } }, "block_order": ["b1", "b2", "b3", "b4", "b5"] },
+    "newsletter": { "type": "newsletter" }
+  },
+  "order": ["hero", "best_sellers", "story", "market", "trust", "newsletter"]
+}

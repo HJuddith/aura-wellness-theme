@@ -1,0 +1,78 @@
+{%- comment -%}
+  Aura Wellness — sections/best-sellers.liquid
+  Source : collection choisie par le marchand. Si vide : collection "best-sellers" puis "all".
+  IMPORTANT : l'ordre vient du tri de la collection → régler le tri "Meilleures ventes" dans
+  Admin > Produits > Collections (Liquid ne peut pas re-trier une collection par ventes).
+  Layout : grille ou carrousel (scroll-snap, swipe natif, sans flèches).
+{%- endcomment -%}
+{% render 'dev-style', section: section %}
+{%- liquid
+  assign coll = section.settings.collection
+  if coll == blank
+    assign coll = collections['best-sellers']
+  endif
+  if coll == blank or coll.empty?
+    assign coll = collections['all']
+  endif
+-%}
+<section class="best-sellers color-{{ section.settings.color_scheme }} section-pad {% render 'dev-classes', section: section %}" aria-labelledby="bs-{{ section.id }}">
+  <div class="page-width">
+    <div class="section-head">
+      <h2 id="bs-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.show_view_all %}<a class="link-arrow" href="{{ coll.url }}">{{ 'sections.view_all' | t }}</a>{% endif -%}
+    </div>
+    <ul class="product-list product-list--{{ section.settings.layout }}" role="list"
+        style="--cols:{{ section.settings.columns_desktop }};--cols-m:{{ section.settings.columns_mobile }}">
+      {%- for product in coll.products limit: section.settings.products_to_show -%}
+        <li>{% render 'product-card',
+              product: product,
+              badge_text: section.settings.badge_text,
+              badge_bg: section.settings.badge_bg,
+              badge_color: section.settings.badge_color,
+              eager: forloop.first %}</li>
+      {%- else -%}
+        <li class="muted">{{ 'sections.no_products' | t }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Best Sellers",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Nos best sellers" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Triez-la par « Meilleures ventes » dans l'admin." },
+    { "type": "range", "id": "products_to_show", "min": 2, "max": 12, "step": 1, "label": "Produits affichés", "default": 8 },
+    { "type": "select", "id": "layout", "label": "Mise en page", "options": [{ "value": "grid", "label": "Grille" }, { "value": "carousel", "label": "Carrousel" }], "default": "carousel" },
+    { "type": "range", "id": "columns_desktop", "min": 2, "max": 5, "step": 1, "label": "Colonnes (bureau)", "default": 4 },
+    { "type": "select", "id": "columns_mobile", "label": "Colonnes (mobile)", "options": [{ "value": "1", "label": "1" }, { "value": "2", "label": "2" }], "default": "2" },
+    { "type": "checkbox", "id": "show_view_all", "label": "Lien « Tout voir »", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" },
+    { "type": "header", "content": "Badge Best Seller" },
+    { "type": "text", "id": "badge_text", "label": "Texte", "default": "Best Seller" },
+    { "type": "color", "id": "badge_bg", "label": "Fond du badge", "default": "#6B4700" },
+    { "type": "color", "id": "badge_color", "label": "Texte du badge", "default": "#FFFFFF" },
+    {"type": "header", "content": "Mode Développeur"},
+    {"type": "checkbox", "id": "dev_mode", "label": "Activer le mode développeur", "info": "Expose bordures, couleur de texte, ID HTML, classes CSS, marges et paddings.", "default": false},
+    {"type": "range", "id": "dev_border_top", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure haut", "default": 0},
+    {"type": "range", "id": "dev_border_right", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure droite", "default": 0},
+    {"type": "range", "id": "dev_border_bottom", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure bas", "default": 0},
+    {"type": "range", "id": "dev_border_left", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure gauche", "default": 0},
+    {"type": "color", "id": "dev_border_color", "label": "Couleur de bordure"},
+    {"type": "color", "id": "dev_text_color", "label": "Couleur de texte (indépendante du schéma)"},
+    {"type": "text", "id": "dev_html_id", "label": "ID HTML (ancre)", "info": "Lien : #votre-id"},
+    {"type": "text", "id": "dev_css_classes", "label": "Classes CSS personnalisées"},
+    {"type": "range", "id": "dev_margin_top", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge haut", "default": 0},
+    {"type": "range", "id": "dev_margin_right", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge droite", "default": 0},
+    {"type": "range", "id": "dev_margin_bottom", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge bas", "default": 0},
+    {"type": "range", "id": "dev_margin_left", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge gauche", "default": 0},
+    {"type": "range", "id": "dev_padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding haut", "default": 0},
+    {"type": "range", "id": "dev_padding_right", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding droite", "default": 0},
+    {"type": "range", "id": "dev_padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bas", "default": 0},
+    {"type": "range", "id": "dev_padding_left", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding gauche", "default": 0}
+  ],
+  "presets": [ { "name": "Best Sellers" } ]
+}
+{% endschema %}

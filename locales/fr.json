@@ -1,0 +1,189 @@
+{
+  "general_comment": "Aura Wellness — Français",
+  "accessibility": {
+    "skip_to_content": "Aller au contenu",
+    "skip_to_footer": "Aller au pied de page"
+  },
+  "general": {
+    "close": "Fermer",
+    "loading": "Chargement…",
+    "language": "Langue",
+    "country": "Pays / devise",
+    "update": "Mettre à jour",
+    "new_tab": "s'ouvre dans un nouvel onglet",
+    "pagination": "Pagination",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{ page }}",
+    "page_of": "Page {{ current }} sur {{ pages }}",
+    "tagged": "Étiquette « {{ tags }} »",
+    "back_to": "Retour à {{ title }}",
+    "404_title": "Page introuvable",
+    "404_text": "La page que vous cherchez n'existe pas."
+  },
+  "navigation": {
+    "brand": "Marque",
+    "catalog": "Catalogue",
+    "contact": "Contact",
+    "reviews": "Avis",
+    "journal": "Journal",
+    "claims": "Réclamations"
+  },
+  "header": {
+    "menu": "Menu",
+    "search": "Rechercher",
+    "search_placeholder": "Rechercher un produit, une collection…",
+    "account": "Mon compte",
+    "cart": "Panier",
+    "color_scheme": "Palette de couleurs",
+    "main_navigation": "Navigation principale",
+    "open_submenu": "Ouvrir le sous-menu : {{ title }}",
+    "view_all": "Tout voir",
+    "announcement": "Annonce"
+  },
+  "schemes": {
+    "scheme_1": "Beauty",
+    "scheme_2": "Wellness",
+    "scheme_3": "Clean",
+    "scheme_4": "Spa"
+  },
+  "search": {
+    "title": "Recherche",
+    "all": "Tous",
+    "recent": "Recherches récentes",
+    "clear_history": "Effacer l'historique",
+    "products": "Produits",
+    "collections": "Collections",
+    "filter_category": "Catégorie",
+    "filter_price": "Prix",
+    "under": "Moins de {{ amount }}",
+    "in_stock_only": "En stock uniquement",
+    "no_results_short": "Aucun résultat",
+    "results_count": {
+      "one": "{{ count }} résultat pour « {{ terms }} »",
+      "other": "{{ count }} résultats pour « {{ terms }} »"
+    }
+  },
+  "products": {
+    "add_to_cart": "Ajouter au panier",
+    "sold_out": "Épuisé",
+    "sale": "Promo",
+    "from": "À partir de",
+    "regular_price": "Prix habituel"
+  },
+  "cart": {
+    "title": "Panier",
+    "empty": "Votre panier est vide.",
+    "continue": "Continuer vos achats",
+    "checkout": "Commander",
+    "view_cart": "Voir le panier",
+    "subtotal": "Sous-total",
+    "taxes_note": "Taxes et frais de livraison calculés à l'étape suivante.",
+    "quantity": "Quantité",
+    "decrease": "Diminuer la quantité",
+    "increase": "Augmenter la quantité",
+    "remove": "Retirer {{ title }}",
+    "note": "Note de commande",
+    "added": "Ajouté au panier",
+    "error": "Une erreur est survenue. Veuillez réessayer.",
+    "items_count": "{{ n }} article(s) dans votre panier",
+    "free_shipping_remaining": "Plus que {{ amount }} pour la livraison offerte",
+    "free_shipping_reached": "Livraison offerte !"
+  },
+  "collection": {
+    "filters": "Filtres",
+    "apply": "Appliquer",
+    "clear_all": "Tout effacer",
+    "sort_by": "Trier par",
+    "empty": "Aucun produit ne correspond à votre sélection.",
+    "remove_filter": "Retirer le filtre",
+    "price_from": "De",
+    "price_to": "À",
+    "list_title": "Collections",
+    "products_count": {
+      "one": "{{ count }} produit",
+      "other": "{{ count }} produits"
+    }
+  },
+  "sections": {
+    "view_all": "Tout voir",
+    "no_products": "Aucun produit à afficher pour le moment."
+  },
+  "reviews": {
+    "rating_label": "Noté {{ rating }} sur 5",
+    "count": {
+      "one": "{{ count }} avis",
+      "other": "{{ count }} avis"
+    },
+    "filters": "Filtres des avis",
+    "filter_rating": "Note",
+    "filter_type": "Type de produit",
+    "filter_date": "Date",
+    "stars_and_up": "{{ n }} étoiles et plus",
+    "any_time": "Toutes dates",
+    "last_30": "30 derniers jours",
+    "last_90": "90 derniers jours",
+    "last_year": "Dernière année",
+    "load_more": "Voir plus d'avis",
+    "showing": "{{ shown }} avis affichés sur {{ total }}",
+    "no_match": "Aucun avis ne correspond à ces filtres.",
+    "none": "Aucun avis pour le moment.",
+    "verified": "Achat vérifié"
+  },
+  "trust": {
+    "label": "Nos engagements",
+    "secure_payment": "Paiement sécurisé",
+    "free_shipping": "Livraison offerte",
+    "free_shipping_over": "Livraison offerte dès {{ amount }}",
+    "returns": "Retours sous {{ days }} jours",
+    "money_back": "Satisfait ou remboursé",
+    "support": "Service client 7j/7"
+  },
+  "footer": {
+    "claims_title": "Réclamations",
+    "claims_button": "Faire une réclamation",
+    "newsletter_title": "Newsletter",
+    "payment_methods": "Moyens de paiement",
+    "copyright": "Tous droits réservés © {{ year }} {{ shop }}"
+  },
+  "newsletter": {
+    "email": "Adresse e-mail",
+    "subscribe": "S'inscrire",
+    "success": "Merci pour votre inscription !"
+  },
+  "customer": {
+    "account": "Mon compte",
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "create_account": "Créer un compte",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "confirm_password": "Confirmer le mot de passe",
+    "first_name": "Prénom",
+    "last_name": "Nom",
+    "orders": "Commandes",
+    "no_orders": "Vous n'avez pas encore passé de commande.",
+    "order": "Commande {{ name }}",
+    "date": "Date",
+    "total": "Total",
+    "addresses": "Adresses",
+    "back": "Retour au compte",
+    "reset_password": "Réinitialiser le mot de passe",
+    "activate": "Activer le compte"
+  },
+  "gift_card": {
+    "title": "Votre carte cadeau",
+    "use": "Utiliser ma carte",
+    "expires": "Expire le {{ date }}"
+  },
+  "health": {
+    "title": "Santé du thème",
+    "score": "Score de performance estimé (pas Lighthouse)",
+    "sections": "Sections utilisées :",
+    "alert_scripts": "Cette page charge {{ n }} script(s) d'apps tierces. Désactivez les apps inutiles.",
+    "alert_images": "{{ n }} image(s) ne sont pas en lazy-loading.",
+    "alert_alt": "{{ n }} image(s) sans attribut alt.",
+    "all_good": "Aucun problème détecté sur cette page.",
+    "tips": "Conseil : compressez les images et retirez les apps inutiles."
+  }
+}

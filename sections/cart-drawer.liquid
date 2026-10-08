@@ -1,0 +1,37 @@
+{%- comment -%}
+  Aura Wellness — Cart drawer (rechargé via Section Rendering API : /?sections=cart-drawer).
+  Région ARIA dynamique : role=dialog + aria-live pour les changements.
+{%- endcomment -%}
+<div id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+  <div class="cart-drawer__overlay" data-close-cart></div>
+  <div class="cart-drawer__panel color-{{ section.settings.color_scheme }}" id="cart-drawer-inner">
+    <div class="cart-drawer__head">
+      <h2 id="cart-drawer-title">{{ 'cart.title' | t }} <span class="cart-drawer__count">({{ cart.item_count }})</span></h2>
+      <button class="icon-btn" type="button" data-close-cart>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
+    </div>
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-drawer__empty"><p>{{ 'cart.empty' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></div>
+    {%- else -%}
+      <div class="cart-drawer__body" aria-live="polite">
+        {% render 'free-shipping-bar' %}
+        {% render 'cart-lines' %}
+      </div>
+      <form class="cart-drawer__foot" action="{{ routes.cart_url }}" method="post">
+        <p class="cart-total"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></p>
+        <p class="muted small">{{ 'cart.taxes_note' | t }}</p>
+        <button class="btn btn--block" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+        <a class="btn btn--outline btn--block" href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }}</a>
+        {% render 'trust-badges', kinds: 'secure,returns' %}
+      </form>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,106 @@
+{%- comment -%}
+  Aura Wellness — sections/scrolling-cards.liquid
+  Deux modes : "fixed_text" (texte fixe, cartes qui défilent) / "fixed_media" (image fixe, cartes qui défilent).
+  Effet : CSS pur (position: sticky) → 0 JS, fluide. 3 à 6 cartes.
+  Mobile : cartes empilées OU scroll horizontal (scroll-snap, swipe natif).
+  Chaque carte : image, vidéo, titre, texte, bouton + emplacement App Block.
+{%- endcomment -%}
+{% render 'dev-style', section: section %}
+{%- assign mode = section.settings.mode -%}
+<section class="scroll-cards scroll-cards--{{ mode }} color-{{ section.settings.color_scheme }} {% render 'dev-classes', section: section %}" data-mobile="{{ section.settings.mobile_layout }}" aria-labelledby="sc-{{ section.id }}">
+  <div class="page-width scroll-cards__grid">
+
+    <div class="scroll-cards__fixed">
+      {%- if mode == 'fixed_text' -%}
+        {%- if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{% endif -%}
+        <h2 id="sc-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank %}<div class="rte">{{ section.settings.text }}</div>{% endif -%}
+        {%- if section.settings.button_label != blank %}<a class="btn" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label }}</a>{% endif -%}
+      {%- else -%}
+        <h2 id="sc-{{ section.id }}" class="visually-hidden">{{ section.settings.heading }}</h2>
+        <div class="scroll-cards__media">
+          {%- if section.settings.fixed_video != blank -%}
+            {{ section.settings.fixed_video | video_tag: image_size: '1100x', loop: true, muted: true, autoplay: false, controls: true, preload: 'none' }}
+          {%- elsif section.settings.fixed_image != blank -%}
+            {{ section.settings.fixed_image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '550,800,1100', sizes: '(min-width: 990px) 50vw, 100vw', alt: section.settings.fixed_image.alt | default: section.settings.heading }}
+          {%- else -%}<div class="placeholder"></div>{%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="scroll-cards__list">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'card' -%}
+            <article class="scroll-card" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.video != blank -%}
+                <div class="scroll-card__media">{{ block.settings.video | video_tag: image_size: '800x', loop: true, muted: true, controls: true, preload: 'none' }}</div>
+              {%- elsif block.settings.image != blank -%}
+                <div class="scroll-card__media">{{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', sizes: '(min-width: 990px) 40vw, 85vw', alt: block.settings.image.alt | default: block.settings.heading }}</div>
+              {%- endif -%}
+              <div class="scroll-card__body">
+                {%- if block.settings.heading != blank %}<h3>{{ block.settings.heading }}</h3>{% endif -%}
+                {%- if block.settings.text != blank %}<div class="rte">{{ block.settings.text }}</div>{% endif -%}
+                {%- if block.settings.button_label != blank %}<a class="btn btn--outline btn--small" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label }}</a>{% endif -%}
+              </div>
+            </article>
+          {%- when '@app' -%}
+            <article class="scroll-card" style="--i:{{ forloop.index0 }}"><div class="scroll-card__body">{% render block %}</div></article>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Scrolling Cards",
+  "tag": "div",
+  "settings": [
+    { "type": "select", "id": "mode", "label": "Mode", "options": [
+      { "value": "fixed_text", "label": "Fixed Text Content (texte fixe)" },
+      { "value": "fixed_media", "label": "Fixed Media (image fixe)" } ], "default": "fixed_text" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" },
+    { "type": "select", "id": "mobile_layout", "label": "Mobile", "options": [
+      { "value": "stack", "label": "Cartes empilées" }, { "value": "horizontal", "label": "Scroll horizontal" } ], "default": "stack" },
+    { "type": "header", "content": "Contenu fixe" },
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre" },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Notre histoire" },
+    { "type": "richtext", "id": "text", "label": "Texte (mode texte fixe)", "default": "<p>Des soins pensés pour tous, formulés avec des ingrédients naturels.</p>" },
+    { "type": "text", "id": "button_label", "label": "Libellé du bouton" },
+    { "type": "url", "id": "button_link", "label": "Lien du bouton" },
+    { "type": "image_picker", "id": "fixed_image", "label": "Image fixe (mode média fixe)" },
+    { "type": "video", "id": "fixed_video", "label": "Vidéo fixe (prioritaire sur l'image)" },
+    {"type": "header", "content": "Mode Développeur"},
+    {"type": "checkbox", "id": "dev_mode", "label": "Activer le mode développeur", "info": "Expose bordures, couleur de texte, ID HTML, classes CSS, marges et paddings.", "default": false},
+    {"type": "range", "id": "dev_border_top", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure haut", "default": 0},
+    {"type": "range", "id": "dev_border_right", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure droite", "default": 0},
+    {"type": "range", "id": "dev_border_bottom", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure bas", "default": 0},
+    {"type": "range", "id": "dev_border_left", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure gauche", "default": 0},
+    {"type": "color", "id": "dev_border_color", "label": "Couleur de bordure"},
+    {"type": "color", "id": "dev_text_color", "label": "Couleur de texte (indépendante du schéma)"},
+    {"type": "text", "id": "dev_html_id", "label": "ID HTML (ancre)", "info": "Lien : #votre-id"},
+    {"type": "text", "id": "dev_css_classes", "label": "Classes CSS personnalisées"},
+    {"type": "range", "id": "dev_margin_top", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge haut", "default": 0},
+    {"type": "range", "id": "dev_margin_right", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge droite", "default": 0},
+    {"type": "range", "id": "dev_margin_bottom", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge bas", "default": 0},
+    {"type": "range", "id": "dev_margin_left", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge gauche", "default": 0},
+    {"type": "range", "id": "dev_padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding haut", "default": 0},
+    {"type": "range", "id": "dev_padding_right", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding droite", "default": 0},
+    {"type": "range", "id": "dev_padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bas", "default": 0},
+    {"type": "range", "id": "dev_padding_left", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding gauche", "default": 0}
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    { "type": "card", "name": "Carte", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "video", "id": "video", "label": "Vidéo" },
+      { "type": "text", "id": "heading", "label": "Titre", "default": "Titre de la carte" },
+      { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Décrivez cette étape.</p>" },
+      { "type": "text", "id": "button_label", "label": "Libellé du bouton" },
+      { "type": "url", "id": "button_link", "label": "Lien du bouton" } ] },
+    { "type": "@app" }
+  ],
+  "presets": [ { "name": "Scrolling Cards", "blocks": [ { "type": "card" }, { "type": "card" }, { "type": "card" } ] } ]
+}
+{% endschema %}

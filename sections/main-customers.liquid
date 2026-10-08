@@ -1,0 +1,90 @@
+{%- comment -%}
+  Pages comptes clients (login, register, account, order, addresses, reset, activate).
+  Le template Liquid appelant passe ?? : on affiche selon template.name.
+{%- endcomment -%}
+{% render 'dev-style', section: section %}
+<section class="customer color-{{ section.settings.color_scheme }} section-pad {% render 'dev-classes', section: section %}">
+  <div class="page-width page--narrow">
+  {%- case template.name -%}
+    {%- when 'customers/login' -%}
+      <h1>{{ 'customer.login' | t }}</h1>
+      {%- form 'customer_login', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}<p class="form-error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <div class="field"><label for="cl-email">{{ 'customer.email' | t }}</label><input id="cl-email" type="email" name="customer[email]" autocomplete="email" required></div>
+        <div class="field"><label for="cl-pass">{{ 'customer.password' | t }}</label><input id="cl-pass" type="password" name="customer[password]" autocomplete="current-password" required></div>
+        <button class="btn" type="submit">{{ 'customer.login' | t }}</button>
+      {%- endform -%}
+      <p><a href="{{ routes.account_register_url }}">{{ 'customer.create_account' | t }}</a></p>
+    {%- when 'customers/register' -%}
+      <h1>{{ 'customer.create_account' | t }}</h1>
+      {%- form 'create_customer', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}<p class="form-error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <div class="field"><label for="cr-first">{{ 'customer.first_name' | t }}</label><input id="cr-first" name="customer[first_name]" autocomplete="given-name"></div>
+        <div class="field"><label for="cr-last">{{ 'customer.last_name' | t }}</label><input id="cr-last" name="customer[last_name]" autocomplete="family-name"></div>
+        <div class="field"><label for="cr-email">{{ 'customer.email' | t }}</label><input id="cr-email" type="email" name="customer[email]" autocomplete="email" required></div>
+        <div class="field"><label for="cr-pass">{{ 'customer.password' | t }}</label><input id="cr-pass" type="password" name="customer[password]" autocomplete="new-password" required></div>
+        <button class="btn" type="submit">{{ 'customer.create_account' | t }}</button>
+      {%- endform -%}
+    {%- when 'customers/account' -%}
+      <h1>{{ 'customer.account' | t }}</h1>
+      <p><a href="{{ routes.account_logout_url }}">{{ 'customer.logout' | t }}</a> · <a href="{{ routes.account_addresses_url }}">{{ 'customer.addresses' | t }}</a></p>
+      <h2>{{ 'customer.orders' | t }}</h2>
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size > 0 -%}
+          <table class="table"><thead><tr><th>#</th><th>{{ 'customer.date' | t }}</th><th>{{ 'customer.total' | t }}</th></tr></thead><tbody>
+          {%- for order in customer.orders -%}<tr><td><a href="{{ order.customer_url }}">{{ order.name }}</a></td><td>{{ order.created_at | date: '%d/%m/%Y' }}</td><td>{{ order.total_price | money }}</td></tr>{%- endfor -%}
+          </tbody></table>
+        {%- else -%}<p>{{ 'customer.no_orders' | t }}</p>{%- endif -%}
+      {%- endpaginate -%}
+    {%- when 'customers/order' -%}
+      <h1>{{ 'customer.order' | t: name: order.name }}</h1>
+      <table class="table"><tbody>
+      {%- for line in order.line_items -%}<tr><td>{{ line.title }}</td><td>×{{ line.quantity }}</td><td>{{ line.final_line_price | money }}</td></tr>{%- endfor -%}
+      </tbody></table>
+      <p><strong>{{ 'customer.total' | t }}</strong> {{ order.total_price | money }}</p>
+      <a class="link-arrow" href="{{ routes.account_url }}">{{ 'customer.back' | t }}</a>
+    {%- when 'customers/addresses' -%}
+      <h1>{{ 'customer.addresses' | t }}</h1>
+      {%- for address in customer.addresses -%}<address>{{ address | format_address }}</address>{%- endfor -%}
+      <a class="link-arrow" href="{{ routes.account_url }}">{{ 'customer.back' | t }}</a>
+    {%- when 'customers/reset_password' -%}
+      <h1>{{ 'customer.reset_password' | t }}</h1>
+      {%- form 'reset_customer_password', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}<p class="form-error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <div class="field"><label for="rp-pass">{{ 'customer.password' | t }}</label><input id="rp-pass" type="password" name="customer[password]" autocomplete="new-password" required></div>
+        <div class="field"><label for="rp-pass2">{{ 'customer.confirm_password' | t }}</label><input id="rp-pass2" type="password" name="customer[password_confirmation]" autocomplete="new-password" required></div>
+        <button class="btn" type="submit">{{ 'customer.reset_password' | t }}</button>
+      {%- endform -%}
+    {%- when 'customers/activate_account' -%}
+      <h1>{{ 'customer.activate' | t }}</h1>
+      {%- form 'activate_customer_password', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}<p class="form-error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <div class="field"><label for="ac-pass">{{ 'customer.password' | t }}</label><input id="ac-pass" type="password" name="customer[password]" autocomplete="new-password" required></div>
+        <div class="field"><label for="ac-pass2">{{ 'customer.confirm_password' | t }}</label><input id="ac-pass2" type="password" name="customer[password_confirmation]" autocomplete="new-password" required></div>
+        <button class="btn" type="submit">{{ 'customer.activate' | t }}</button>
+      {%- endform -%}
+  {%- endcase -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Customer pages", "settings": [
+  { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" },
+  {"type": "header", "content": "Mode Développeur"},
+    {"type": "checkbox", "id": "dev_mode", "label": "Activer le mode développeur", "info": "Expose bordures, couleur de texte, ID HTML, classes CSS, marges et paddings.", "default": false},
+    {"type": "range", "id": "dev_border_top", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure haut", "default": 0},
+    {"type": "range", "id": "dev_border_right", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure droite", "default": 0},
+    {"type": "range", "id": "dev_border_bottom", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure bas", "default": 0},
+    {"type": "range", "id": "dev_border_left", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure gauche", "default": 0},
+    {"type": "color", "id": "dev_border_color", "label": "Couleur de bordure"},
+    {"type": "color", "id": "dev_text_color", "label": "Couleur de texte (indépendante du schéma)"},
+    {"type": "text", "id": "dev_html_id", "label": "ID HTML (ancre)", "info": "Lien : #votre-id"},
+    {"type": "text", "id": "dev_css_classes", "label": "Classes CSS personnalisées"},
+    {"type": "range", "id": "dev_margin_top", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge haut", "default": 0},
+    {"type": "range", "id": "dev_margin_right", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge droite", "default": 0},
+    {"type": "range", "id": "dev_margin_bottom", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge bas", "default": 0},
+    {"type": "range", "id": "dev_margin_left", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge gauche", "default": 0},
+    {"type": "range", "id": "dev_padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding haut", "default": 0},
+    {"type": "range", "id": "dev_padding_right", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding droite", "default": 0},
+    {"type": "range", "id": "dev_padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bas", "default": 0},
+    {"type": "range", "id": "dev_padding_left", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding gauche", "default": 0} ] }
+{% endschema %}
