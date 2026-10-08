@@ -1,5 +1,4 @@
 {
-  "general_comment": "Aura Wellness — English (default)",
   "accessibility": {
     "skip_to_content": "Skip to content",
     "skip_to_footer": "Skip to footer"
@@ -22,12 +21,11 @@
     "404_text": "The page you are looking for does not exist."
   },
   "navigation": {
-    "brand": "Brand",
-    "catalog": "Catalog",
-    "contact": "Contact",
-    "reviews": "Reviews",
+    "treatments": "Treatments",
+    "rituals": "Rituals",
+    "about": "About",
     "journal": "Journal",
-    "claims": "Claims"
+    "contact": "Contact"
   },
   "header": {
     "menu": "Menu",
@@ -106,8 +104,7 @@
     }
   },
   "sections": {
-    "view_all": "View all",
-    "no_products": "No products to display yet."
+    "view_all": "View all"
   },
   "reviews": {
     "rating_label": "Rated {{ rating }} out of 5",
@@ -137,7 +134,12 @@
     "free_shipping_over": "Free shipping over {{ amount }}",
     "returns": "{{ days }}-day returns",
     "money_back": "Satisfied or refunded",
-    "support": "Customer service 7/7"
+    "support": "Customer service 7/7",
+    "therapists": "Certified therapists",
+    "products": "Premium products",
+    "hygiene": "Hygiene guaranteed",
+    "booking": "Flexible booking",
+    "gift_cards": "Gift cards available"
   },
   "footer": {
     "claims_title": "Claims & complaints",
@@ -176,14 +178,17 @@
     "use": "Shop now",
     "expires": "Expires on {{ date }}"
   },
-  "health": {
-    "title": "Theme health",
-    "score": "Estimated performance score (not Lighthouse)",
-    "sections": "Sections used:",
-    "alert_scripts": "This page loads {{ n }} third-party app script(s). Consider disabling unused apps.",
-    "alert_images": "{{ n }} image(s) are not lazy-loaded.",
-    "alert_alt": "{{ n }} image(s) have no alt attribute.",
-    "all_good": "No issue detected on this page.",
-    "tips": "Tip: compress images and remove unused apps."
+  "date_formats": {
+    "date": "%m/%d/%Y"
+  },
+  "onboarding": {
+    "treatment_0": "Signature massage",
+    "treatment_1": "Facial ritual",
+    "treatment_2": "Body scrub",
+    "treatment_3": "Aromatherapy session"
+  },
+  "practitioners": {
+    "instagram": "{{ name }} on Instagram",
+    "book_with": "Book with {{ name }}"
   }
 }

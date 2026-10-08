@@ -4,10 +4,9 @@
   Ajout AJAX (drawer), STICKY ADD-TO-CART MOBILE (zone tactile ≥ 44px), badges de confiance,
   emplacement App Blocks. Variantes gérées sans dépendance (JSON inline + theme.js).
 {%- endcomment -%}
-{% render 'dev-style', section: section %}
 {%- assign current = product.selected_or_first_available_variant -%}
 {%- assign product_form_id = 'product-form-' | append: section.id -%}
-<section class="product color-{{ section.settings.color_scheme }} section-pad {% render 'dev-classes', section: section %}" data-product-section data-product-id="{{ product.id }}">
+<section class="product color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" data-product-section data-product-id="{{ product.id }}">
   <div class="page-width product__grid">
 
     <div class="product__media">
@@ -22,6 +21,8 @@
               {%- when 'model' -%}{{ media | model_viewer_tag }}
             {%- endcase -%}
           </li>
+        {%- else -%}
+          <li class="product__slide">{% render 'placeholder', type: 'product', index: 1, ratio: '4/5' %}</li>
         {%- endfor -%}
       </ul>
     </div>
@@ -62,7 +63,7 @@
         <p class="form-error" role="alert" data-product-error hidden></p>
       {%- endform -%}
 
-      {%- if section.settings.show_trust %}{% render 'trust-badges' %}{% endif -%}
+      {%- if section.settings.show_trust %}{% render 'trust-badges', kinds: 'secure,shipping,returns,refund,support' %}{% endif -%}
       {%- if product.description != blank %}<div class="rte product__desc">{{ product.description }}</div>{% endif -%}
       {%- for block in section.blocks -%}
         {%- if block.type == '@app' %}{% render block %}{% endif -%}
@@ -87,31 +88,84 @@
 
 {% schema %}
 {
-  "name": "Product",
+  "name": "t:sections.main_product.name",
   "tag": "div",
   "settings": [
-    { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" },
-    { "type": "checkbox", "id": "sticky_atc", "label": "Bouton d'ajout au panier collant (mobile)", "default": true },
-    { "type": "checkbox", "id": "show_trust", "label": "Badges de confiance", "default": true },
-    {"type": "header", "content": "Mode Développeur"},
-    {"type": "checkbox", "id": "dev_mode", "label": "Activer le mode développeur", "info": "Expose bordures, couleur de texte, ID HTML, classes CSS, marges et paddings.", "default": false},
-    {"type": "range", "id": "dev_border_top", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure haut", "default": 0},
-    {"type": "range", "id": "dev_border_right", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure droite", "default": 0},
-    {"type": "range", "id": "dev_border_bottom", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure bas", "default": 0},
-    {"type": "range", "id": "dev_border_left", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure gauche", "default": 0},
-    {"type": "color", "id": "dev_border_color", "label": "Couleur de bordure"},
-    {"type": "color", "id": "dev_text_color", "label": "Couleur de texte (indépendante du schéma)"},
-    {"type": "text", "id": "dev_html_id", "label": "ID HTML (ancre)", "info": "Lien : #votre-id"},
-    {"type": "text", "id": "dev_css_classes", "label": "Classes CSS personnalisées"},
-    {"type": "range", "id": "dev_margin_top", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge haut", "default": 0},
-    {"type": "range", "id": "dev_margin_right", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge droite", "default": 0},
-    {"type": "range", "id": "dev_margin_bottom", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge bas", "default": 0},
-    {"type": "range", "id": "dev_margin_left", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge gauche", "default": 0},
-    {"type": "range", "id": "dev_padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding haut", "default": 0},
-    {"type": "range", "id": "dev_padding_right", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding droite", "default": 0},
-    {"type": "range", "id": "dev_padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bas", "default": 0},
-    {"type": "range", "id": "dev_padding_left", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding gauche", "default": 0}
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_atc",
+      "label": "t:sections.main_product.settings.sticky_atc.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust",
+      "label": "t:sections.all.show_trust.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ],
+      "default": "normal"
+    }
   ],
-  "blocks": [ { "type": "@app" } ]
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
 }
 {% endschema %}

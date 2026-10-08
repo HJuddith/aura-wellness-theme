@@ -8,7 +8,7 @@
     "theme_support_url": "https://example.com/aura-wellness/support"
   },
   {
-    "name": "Couleurs",
+    "name": "t:settings_schema.colors.name",
     "settings": [
       {
         "type": "color_scheme_group",
@@ -17,50 +17,56 @@
           {
             "type": "color",
             "id": "background",
-            "label": "Fond",
+            "label": "t:settings_schema.colors.settings.color_schemes.background.label",
             "default": "#FBF4EA"
           },
           {
             "type": "color",
             "id": "text",
-            "label": "Texte",
+            "label": "t:settings_schema.colors.settings.color_schemes.text.label",
             "default": "#2A1D12"
           },
           {
             "type": "color",
             "id": "muted",
-            "label": "Texte secondaire",
+            "label": "t:settings_schema.colors.settings.color_schemes.muted.label",
             "default": "#5C4A3A"
           },
           {
             "type": "color",
             "id": "border",
-            "label": "Bordures",
+            "label": "t:settings_schema.colors.settings.color_schemes.border.label",
             "default": "#D9C7A8"
           },
           {
             "type": "color",
             "id": "accent",
-            "label": "Accent",
+            "label": "t:settings_schema.colors.settings.color_schemes.accent.label",
             "default": "#6B4700"
           },
           {
             "type": "color",
             "id": "button",
-            "label": "Bouton",
+            "label": "t:settings_schema.colors.settings.color_schemes.button.label",
             "default": "#2A1D12"
           },
           {
             "type": "color",
             "id": "button_label",
-            "label": "Texte du bouton",
+            "label": "t:settings_schema.colors.settings.color_schemes.button_label.label",
             "default": "#FBF4EA"
+          },
+          {
+            "type": "color_background",
+            "id": "background_gradient",
+            "label": "t:settings_schema.colors.settings.color_schemes.background_gradient.label"
           }
         ],
         "role": {
           "text": "text",
           "background": {
-            "solid": "background"
+            "solid": "background",
+            "gradient": "background_gradient"
           },
           "links": "accent",
           "icons": "text",
@@ -75,24 +81,24 @@
       {
         "type": "color_scheme",
         "id": "default_scheme",
-        "label": "Schéma par défaut du site",
+        "label": "t:settings_schema.colors.settings.default_scheme.label",
         "default": "scheme-1"
       }
     ]
   },
   {
-    "name": "Typographie",
+    "name": "t:settings_schema.typography.name",
     "settings": [
       {
         "type": "font_picker",
         "id": "type_heading_font",
-        "label": "Police des titres",
+        "label": "t:settings_schema.typography.settings.type_heading_font.label",
         "default": "playfair_display_n4"
       },
       {
         "type": "font_picker",
         "id": "type_body_font",
-        "label": "Police du texte",
+        "label": "t:settings_schema.typography.settings.type_body_font.label",
         "default": "inter_n4"
       },
       {
@@ -101,7 +107,7 @@
         "min": 14,
         "max": 20,
         "step": 1,
-        "label": "Taille du texte",
+        "label": "t:settings_schema.typography.settings.type_body_size.label",
         "default": 16,
         "unit": "px"
       },
@@ -111,14 +117,14 @@
         "min": 80,
         "max": 150,
         "step": 5,
-        "label": "Échelle des titres",
+        "label": "t:settings_schema.typography.settings.type_heading_scale.label",
         "default": 100,
         "unit": "%"
       },
       {
         "type": "checkbox",
         "id": "heading_uppercase",
-        "label": "Titres en majuscules",
+        "label": "t:settings_schema.typography.settings.heading_uppercase.label",
         "default": false
       },
       {
@@ -127,14 +133,15 @@
         "min": 0,
         "max": 10,
         "step": 1,
-        "label": "Espacement des lettres (titres)",
+        "label": "t:settings_schema.typography.settings.heading_letter_spacing.label",
+        "info": "t:settings_schema.typography.settings.heading_letter_spacing.info",
         "default": 0,
-        "unit": "/100em"
+        "unit": "em"
       }
     ]
   },
   {
-    "name": "Mise en page",
+    "name": "t:settings_schema.layout.name",
     "settings": [
       {
         "type": "range",
@@ -142,7 +149,7 @@
         "min": 1000,
         "max": 1800,
         "step": 20,
-        "label": "Largeur de page",
+        "label": "t:settings_schema.layout.settings.page_width.label",
         "default": 1400,
         "unit": "px"
       },
@@ -152,7 +159,7 @@
         "min": 12,
         "max": 48,
         "step": 4,
-        "label": "Marges latérales",
+        "label": "t:settings_schema.layout.settings.gutter.label",
         "default": 20,
         "unit": "px"
       },
@@ -162,7 +169,7 @@
         "min": 24,
         "max": 160,
         "step": 8,
-        "label": "Espacement vertical des sections",
+        "label": "t:settings_schema.layout.settings.section_spacing.label",
         "default": 96,
         "unit": "px"
       },
@@ -172,14 +179,14 @@
         "min": 0,
         "max": 24,
         "step": 2,
-        "label": "Arrondi des cartes et champs",
+        "label": "t:settings_schema.layout.settings.radius.label",
         "default": 8,
         "unit": "px"
       }
     ]
   },
   {
-    "name": "Boutons",
+    "name": "t:settings_schema.buttons.name",
     "settings": [
       {
         "type": "range",
@@ -187,36 +194,36 @@
         "min": 0,
         "max": 40,
         "step": 2,
-        "label": "Arrondi des boutons",
+        "label": "t:settings_schema.buttons.settings.button_radius.label",
         "default": 4,
         "unit": "px"
       },
       {
         "type": "checkbox",
         "id": "button_uppercase",
-        "label": "Texte en majuscules",
+        "label": "t:settings_schema.buttons.settings.button_uppercase.label",
         "default": false
       },
       {
         "type": "select",
         "id": "button_weight",
-        "label": "Graisse",
+        "label": "t:settings_schema.buttons.settings.button_weight.label",
         "options": [
           {
             "value": "400",
-            "label": "Normal"
+            "label": "t:settings_schema.buttons.settings.button_weight.options.400"
           },
           {
             "value": "500",
-            "label": "Moyen"
+            "label": "t:settings_schema.buttons.settings.button_weight.options.500"
           },
           {
             "value": "600",
-            "label": "Semi-gras"
+            "label": "t:settings_schema.buttons.settings.button_weight.options.600"
           },
           {
             "value": "700",
-            "label": "Gras"
+            "label": "t:settings_schema.buttons.settings.button_weight.options.700"
           }
         ],
         "default": "500"
@@ -224,16 +231,16 @@
     ]
   },
   {
-    "name": "Accessibilité",
+    "name": "t:settings_schema.accessibility.name",
     "settings": [
       {
         "type": "paragraph",
-        "content": "Les palettes par défaut respectent le contraste AAA (7:1). Si vous les modifiez, vérifiez vos contrastes."
+        "content": "t:settings_schema.accessibility.settings.paragraph__1.content"
       },
       {
         "type": "color",
         "id": "focus_color",
-        "label": "Couleur du focus visible",
+        "label": "t:settings_schema.accessibility.settings.focus_color.label",
         "default": "#0B3D91"
       },
       {
@@ -242,26 +249,26 @@
         "min": 2,
         "max": 6,
         "step": 1,
-        "label": "Épaisseur du focus",
+        "label": "t:settings_schema.accessibility.settings.focus_width.label",
         "default": 3,
         "unit": "px"
       }
     ]
   },
   {
-    "name": "Animations & performance",
+    "name": "t:settings_schema.animations_performance.name",
     "settings": [
       {
         "type": "checkbox",
         "id": "enable_animations",
-        "label": "Activer les animations",
+        "label": "t:settings_schema.animations_performance.settings.enable_animations.label",
         "default": true
       },
       {
         "type": "checkbox",
         "id": "auto_reduce_motion",
-        "label": "Désactiver automatiquement les animations sur appareils lents",
-        "info": "Détection : prefers-reduced-motion, économie de données, réseau 2G/3G, mémoire ≤ 2 Go, ≤ 2 cœurs.",
+        "label": "t:settings_schema.animations_performance.settings.auto_reduce_motion.label",
+        "info": "t:settings_schema.animations_performance.settings.auto_reduce_motion.info",
         "default": true
       },
       {
@@ -270,66 +277,49 @@
         "min": 0,
         "max": 600,
         "step": 50,
-        "label": "Durée des transitions",
+        "label": "t:settings_schema.animations_performance.settings.animation_speed.label",
         "default": 250,
         "unit": "ms"
       },
       {
         "type": "paragraph",
-        "content": "Budget performance : le JS du thème reste sous 50 KB. Images en lazy-loading, CSS critique inline."
-      },
-      {
-        "type": "range",
-        "id": "js_budget_kb",
-        "min": 30,
-        "max": 150,
-        "step": 10,
-        "label": "Budget JS (KB) — alerte du widget",
-        "default": 50,
-        "unit": "KB"
-      },
-      {
-        "type": "checkbox",
-        "id": "show_health_widget",
-        "label": "Widget « Santé du thème » dans l'éditeur",
-        "info": "Visible uniquement dans l'éditeur de thème.",
-        "default": true
+        "content": "t:settings_schema.animations_performance.settings.paragraph__1.content"
       }
     ]
   },
   {
-    "name": "Confiance & livraison",
+    "name": "t:settings_schema.trust_shipping.name",
     "settings": [
       {
         "type": "number",
         "id": "free_shipping_threshold",
-        "label": "Seuil de livraison offerte (devise de la boutique)",
-        "info": "0 = livraison toujours offerte",
+        "label": "t:settings_schema.trust_shipping.settings.free_shipping_threshold.label",
+        "info": "t:settings_schema.trust_shipping.settings.free_shipping_threshold.info",
         "default": 60
       },
       {
         "type": "number",
         "id": "return_days",
-        "label": "Jours de retour",
+        "label": "t:settings_schema.trust_shipping.settings.return_days.label",
         "default": 30
       }
     ]
   },
   {
-    "name": "Panier",
+    "name": "t:settings_schema.cart.name",
     "settings": [
       {
         "type": "select",
         "id": "cart_type",
-        "label": "Type de panier",
+        "label": "t:settings_schema.cart.settings.cart_type.label",
         "options": [
           {
             "value": "drawer",
-            "label": "Tiroir latéral"
+            "label": "t:settings_schema.cart.settings.cart_type.options.drawer"
           },
           {
             "value": "page",
-            "label": "Page panier"
+            "label": "t:settings_schema.cart.settings.cart_type.options.page"
           }
         ],
         "default": "drawer"
@@ -337,176 +327,176 @@
     ]
   },
   {
-    "name": "Réseaux sociaux",
+    "name": "t:settings_schema.social_media.name",
     "settings": [
       {
         "type": "url",
         "id": "social_instagram",
-        "label": "Instagram"
+        "label": "t:settings_schema.social_media.settings.social_instagram.label"
       },
       {
         "type": "url",
         "id": "social_facebook",
-        "label": "Facebook"
+        "label": "t:settings_schema.social_media.settings.social_facebook.label"
       },
       {
         "type": "url",
         "id": "social_tiktok",
-        "label": "TikTok"
+        "label": "t:settings_schema.social_media.settings.social_tiktok.label"
       },
       {
         "type": "url",
         "id": "social_pinterest",
-        "label": "Pinterest"
+        "label": "t:settings_schema.social_media.settings.social_pinterest.label"
       },
       {
         "type": "url",
         "id": "social_youtube",
-        "label": "YouTube"
+        "label": "t:settings_schema.social_media.settings.social_youtube.label"
       }
     ]
   },
   {
-    "name": "Marchés",
+    "name": "t:settings_schema.markets.name",
     "settings": [
       {
         "type": "paragraph",
-        "content": "Couleurs, polices et message d'annonce différents selon le pays détecté (Shopify Markets)."
+        "content": "t:settings_schema.markets.settings.paragraph__1.content"
       },
       {
         "type": "header",
-        "content": "Marché 1"
+        "content": "t:settings_schema.markets.settings.header_market_1.content"
       },
       {
         "type": "text",
         "id": "market_1_codes",
-        "label": "Pays (codes ISO)",
-        "info": "Ex. FR,BE — vide = inactif",
+        "label": "t:settings_schema.markets.settings.market_1_codes.label",
+        "info": "t:settings_schema.markets.settings.market_1_codes.info",
         "default": "FR"
       },
       {
         "type": "text",
         "id": "market_1_message",
-        "label": "Message d'annonce du marché",
-        "default": "Livraison offerte en France dès 60 €"
+        "label": "t:settings_schema.markets.settings.market_1_message.label",
+        "default": "Complimentary shipping in France over €60"
       },
       {
         "type": "color",
         "id": "market_1_accent",
-        "label": "Couleur d'accent du marché"
+        "label": "t:settings_schema.markets.settings.market_1_accent.label"
       },
       {
         "type": "checkbox",
         "id": "market_1_override_fonts",
-        "label": "Utiliser d'autres polices pour ce marché",
+        "label": "t:settings_schema.markets.settings.market_1_override_fonts.label",
         "default": false
       },
       {
         "type": "font_picker",
         "id": "market_1_heading_font",
-        "label": "Police des titres",
+        "label": "t:settings_schema.markets.settings.market_1_heading_font.label",
         "default": "playfair_display_n4"
       },
       {
         "type": "font_picker",
         "id": "market_1_body_font",
-        "label": "Police du texte",
+        "label": "t:settings_schema.markets.settings.market_1_body_font.label",
         "default": "inter_n4"
       },
       {
         "type": "header",
-        "content": "Marché 2"
+        "content": "t:settings_schema.markets.settings.header_market_2.content"
       },
       {
         "type": "text",
         "id": "market_2_codes",
-        "label": "Pays (codes ISO)",
-        "info": "Ex. FR,BE — vide = inactif",
+        "label": "t:settings_schema.markets.settings.market_2_codes.label",
+        "info": "t:settings_schema.markets.settings.market_2_codes.info",
         "default": "BE,LU,NL,DE"
       },
       {
         "type": "text",
         "id": "market_2_message",
-        "label": "Message d'annonce du marché",
-        "default": "Free shipping in the EU"
+        "label": "t:settings_schema.markets.settings.market_2_message.label",
+        "default": "Complimentary shipping in the EU"
       },
       {
         "type": "color",
         "id": "market_2_accent",
-        "label": "Couleur d'accent du marché"
+        "label": "t:settings_schema.markets.settings.market_2_accent.label"
       },
       {
         "type": "checkbox",
         "id": "market_2_override_fonts",
-        "label": "Utiliser d'autres polices pour ce marché",
+        "label": "t:settings_schema.markets.settings.market_2_override_fonts.label",
         "default": false
       },
       {
         "type": "font_picker",
         "id": "market_2_heading_font",
-        "label": "Police des titres",
+        "label": "t:settings_schema.markets.settings.market_2_heading_font.label",
         "default": "playfair_display_n4"
       },
       {
         "type": "font_picker",
         "id": "market_2_body_font",
-        "label": "Police du texte",
+        "label": "t:settings_schema.markets.settings.market_2_body_font.label",
         "default": "inter_n4"
       },
       {
         "type": "header",
-        "content": "Marché 3"
+        "content": "t:settings_schema.markets.settings.header_market_3.content"
       },
       {
         "type": "text",
         "id": "market_3_codes",
-        "label": "Pays (codes ISO)",
-        "info": "Ex. FR,BE — vide = inactif",
+        "label": "t:settings_schema.markets.settings.market_3_codes.label",
+        "info": "t:settings_schema.markets.settings.market_3_codes.info",
         "default": "CA,US"
       },
       {
         "type": "text",
         "id": "market_3_message",
-        "label": "Message d'annonce du marché",
-        "default": "Free shipping over $90"
+        "label": "t:settings_schema.markets.settings.market_3_message.label",
+        "default": "Complimentary shipping over $90"
       },
       {
         "type": "color",
         "id": "market_3_accent",
-        "label": "Couleur d'accent du marché"
+        "label": "t:settings_schema.markets.settings.market_3_accent.label"
       },
       {
         "type": "checkbox",
         "id": "market_3_override_fonts",
-        "label": "Utiliser d'autres polices pour ce marché",
+        "label": "t:settings_schema.markets.settings.market_3_override_fonts.label",
         "default": false
       },
       {
         "type": "font_picker",
         "id": "market_3_heading_font",
-        "label": "Police des titres",
+        "label": "t:settings_schema.markets.settings.market_3_heading_font.label",
         "default": "playfair_display_n4"
       },
       {
         "type": "font_picker",
         "id": "market_3_body_font",
-        "label": "Police du texte",
+        "label": "t:settings_schema.markets.settings.market_3_body_font.label",
         "default": "inter_n4"
       }
     ]
   },
   {
-    "name": "Favicon & partage",
+    "name": "t:settings_schema.favicon_social_sharing.name",
     "settings": [
       {
         "type": "image_picker",
         "id": "favicon",
-        "label": "Favicon (PNG 32×32)"
+        "label": "t:settings_schema.favicon_social_sharing.settings.favicon.label"
       },
       {
         "type": "image_picker",
         "id": "social_share_image",
-        "label": "Image de partage réseaux sociaux"
+        "label": "t:settings_schema.favicon_social_sharing.settings.social_share_image.label"
       }
     ]
   }

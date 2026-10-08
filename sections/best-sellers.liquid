@@ -5,7 +5,6 @@
   Admin > Produits > Collections (Liquid ne peut pas re-trier une collection par ventes).
   Layout : grille ou carrousel (scroll-snap, swipe natif, sans flèches).
 {%- endcomment -%}
-{% render 'dev-style', section: section %}
 {%- liquid
   assign coll = section.settings.collection
   if coll == blank
@@ -15,7 +14,7 @@
     assign coll = collections['all']
   endif
 -%}
-<section class="best-sellers color-{{ section.settings.color_scheme }} section-pad {% render 'dev-classes', section: section %}" aria-labelledby="bs-{{ section.id }}">
+<section class="best-sellers color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="bs-{{ section.id }}">
   <div class="page-width">
     <div class="section-head">
       <h2 id="bs-{{ section.id }}">{{ section.settings.heading }}</h2>
@@ -31,7 +30,25 @@
               badge_color: section.settings.badge_color,
               eager: forloop.first %}</li>
       {%- else -%}
-        <li class="muted">{{ 'sections.no_products' | t }}</li>
+        {%- comment -%} Boutique sans produits : cartes d'exemple pour prévisualiser la section. {%- endcomment -%}
+        {%- assign sample_count = section.settings.products_to_show | at_least: 4 | at_most: 8 -%}
+        {%- assign sample_prices = '12000,9500,8000,11000' | split: ',' -%}
+        {%- for i in (1..sample_count) -%}
+          {%- assign k = i | minus: 1 | modulo: 4 -%}
+          {%- assign sample_key = 'onboarding.treatment_' | append: k -%}
+          <li>
+            <article class="product-card product-card--sample">
+              <div class="product-card__media">{% render 'placeholder', type: 'product', index: i, class: 'product-card__img' %}</div>
+              {%- if section.settings.badge_text != blank -%}
+                <div class="product-card__badges"><span class="badge" style="{% if section.settings.badge_bg != blank %}background:{{ section.settings.badge_bg }};{% endif %}{% if section.settings.badge_color != blank %}color:{{ section.settings.badge_color }};{% endif %}">{{ section.settings.badge_text }}</span></div>
+              {%- endif -%}
+              <div class="product-card__info">
+                <h3 class="product-card__title">{{ sample_key | t }}</h3>
+                <div class="price"><span class="price__current">{{ 'products.from' | t }} {{ sample_prices[k] | plus: 0 | money_without_trailing_zeros }}</span></div>
+              </div>
+            </article>
+          </li>
+        {%- endfor -%}
       {%- endfor -%}
     </ul>
   </div>
@@ -39,40 +56,162 @@
 
 {% schema %}
 {
-  "name": "Best Sellers",
+  "name": "t:sections.best_sellers.name",
   "tag": "div",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Titre", "default": "Nos best sellers" },
-    { "type": "collection", "id": "collection", "label": "Collection", "info": "Triez-la par « Meilleures ventes » dans l'admin." },
-    { "type": "range", "id": "products_to_show", "min": 2, "max": 12, "step": 1, "label": "Produits affichés", "default": 8 },
-    { "type": "select", "id": "layout", "label": "Mise en page", "options": [{ "value": "grid", "label": "Grille" }, { "value": "carousel", "label": "Carrousel" }], "default": "carousel" },
-    { "type": "range", "id": "columns_desktop", "min": 2, "max": 5, "step": 1, "label": "Colonnes (bureau)", "default": 4 },
-    { "type": "select", "id": "columns_mobile", "label": "Colonnes (mobile)", "options": [{ "value": "1", "label": "1" }, { "value": "2", "label": "2" }], "default": "2" },
-    { "type": "checkbox", "id": "show_view_all", "label": "Lien « Tout voir »", "default": true },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" },
-    { "type": "header", "content": "Badge Best Seller" },
-    { "type": "text", "id": "badge_text", "label": "Texte", "default": "Best Seller" },
-    { "type": "color", "id": "badge_bg", "label": "Fond du badge", "default": "#6B4700" },
-    { "type": "color", "id": "badge_color", "label": "Texte du badge", "default": "#FFFFFF" },
-    {"type": "header", "content": "Mode Développeur"},
-    {"type": "checkbox", "id": "dev_mode", "label": "Activer le mode développeur", "info": "Expose bordures, couleur de texte, ID HTML, classes CSS, marges et paddings.", "default": false},
-    {"type": "range", "id": "dev_border_top", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure haut", "default": 0},
-    {"type": "range", "id": "dev_border_right", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure droite", "default": 0},
-    {"type": "range", "id": "dev_border_bottom", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure bas", "default": 0},
-    {"type": "range", "id": "dev_border_left", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure gauche", "default": 0},
-    {"type": "color", "id": "dev_border_color", "label": "Couleur de bordure"},
-    {"type": "color", "id": "dev_text_color", "label": "Couleur de texte (indépendante du schéma)"},
-    {"type": "text", "id": "dev_html_id", "label": "ID HTML (ancre)", "info": "Lien : #votre-id"},
-    {"type": "text", "id": "dev_css_classes", "label": "Classes CSS personnalisées"},
-    {"type": "range", "id": "dev_margin_top", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge haut", "default": 0},
-    {"type": "range", "id": "dev_margin_right", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge droite", "default": 0},
-    {"type": "range", "id": "dev_margin_bottom", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge bas", "default": 0},
-    {"type": "range", "id": "dev_margin_left", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge gauche", "default": 0},
-    {"type": "range", "id": "dev_padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding haut", "default": 0},
-    {"type": "range", "id": "dev_padding_right", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding droite", "default": 0},
-    {"type": "range", "id": "dev_padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bas", "default": 0},
-    {"type": "range", "id": "dev_padding_left", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding gauche", "default": 0}
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "Our signature treatments"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.best_sellers.settings.collection.label",
+      "info": "t:sections.best_sellers.settings.collection.info"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "t:sections.best_sellers.settings.products_to_show.label",
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.best_sellers.settings.layout.label",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.best_sellers.settings.layout.options.grid"
+        },
+        {
+          "value": "carousel",
+          "label": "t:sections.best_sellers.settings.layout.options.carousel"
+        }
+      ],
+      "default": "carousel"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "t:sections.all.columns_desktop.label",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:sections.all.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.all.columns_mobile.options.1"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.all.columns_mobile.options.2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "t:sections.best_sellers.settings.show_view_all.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.best_sellers.settings.header_best_seller_badge.content"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "t:sections.best_sellers.settings.badge_text.label",
+      "default": "Best seller"
+    },
+    {
+      "type": "color",
+      "id": "badge_bg",
+      "label": "t:sections.best_sellers.settings.badge_bg.label",
+      "default": "#6B4700"
+    },
+    {
+      "type": "color",
+      "id": "badge_color",
+      "label": "t:sections.best_sellers.settings.badge_color.label",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ],
+      "default": "normal"
+    }
   ],
-  "presets": [ { "name": "Best Sellers" } ]
+  "presets": [
+    {
+      "name": "t:sections.best_sellers.name"
+    }
+  ]
 }
 {% endschema %}

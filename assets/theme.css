@@ -1,12 +1,14 @@
 /* Aura Wellness — theme.css (non bloquant). Tokens : snippets/css-variables.liquid */
-.section-pad{padding-block:var(--space-section-mobile)}
-@media(min-width:990px){.section-pad{padding-block:var(--space-section)}}
+.section-pad{--sp:var(--space-section-mobile);--pt:1;--pb:1;padding-top:calc(var(--sp)*var(--pt));padding-bottom:calc(var(--sp)*var(--pb))}
+@media(min-width:990px){.section-pad{--sp:var(--space-section)}}
+.pt-none{--pt:0}.pt-compact{--pt:.5}.pt-airy{--pt:1.5}
+.pb-none{--pb:0}.pb-compact{--pb:.5}.pb-airy{--pb:1.5}
 h1{font-size:calc(2.25rem*var(--heading-scale))}h2{font-size:calc(1.75rem*var(--heading-scale))}h3{font-size:calc(1.25rem*var(--heading-scale))}
 h1,h2,h3,h4{text-transform:var(--heading-transform);letter-spacing:var(--letter-spacing-heading)}
 .rte>*:first-child{margin-top:0}.rte p{margin:0 0 1em}.rte a{text-decoration:underline}
 .muted{color:var(--color-muted)}.small{font-size:.875rem}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;color:var(--color-accent);margin:0 0 .5rem}
 .page--narrow{max-width:760px}
-.placeholder{background:var(--color-border);aspect-ratio:1/1;width:100%}
+.placeholder{display:block;width:100%;aspect-ratio:var(--ph-ratio,1/1);overflow:hidden;background:var(--color-border);color:var(--color-text)}.placeholder__svg{display:block;width:100%;height:100%;fill:currentColor;opacity:.18}.banner__img.placeholder,.product-card__img.placeholder{aspect-ratio:auto;height:100%}.cart-line__img .placeholder{width:80px;border-radius:var(--radius)}.predictive__item .placeholder{width:80px;flex:none;border-radius:var(--radius)}.article-card .placeholder{border-radius:var(--radius)}
 .icon{flex:none}
 /* ---- Accessibilité : focus visible personnalisable (AAA) ---- */
 :focus{outline:none}
@@ -89,7 +91,6 @@ textarea{width:100%}.field{margin-bottom:1rem}.field label,label{font-size:.9rem
 .banner__content--center{justify-content:center;text-align:center}.banner__content--right{justify-content:flex-end}
 .banner__box{max-width:520px;padding:2rem;background:var(--color-bg);color:var(--color-text);border-radius:var(--radius)}
 /* ---- Scrolling cards ---- */
-.scroll-cards{padding-block:var(--space-section-mobile)}
 .scroll-cards__grid{display:grid;gap:2rem}
 .scroll-cards__list{display:grid;gap:1.5rem}
 .scroll-card{background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius);overflow:hidden}
@@ -98,7 +99,6 @@ textarea{width:100%}.field{margin-bottom:1rem}.field label,label{font-size:.9rem
 .scroll-cards[data-mobile="horizontal"] .scroll-cards__list{grid-auto-flow:column;grid-auto-columns:85%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .scroll-cards[data-mobile="horizontal"] .scroll-card{scroll-snap-align:center}
 @media(min-width:990px){
-  .scroll-cards{padding-block:var(--space-section)}
   .scroll-cards__grid{grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
   .scroll-cards__fixed{position:sticky;top:calc(var(--header-h) + 2rem)}
   .scroll-cards__list{gap:2rem;padding-bottom:6rem}
@@ -179,12 +179,28 @@ textarea{width:100%}.field{margin-bottom:1rem}.field label,label{font-size:.9rem
 .social{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}.social a{display:inline-flex;min-width:var(--touch-target);min-height:var(--touch-target);align-items:center;justify-content:center}
 .newsletter-form__row{display:flex;gap:.5rem}.newsletter-form__row input{flex:1;min-width:0}.newsletter__inner{max-width:600px;text-align:center}
 .localization-form{display:flex;gap:.5rem;flex-wrap:wrap}
-.rich-text__inner--center{text-align:center;max-width:760px}.market-content__grid{display:grid;gap:1.5rem;padding-block:1.5rem}@media(min-width:750px){.market-content__grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
-.article-card img{border-radius:var(--radius);width:100%}.visually-hidden-focusable{position:absolute}
-/* ---- Santé du thème (éditeur uniquement) ---- */
-.aura-health{position:fixed;right:12px;bottom:12px;z-index:9999;width:270px;background:#111;color:#fff;border-radius:10px;padding:12px 14px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.35)}
-.aura-health h4{margin:0 0 6px;font:600 13px system-ui}.aura-health ul{margin:6px 0 0;padding-left:16px}.aura-health .score{font-size:28px;font-weight:700}
+.rich-text__inner--center{text-align:center;max-width:760px}.market-content__grid{display:grid;gap:1.5rem}@media(min-width:750px){.market-content__grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+.article-card img{border-radius:var(--radius);width:100%;object-fit:cover}.blog .article-card img{aspect-ratio:3/2}.list-collections .article-card img{aspect-ratio:1/1}.visually-hidden-focusable{position:absolute}
 /* ---- Animations (désactivées si reduce-motion) ---- */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html{scroll-padding-top:calc(var(--header-h) + 1rem);scroll-behavior:smooth}
+/* ---- Soins & praticiens (sections spa) ---- */
+.section-intro{max-width:640px;margin-bottom:2rem}.section-intro h2{margin:0 0 .5rem}.section-intro p{margin:0}
+.section-intro--center{margin-inline:auto;text-align:center}
+.treatment-card{display:flex;flex-direction:column;height:100%;border:1px solid var(--color-border);border-radius:var(--radius);overflow:hidden;background:var(--color-bg)}
+.treatment-card__media img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.treatment-card__body{display:flex;flex-direction:column;gap:.75rem;flex:1;padding:1.25rem}
+.treatment-card__body h3{margin:0}
+.treatment-card__meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:600}
+.treatment-card__meta .price{margin:0}
+.treatment-card__duration{display:inline-flex;align-items:center;gap:.35rem;color:var(--color-muted)}
+.treatment-card__desc{margin:0;color:var(--color-muted)}
+.treatment-card .btn{margin-top:auto}
+.practitioner{text-align:center}
+.practitioner__photo{width:100%;max-width:220px;aspect-ratio:1/1;margin:0 auto 1rem;border-radius:50%;overflow:hidden}
+.practitioner__photo img{display:block;width:100%;height:100%;object-fit:cover}
+.practitioner h3{margin:0 0 .25rem}
+.practitioner__bio{margin:0 0 .75rem;color:var(--color-muted)}
+.practitioner__links{display:flex;justify-content:center;align-items:center;gap:1rem;flex-wrap:wrap}
+.practitioner__links a{display:inline-flex;align-items:center;justify-content:center;min-width:var(--touch-target);min-height:var(--touch-target)}

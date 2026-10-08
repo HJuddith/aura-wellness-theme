@@ -1,5 +1,4 @@
 {
-  "general_comment": "Aura Wellness — Français",
   "accessibility": {
     "skip_to_content": "Aller au contenu",
     "skip_to_footer": "Aller au pied de page"
@@ -22,12 +21,11 @@
     "404_text": "La page que vous cherchez n'existe pas."
   },
   "navigation": {
-    "brand": "Marque",
-    "catalog": "Catalogue",
-    "contact": "Contact",
-    "reviews": "Avis",
+    "treatments": "Soins",
+    "rituals": "Rituels",
+    "about": "À propos",
     "journal": "Journal",
-    "claims": "Réclamations"
+    "contact": "Contact"
   },
   "header": {
     "menu": "Menu",
@@ -106,8 +104,7 @@
     }
   },
   "sections": {
-    "view_all": "Tout voir",
-    "no_products": "Aucun produit à afficher pour le moment."
+    "view_all": "Tout voir"
   },
   "reviews": {
     "rating_label": "Noté {{ rating }} sur 5",
@@ -137,7 +134,12 @@
     "free_shipping_over": "Livraison offerte dès {{ amount }}",
     "returns": "Retours sous {{ days }} jours",
     "money_back": "Satisfait ou remboursé",
-    "support": "Service client 7j/7"
+    "support": "Service client 7j/7",
+    "therapists": "Praticiens certifiés",
+    "products": "Produits premium",
+    "hygiene": "Hygiène garantie",
+    "booking": "Réservation flexible",
+    "gift_cards": "Cartes cadeaux disponibles"
   },
   "footer": {
     "claims_title": "Réclamations",
@@ -176,14 +178,17 @@
     "use": "Utiliser ma carte",
     "expires": "Expire le {{ date }}"
   },
-  "health": {
-    "title": "Santé du thème",
-    "score": "Score de performance estimé (pas Lighthouse)",
-    "sections": "Sections utilisées :",
-    "alert_scripts": "Cette page charge {{ n }} script(s) d'apps tierces. Désactivez les apps inutiles.",
-    "alert_images": "{{ n }} image(s) ne sont pas en lazy-loading.",
-    "alert_alt": "{{ n }} image(s) sans attribut alt.",
-    "all_good": "Aucun problème détecté sur cette page.",
-    "tips": "Conseil : compressez les images et retirez les apps inutiles."
+  "date_formats": {
+    "date": "%d/%m/%Y"
+  },
+  "onboarding": {
+    "treatment_0": "Massage signature",
+    "treatment_1": "Rituel visage",
+    "treatment_2": "Gommage corps",
+    "treatment_3": "Séance d'aromathérapie"
+  },
+  "practitioners": {
+    "instagram": "{{ name }} sur Instagram",
+    "book_with": "Réserver avec {{ name }}"
   }
 }

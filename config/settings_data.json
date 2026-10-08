@@ -11,7 +11,7 @@
     "gutter": 20,
     "section_spacing": 104,
     "radius": 10,
-    "button_radius": 999,
+    "button_radius": 40,
     "button_uppercase": false,
     "button_weight": "500",
     "focus_color": "#0B3D91",
@@ -65,20 +65,18 @@
     "enable_animations": true,
     "auto_reduce_motion": true,
     "animation_speed": 250,
-    "js_budget_kb": 50,
-    "show_health_widget": true,
     "free_shipping_threshold": 60,
     "return_days": 30,
     "cart_type": "drawer",
     "market_1_codes": "FR",
-    "market_1_message": "Livraison offerte en France dès 60 €",
+    "market_1_message": "Complimentary shipping in France over €60",
     "market_2_codes": "BE,LU,NL,DE",
-    "market_2_message": "Free shipping in the EU",
+    "market_2_message": "Complimentary shipping in the EU",
     "market_3_codes": "CA,US",
-    "market_3_message": "Free shipping over $90"
+    "market_3_message": "Complimentary shipping over $90"
   },
   "presets": {
-    "Radiant Beauty": {
+    "Luxury Spa": {
       "default_scheme": "scheme-1",
       "type_heading_font": "playfair_display_n4",
       "type_body_font": "inter_n4",
@@ -90,7 +88,7 @@
       "gutter": 20,
       "section_spacing": 104,
       "radius": 10,
-      "button_radius": 999,
+      "button_radius": 40,
       "button_uppercase": false,
       "button_weight": "500",
       "focus_color": "#0B3D91",
@@ -142,7 +140,7 @@
         }
       }
     },
-    "Clean Wellness": {
+    "Organic Retreat": {
       "default_scheme": "scheme-2",
       "type_heading_font": "lora_n4",
       "type_body_font": "assistant_n4",
@@ -206,7 +204,7 @@
         }
       }
     },
-    "Bold Grooming": {
+    "Urban Wellness": {
       "default_scheme": "scheme-3",
       "type_heading_font": "inter_n7",
       "type_body_font": "inter_n4",
@@ -270,7 +268,7 @@
         }
       }
     },
-    "Spa Serenity": {
+    "Coastal Escape": {
       "default_scheme": "scheme-4",
       "type_heading_font": "lora_n4",
       "type_body_font": "assistant_n4",

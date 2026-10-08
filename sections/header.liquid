@@ -3,7 +3,6 @@
   Contenu : logo, menu multi-niveaux + MEGA MENU natif (blocs), recherche prédictive,
   panier (compteur live), compte, sélecteur de palette (visiteur), langue/devise, annonce par marché.
 {%- endcomment -%}
-{% render 'dev-style', section: section %}
 {%- liquid
   assign menu = section.settings.menu
   assign country = localization.country.iso_code
@@ -31,7 +30,7 @@
   </div>
 {%- endif -%}
 
-<header class="site-header color-{{ scheme }} {% render 'dev-classes', section: section %}">
+<header class="site-header color-{{ scheme }}">
   <div class="page-width site-header__inner">
 
     <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-toggle-menu>
@@ -97,13 +96,12 @@
           </li>
         {%- endfor -%}
       {%- else -%}
-        {%- comment -%} Menu par défaut : Marque, Catalogue, Contact, Avis, Journal, Réclamations {%- endcomment -%}
-        <li class="nav__item"><a class="nav__link" href="{{ routes.root_url }}pages/brand">{{ 'navigation.brand' | t }}</a></li>
-        <li class="nav__item"><a class="nav__link" href="{{ routes.all_products_collection_url }}">{{ 'navigation.catalog' | t }}</a></li>
-        <li class="nav__item"><a class="nav__link" href="{{ routes.root_url }}pages/contact">{{ 'navigation.contact' | t }}</a></li>
-        <li class="nav__item"><a class="nav__link" href="{{ routes.root_url }}pages/reviews">{{ 'navigation.reviews' | t }}</a></li>
-        <li class="nav__item"><a class="nav__link" href="{{ routes.root_url }}blogs/journal">{{ 'navigation.journal' | t }}</a></li>
-        <li class="nav__item"><a class="nav__link" href="{{ routes.root_url }}pages/claims">{{ 'navigation.claims' | t }}</a></li>
+        {%- comment -%} Menu par défaut : chaque lien n'apparaît que si sa cible existe (aucune 404). {%- endcomment -%}
+        <li class="nav__item"><a class="nav__link" href="{{ routes.all_products_collection_url }}">{{ 'navigation.treatments' | t }}</a></li>
+        <li class="nav__item"><a class="nav__link" href="{{ routes.collections_url }}">{{ 'navigation.rituals' | t }}</a></li>
+        {%- if pages['about'] != empty %}<li class="nav__item"><a class="nav__link" href="{{ pages['about'].url }}">{{ 'navigation.about' | t }}</a></li>{% endif -%}
+        {%- if blogs['news'] != empty %}<li class="nav__item"><a class="nav__link" href="{{ blogs['news'].url }}">{{ 'navigation.journal' | t }}</a></li>{% endif -%}
+        {%- if pages['contact'] != empty %}<li class="nav__item"><a class="nav__link" href="{{ pages['contact'].url }}">{{ 'navigation.contact' | t }}</a></li>{% endif -%}
       {%- endif -%}
       </ul>
     </nav>
@@ -170,12 +168,11 @@
             </li>
           {%- endfor -%}
         {%- else -%}
-          <li><a href="{{ routes.root_url }}pages/brand">{{ 'navigation.brand' | t }}</a></li>
-          <li><a href="{{ routes.all_products_collection_url }}">{{ 'navigation.catalog' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}pages/contact">{{ 'navigation.contact' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}pages/reviews">{{ 'navigation.reviews' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}blogs/journal">{{ 'navigation.journal' | t }}</a></li>
-          <li><a href="{{ routes.root_url }}pages/claims">{{ 'navigation.claims' | t }}</a></li>
+          <li><a href="{{ routes.all_products_collection_url }}">{{ 'navigation.treatments' | t }}</a></li>
+          <li><a href="{{ routes.collections_url }}">{{ 'navigation.rituals' | t }}</a></li>
+          {%- if pages['about'] != empty %}<li><a href="{{ pages['about'].url }}">{{ 'navigation.about' | t }}</a></li>{% endif -%}
+          {%- if blogs['news'] != empty %}<li><a href="{{ blogs['news'].url }}">{{ 'navigation.journal' | t }}</a></li>{% endif -%}
+          {%- if pages['contact'] != empty %}<li><a href="{{ pages['contact'].url }}">{{ 'navigation.contact' | t }}</a></li>{% endif -%}
         {%- endif -%}
       </ul>
     </nav>
@@ -215,60 +212,182 @@
 
 {% schema %}
 {
-  "name": "Header",
+  "name": "t:sections.header.name",
   "class": "section-header",
   "settings": [
-    { "type": "header", "content": "Logo" },
-    { "type": "image_picker", "id": "logo", "label": "Logo (PNG transparent ou SVG)" },
-    { "type": "range", "id": "logo_width", "min": 60, "max": 320, "step": 10, "unit": "px", "label": "Largeur du logo", "default": 140 },
-    { "type": "header", "content": "Navigation" },
-    { "type": "link_list", "id": "menu", "label": "Menu principal", "info": "Si vide : Marque, Catalogue, Contact, Avis, Journal, Réclamations." },
-    { "type": "header", "content": "Options" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" },
-    { "type": "checkbox", "id": "sticky", "label": "Header collant", "default": true },
-    { "type": "checkbox", "id": "show_search", "label": "Afficher la recherche", "default": true },
-    { "type": "checkbox", "id": "show_account", "label": "Afficher l'icône compte (si comptes clients actifs)", "default": true },
-    { "type": "checkbox", "id": "show_scheme_switcher", "label": "Sélecteur de palette pour les visiteurs", "default": true },
-    { "type": "checkbox", "id": "show_localization", "label": "Sélecteur langue / pays dans le header", "default": true },
-    { "type": "header", "content": "Barre d'annonce" },
-    { "type": "text", "id": "announcement", "label": "Texte", "info": "Remplacé par le message du marché si défini dans les réglages du thème.", "default": "Livraison offerte dès 60 €" },
-    { "type": "color_scheme", "id": "announcement_scheme", "label": "Schéma de couleurs de l'annonce", "default": "scheme-3" },
-    {"type": "header", "content": "Mode Développeur"},
-    {"type": "checkbox", "id": "dev_mode", "label": "Activer le mode développeur", "info": "Expose bordures, couleur de texte, ID HTML, classes CSS, marges et paddings.", "default": false},
-    {"type": "range", "id": "dev_border_top", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure haut", "default": 0},
-    {"type": "range", "id": "dev_border_right", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure droite", "default": 0},
-    {"type": "range", "id": "dev_border_bottom", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure bas", "default": 0},
-    {"type": "range", "id": "dev_border_left", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure gauche", "default": 0},
-    {"type": "color", "id": "dev_border_color", "label": "Couleur de bordure"},
-    {"type": "color", "id": "dev_text_color", "label": "Couleur de texte (indépendante du schéma)"},
-    {"type": "text", "id": "dev_html_id", "label": "ID HTML (ancre)", "info": "Lien : #votre-id"},
-    {"type": "text", "id": "dev_css_classes", "label": "Classes CSS personnalisées"},
-    {"type": "range", "id": "dev_margin_top", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge haut", "default": 0},
-    {"type": "range", "id": "dev_margin_right", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge droite", "default": 0},
-    {"type": "range", "id": "dev_margin_bottom", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge bas", "default": 0},
-    {"type": "range", "id": "dev_margin_left", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge gauche", "default": 0},
-    {"type": "range", "id": "dev_padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding haut", "default": 0},
-    {"type": "range", "id": "dev_padding_right", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding droite", "default": 0},
-    {"type": "range", "id": "dev_padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bas", "default": 0},
-    {"type": "range", "id": "dev_padding_left", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding gauche", "default": 0}
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header_logo.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:sections.header.settings.logo.label"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 60,
+      "max": 320,
+      "step": 10,
+      "unit": "px",
+      "label": "t:sections.header.settings.logo_width.label",
+      "default": 140
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header_navigation.content"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.header.settings.menu.label",
+      "info": "t:sections.header.settings.menu.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header_options.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "t:sections.header.settings.sticky.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "t:sections.header.settings.show_search.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "t:sections.header.settings.show_account.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scheme_switcher",
+      "label": "t:sections.header.settings.show_scheme_switcher.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_localization",
+      "label": "t:sections.header.settings.show_localization.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header_announcement_bar.content"
+    },
+    {
+      "type": "text",
+      "id": "announcement",
+      "label": "t:sections.header.settings.announcement.label",
+      "info": "t:sections.header.settings.announcement.info",
+      "default": "Gift cards available — give the gift of calm"
+    },
+    {
+      "type": "color_scheme",
+      "id": "announcement_scheme",
+      "label": "t:sections.header.settings.announcement_scheme.label",
+      "default": "scheme-3"
+    }
   ],
   "blocks": [
     {
       "type": "mega_menu",
-      "name": "Mega menu",
+      "name": "t:sections.header.blocks.mega_menu.name",
       "limit": 8,
       "settings": [
-        { "type": "text", "id": "menu_item", "label": "Entrée du menu principal concernée", "info": "Doit correspondre exactement au titre du lien de 1er niveau (ex. Catalogue)." },
-        { "type": "select", "id": "columns", "label": "Colonnes de liens", "options": [{ "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" }], "default": "3" },
-        { "type": "header", "content": "Badge" },
-        { "type": "text", "id": "badge_text", "label": "Texte du badge", "info": "Ex. Nouveau, Promo" },
-        { "type": "select", "id": "badge_style", "label": "Style", "options": [{ "value": "new", "label": "Nouveau" }, { "value": "promo", "label": "Promo" }], "default": "new" },
-        { "type": "header", "content": "Image promotionnelle" },
-        { "type": "image_picker", "id": "promo_image", "label": "Image" },
-        { "type": "text", "id": "promo_heading", "label": "Titre" },
-        { "type": "url", "id": "promo_link", "label": "Lien" },
-        { "type": "header", "content": "Produit en vedette" },
-        { "type": "product", "id": "featured_product", "label": "Produit" }
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "t:sections.header.blocks.mega_menu.settings.menu_item.label",
+          "info": "t:sections.header.blocks.mega_menu.settings.menu_item.info"
+        },
+        {
+          "type": "select",
+          "id": "columns",
+          "label": "t:sections.header.blocks.mega_menu.settings.columns.label",
+          "options": [
+            {
+              "value": "2",
+              "label": "t:sections.header.blocks.mega_menu.settings.columns.options.2"
+            },
+            {
+              "value": "3",
+              "label": "t:sections.header.blocks.mega_menu.settings.columns.options.3"
+            },
+            {
+              "value": "4",
+              "label": "t:sections.header.blocks.mega_menu.settings.columns.options.4"
+            }
+          ],
+          "default": "3"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.header.blocks.mega_menu.settings.header_badge.content"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "t:sections.header.blocks.mega_menu.settings.badge_text.label",
+          "info": "t:sections.header.blocks.mega_menu.settings.badge_text.info"
+        },
+        {
+          "type": "select",
+          "id": "badge_style",
+          "label": "t:sections.header.blocks.mega_menu.settings.badge_style.label",
+          "options": [
+            {
+              "value": "new",
+              "label": "t:sections.header.blocks.mega_menu.settings.badge_style.options.new"
+            },
+            {
+              "value": "promo",
+              "label": "t:sections.header.blocks.mega_menu.settings.badge_style.options.promo"
+            }
+          ],
+          "default": "new"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.header.blocks.mega_menu.settings.header_promotional_image.content"
+        },
+        {
+          "type": "image_picker",
+          "id": "promo_image",
+          "label": "t:sections.header.blocks.mega_menu.settings.promo_image.label"
+        },
+        {
+          "type": "text",
+          "id": "promo_heading",
+          "label": "t:sections.header.blocks.mega_menu.settings.promo_heading.label"
+        },
+        {
+          "type": "url",
+          "id": "promo_link",
+          "label": "t:sections.header.blocks.mega_menu.settings.promo_link.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.header.blocks.mega_menu.settings.header_featured_product.content"
+        },
+        {
+          "type": "product",
+          "id": "featured_product",
+          "label": "t:sections.header.blocks.mega_menu.settings.featured_product.label"
+        }
       ]
     }
   ]

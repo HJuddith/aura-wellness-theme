@@ -1,0 +1,29 @@
+{%- comment -%}
+  Placeholder SVG décoratif (affiché quand aucune image n'est définie).
+  Paramètres :
+  - type : 'product' | 'collection' | 'hero' | 'article' | 'editorial' | autre = image générique
+  - index : numéro pour alterner (product/collection : 1-6, hero : 1-2)
+  - ratio : ratio CSS (ex. '4/5'), défaut 1/1
+  - class : classes supplémentaires
+  Usage : {% render 'placeholder', type: 'product', index: forloop.index, ratio: '4/5' %}
+{%- endcomment -%}
+{%- liquid
+  assign n = index | default: 1 | minus: 1
+  case type
+    when 'product', 'collection'
+      assign n = n | modulo: 6 | plus: 1
+      assign name = type | append: '-' | append: n
+    when 'hero', 'banner'
+      assign n = n | modulo: 2 | plus: 1
+      assign name = 'lifestyle-' | append: n
+    when 'article'
+      assign name = 'lifestyle-2'
+    when 'editorial'
+      assign name = 'lifestyle-1'
+    else
+      assign name = 'image'
+  endcase
+-%}
+<div class="placeholder {{ class }}" aria-hidden="true"{% if ratio %} style="--ph-ratio:{{ ratio }}"{% endif %}>
+  {{- name | placeholder_svg_tag: 'placeholder__svg' -}}
+</div>

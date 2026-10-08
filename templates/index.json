@@ -1,15 +1,190 @@
 {
   "sections": {
-    "hero": { "type": "image-banner", "settings": { "heading": "Votre rituel bien-être", "button_label": "Découvrir", "button_link": "shopify://collections/all" } },
-    "best_sellers": { "type": "best-sellers" },
-    "story": { "type": "scrolling-cards", "blocks": {
-      "c1": { "type": "card", "settings": { "heading": "Ingrédients naturels", "text": "<p>Des formules propres, respectueuses de la peau.</p>" } },
-      "c2": { "type": "card", "settings": { "heading": "Pour toutes et tous", "text": "<p>Des soins unisexes, efficaces et sensoriels.</p>" } },
-      "c3": { "type": "card", "settings": { "heading": "Rituels simples", "text": "<p>Trois gestes, dix minutes, un vrai moment pour soi.</p>" } }
-    }, "block_order": ["c1", "c2", "c3"] },
-    "market": { "type": "market-content", "blocks": { "m1": { "type": "message", "settings": { "countries": "FR", "heading": "Livraison offerte en France", "text": "<p>Dès 60 € d'achat.</p>" } }, "m2": { "type": "message", "settings": { "countries": "BE,NL,DE,ES,IT", "heading": "Free shipping in EU", "text": "<p>On orders over €90.</p>" } } }, "block_order": ["m1", "m2"] },
-    "trust": { "type": "trust-badges", "blocks": { "b1": { "type": "badge", "settings": { "kind": "secure" } }, "b2": { "type": "badge", "settings": { "kind": "shipping" } }, "b3": { "type": "badge", "settings": { "kind": "returns" } }, "b4": { "type": "badge", "settings": { "kind": "refund" } }, "b5": { "type": "badge", "settings": { "kind": "support" } } }, "block_order": ["b1", "b2", "b3", "b4", "b5"] },
-    "newsletter": { "type": "newsletter" }
+    "hero": {
+      "type": "image-banner",
+      "settings": {
+        "heading": "Your spa ritual",
+        "button_label": "Discover",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "best_sellers": {
+      "type": "best-sellers"
+    },
+    "story": {
+      "type": "scrolling-cards",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "heading": "Natural ingredients",
+            "text": "<p>Clean, skin-loving formulas in every treatment.</p>"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "heading": "For everyone",
+            "text": "<p>Treatments for every body, every skin, every need.</p>"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "heading": "Simple rituals",
+            "text": "<p>Three steps, ten minutes, a true moment for yourself.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "market": {
+      "type": "market-content",
+      "blocks": {
+        "m1": {
+          "type": "message",
+          "settings": {
+            "countries": "FR",
+            "heading": "Complimentary shipping in France",
+            "text": "<p>On orders over €60.</p>"
+          }
+        },
+        "m2": {
+          "type": "message",
+          "settings": {
+            "countries": "BE,NL,DE,ES,IT",
+            "heading": "Complimentary shipping in the EU",
+            "text": "<p>On orders over €90.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2"
+      ]
+    },
+    "trust": {
+      "type": "trust-badges",
+      "blocks": {
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "kind": "therapists"
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "kind": "products"
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "kind": "hygiene"
+          }
+        },
+        "b4": {
+          "type": "badge",
+          "settings": {
+            "kind": "booking"
+          }
+        },
+        "b5": {
+          "type": "badge",
+          "settings": {
+            "kind": "gift_cards"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter"
+    },
+    "treatments": {
+      "type": "treatments",
+      "blocks": {
+        "t1": {
+          "type": "treatment",
+          "settings": {}
+        },
+        "t2": {
+          "type": "treatment",
+          "settings": {
+            "title": "Deep tissue massage",
+            "duration": "90 min",
+            "price": "$150",
+            "description": "Slow, firm pressure to ease chronic muscle tension."
+          }
+        },
+        "t3": {
+          "type": "treatment",
+          "settings": {
+            "title": "Radiance facial",
+            "duration": "75 min",
+            "price": "$110",
+            "description": "Cleanse, exfoliate and nourish for visibly glowing skin."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {}
+    },
+    "practitioners": {
+      "type": "practitioners",
+      "blocks": {
+        "p1": {
+          "type": "practitioner",
+          "settings": {}
+        },
+        "p2": {
+          "type": "practitioner",
+          "settings": {
+            "name": "Léo Martin",
+            "specialty": "Facial treatments",
+            "bio": "Skin specialist focused on gentle, results-driven facials."
+          }
+        },
+        "p3": {
+          "type": "practitioner",
+          "settings": {
+            "name": "Inès Duval",
+            "specialty": "Aromatherapy",
+            "bio": "Blends essential oils and touch for deep relaxation."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {}
+    }
   },
-  "order": ["hero", "best_sellers", "story", "market", "trust", "newsletter"]
+  "order": [
+    "hero",
+    "treatments",
+    "best_sellers",
+    "story",
+    "practitioners",
+    "market",
+    "trust",
+    "newsletter"
+  ]
 }

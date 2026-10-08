@@ -1,1 +1,1 @@
-{ "sections": { "main": { "type": "reviews", "settings": { "heading": "Ils nous font confiance", "pagination": "load_more" } } }, "order": ["main"] }
+{ "sections": { "main": { "type": "reviews", "settings": { "heading": "What our guests say", "pagination": "load_more" } } }, "order": ["main"] }

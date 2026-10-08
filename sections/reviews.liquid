@@ -7,10 +7,9 @@
   sur les 250 avis les plus récents chargés (limite Shopify d'une page de métaobjets).
   Emplacement App Block : Loox, Judge.me, Stamped, Yotpo, Ali Reviews… (blocs d'application).
 {%- endcomment -%}
-{% render 'dev-style', section: section %}
 {%- assign mtype = section.settings.metaobject_type | default: 'review' -%}
 {%- assign entries = shop.metaobjects[mtype] -%}
-<section class="reviews color-{{ section.settings.color_scheme }} section-pad {% render 'dev-classes', section: section %}" aria-labelledby="rv-{{ section.id }}"
+<section class="reviews color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="rv-{{ section.id }}"
          data-reviews data-per-page="{{ section.settings.per_page }}" data-mode="{{ section.settings.pagination }}"
          data-t-more="{{ 'reviews.load_more' | t }}" data-t-showing="{{ 'reviews.showing' | t: shown: '__S__', total: '__T__' }}">
   <div class="page-width">
@@ -84,7 +83,7 @@
               {%- endif -%}
               <p class="review__meta">
                 <strong>{{ r.author }}</strong>
-                {%- if r.date.value != blank %} · <time datetime="{{ r.date.value | date: '%Y-%m-%d' }}">{{ r.date.value | date: '%d/%m/%Y' }}</time>{% endif -%}
+                {%- if r.date.value != blank %} · <time datetime="{{ r.date.value | date: '%Y-%m-%d' }}">{{ r.date.value | date: format: 'date' }}</time>{% endif -%}
                 {%- if r.product.value %} · <a href="{{ r.product.value.url }}">{{ r.product.value.title }}</a>{% endif -%}
               </p>
             </li>
@@ -106,38 +105,137 @@
 
 {% schema %}
 {
-  "name": "Reviews",
+  "name": "t:sections.reviews.name",
   "tag": "div",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Titre", "default": "Ils nous font confiance" },
-    { "type": "text", "id": "metaobject_type", "label": "Type de métaobjet des avis", "default": "review", "info": "Voir le README pour créer la définition « review »." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" },
-    { "type": "range", "id": "per_page", "min": 4, "max": 24, "step": 2, "label": "Avis par page", "default": 8 },
-    { "type": "select", "id": "pagination", "label": "Pagination", "options": [{ "value": "load_more", "label": "Bouton « Voir plus »" }, { "value": "classic", "label": "Pagination classique" }], "default": "load_more" },
-    { "type": "header", "content": "Filtres" },
-    { "type": "checkbox", "id": "filter_rating", "label": "Filtre par note", "default": true },
-    { "type": "checkbox", "id": "filter_type", "label": "Filtre par type de produit", "default": true },
-    { "type": "checkbox", "id": "filter_date", "label": "Filtre par date", "default": true },
-    {"type": "header", "content": "Mode Développeur"},
-    {"type": "checkbox", "id": "dev_mode", "label": "Activer le mode développeur", "info": "Expose bordures, couleur de texte, ID HTML, classes CSS, marges et paddings.", "default": false},
-    {"type": "range", "id": "dev_border_top", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure haut", "default": 0},
-    {"type": "range", "id": "dev_border_right", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure droite", "default": 0},
-    {"type": "range", "id": "dev_border_bottom", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure bas", "default": 0},
-    {"type": "range", "id": "dev_border_left", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure gauche", "default": 0},
-    {"type": "color", "id": "dev_border_color", "label": "Couleur de bordure"},
-    {"type": "color", "id": "dev_text_color", "label": "Couleur de texte (indépendante du schéma)"},
-    {"type": "text", "id": "dev_html_id", "label": "ID HTML (ancre)", "info": "Lien : #votre-id"},
-    {"type": "text", "id": "dev_css_classes", "label": "Classes CSS personnalisées"},
-    {"type": "range", "id": "dev_margin_top", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge haut", "default": 0},
-    {"type": "range", "id": "dev_margin_right", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge droite", "default": 0},
-    {"type": "range", "id": "dev_margin_bottom", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge bas", "default": 0},
-    {"type": "range", "id": "dev_margin_left", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge gauche", "default": 0},
-    {"type": "range", "id": "dev_padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding haut", "default": 0},
-    {"type": "range", "id": "dev_padding_right", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding droite", "default": 0},
-    {"type": "range", "id": "dev_padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bas", "default": 0},
-    {"type": "range", "id": "dev_padding_left", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding gauche", "default": 0}
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "What our guests say"
+    },
+    {
+      "type": "text",
+      "id": "metaobject_type",
+      "label": "t:sections.reviews.settings.metaobject_type.label",
+      "default": "review",
+      "info": "t:sections.reviews.settings.metaobject_type.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "label": "t:sections.reviews.settings.per_page.label",
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "pagination",
+      "label": "t:sections.reviews.settings.pagination.label",
+      "options": [
+        {
+          "value": "load_more",
+          "label": "t:sections.reviews.settings.pagination.options.load_more"
+        },
+        {
+          "value": "classic",
+          "label": "t:sections.reviews.settings.pagination.options.classic"
+        }
+      ],
+      "default": "load_more"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_filters.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "filter_rating",
+      "label": "t:sections.reviews.settings.filter_rating.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "filter_type",
+      "label": "t:sections.reviews.settings.filter_type.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "filter_date",
+      "label": "t:sections.reviews.settings.filter_date.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ],
+      "default": "normal"
+    }
   ],
-  "blocks": [ { "type": "@app" } ],
-  "presets": [ { "name": "Reviews" } ]
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.reviews.name"
+    }
+  ]
 }
 {% endschema %}

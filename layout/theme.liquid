@@ -82,8 +82,5 @@
     };
   </script>
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
-  {%- if request.design_mode and settings.show_health_widget -%}
-    {% render 'theme-health' %}
-  {%- endif -%}
 </body>
 </html>
