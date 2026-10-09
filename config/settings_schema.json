@@ -91,6 +91,13 @@
     "settings": [
       {
         "type": "font_picker",
+        "id": "type_display_font",
+        "label": "t:settings_schema.typography.settings.type_display_font.label",
+        "info": "t:settings_schema.typography.settings.type_display_font.info",
+        "default": "cormorant_n4"
+      },
+      {
+        "type": "font_picker",
         "id": "type_heading_font",
         "label": "t:settings_schema.typography.settings.type_heading_font.label",
         "default": "playfair_display_n4"

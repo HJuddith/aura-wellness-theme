@@ -2,7 +2,8 @@
   Aura Wellness — sections/reviews.liquid  (page témoignages)
   Source des avis : métaobjets (type configurable, défaut "review") → agrégation de TOUS les avis boutique.
   Champs attendus : rating (nombre 1-5 ou type Rating), title, body, author, date, product (réf. produit),
-                    photo (fichier image, optionnel), verified (booléen, optionnel).
+                    photo (fichier image, optionnel), verified (booléen, optionnel),
+                    merchant_reply (texte multiligne, optionnel), merchant_replied_at (date, optionnel) → réponse du spa sous l'avis.
   Filtres (note, type de produit, date) + "Voir plus" ou pagination classique : exécutés côté navigateur
   sur les 250 avis les plus récents chargés (limite Shopify d'une page de métaobjets).
   Emplacement App Block : Loox, Judge.me, Stamped, Yotpo, Ali Reviews… (blocs d'application).
@@ -86,6 +87,14 @@
                 {%- if r.date.value != blank %} · <time datetime="{{ r.date.value | date: '%Y-%m-%d' }}">{{ r.date.value | date: format: 'date' }}</time>{% endif -%}
                 {%- if r.product.value %} · <a href="{{ r.product.value.url }}">{{ r.product.value.title }}</a>{% endif -%}
               </p>
+              {%- if r.merchant_reply != blank -%}
+                <div class="review__reply">
+                  <p class="review__reply-label">{{ 'reviews.reply_label' | t }}
+                    {%- if r.merchant_replied_at.value != blank %} · <time datetime="{{ r.merchant_replied_at.value | date: '%Y-%m-%d' }}">{{ r.merchant_replied_at.value | date: format: 'date' }}</time>{% endif -%}
+                  </p>
+                  <div class="rte">{{ r.merchant_reply | escape | newline_to_br }}</div>
+                </div>
+              {%- endif -%}
             </li>
           {%- endfor -%}
         </ul>

@@ -1,54 +1,63 @@
 {%- comment -%}
   Aura Wellness — Soins (signature spa) : nom, durée, prix, image, description, bouton de réservation.
+  Cartes à couches : image en arche (rappel des thermes) + carte texte qui chevauche l'image.
+  Numérotation 01, 02… (les app blocks ne sont pas comptés). Apparition au scroll (data-reveal).
   Prix : produit lié (prix réel, converti par Shopify Markets) ou texte libre.
   Lien du bouton : lien du soin > lien global de la section > fiche du produit lié.
   Accepte les app blocks (apps de réservation).
 {%- endcomment -%}
 <section class="treatments color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="tr-{{ section.id }}">
   <div class="page-width">
-    <div class="section-intro">
+    <div class="section-intro" data-reveal>
+      {%- if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{% endif -%}
       <h2 id="tr-{{ section.id }}">{{ section.settings.heading }}</h2>
       {%- if section.settings.subheading != blank %}<p class="muted">{{ section.settings.subheading }}</p>{% endif -%}
     </div>
-    <ul class="product-list product-list--grid" role="list" style="--cols:{{ section.settings.columns_desktop }};--cols-m:{{ section.settings.columns_mobile }}">
+    <ul class="product-list product-list--grid treatments__grid" role="list" style="--cols:{{ section.settings.columns_desktop }};--cols-m:{{ section.settings.columns_mobile }}">
+      {%- assign num = 0 -%}
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when '@app' -%}
             <li>{% render block %}</li>
           {%- when 'treatment' -%}
             {%- liquid
+              assign num = num | plus: 1
               assign b = block.settings
               assign linked = b.product
               assign title = b.title | default: linked.title
               assign image = b.image | default: linked.featured_image
               assign label = b.button_label | default: section.settings.button_label
               assign link = b.button_link | default: section.settings.button_link | default: linked.url
+              assign stagger = num | minus: 1 | modulo: section.settings.columns_desktop
             -%}
-            <li {{ block.shopify_attributes }}>
+            <li {{ block.shopify_attributes }} data-reveal style="--i:{{ stagger }}">
               <article class="treatment-card">
-                <div class="treatment-card__media">
+                <div class="treatment-card__media arch">
                   {%- if image != blank -%}
                     {{ image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450,675,900', sizes: '(min-width: 990px) 33vw, 100vw', alt: image.alt | default: title }}
                   {%- else -%}
-                    {% render 'placeholder', type: 'editorial', ratio: '4/3' %}
+                    {% render 'placeholder', type: 'editorial', index: num, ratio: '4/5' %}
                   {%- endif -%}
                 </div>
                 <div class="treatment-card__body">
-                  <h3>{{ title }}</h3>
-                  <div class="treatment-card__meta">
+                  <div class="treatment-card__top">
+                    <span class="index-num" aria-hidden="true">{% if num < 10 %}0{% endif %}{{ num }}</span>
                     {%- if b.duration != blank -%}
-                      <span class="treatment-card__duration">{% render 'icon', name: 'clock', size: 18 %}{{ b.duration }}</span>
-                    {%- endif -%}
-                    {%- if linked != blank -%}
-                      {% render 'price', product: linked %}
-                    {%- elsif b.price != blank -%}
-                      <span class="treatment-card__price">{{ b.price }}</span>
+                      <span class="pill">{% render 'icon', name: 'clock', size: 14 %}{{ b.duration }}</span>
                     {%- endif -%}
                   </div>
+                  <h3 class="treatment-card__title">{{ title }}</h3>
                   {%- if b.description != blank %}<p class="treatment-card__desc">{{ b.description | newline_to_br }}</p>{% endif -%}
-                  {%- if label != blank and link != blank -%}
-                    <a class="btn btn--block" href="{{ link }}">{{ label }}<span class="visually-hidden"> — {{ title }}</span></a>
-                  {%- endif -%}
+                  <div class="treatment-card__foot">
+                    {%- if linked != blank -%}
+                      <div class="treatment-card__price">{% render 'price', product: linked %}</div>
+                    {%- elsif b.price != blank -%}
+                      <div class="treatment-card__price"><span class="price__current">{{ b.price }}</span></div>
+                    {%- endif -%}
+                    {%- if label != blank and link != blank -%}
+                      <a class="cta-link" href="{{ link }}">{{ label }}<span class="visually-hidden"> — {{ title }}</span>{% render 'icon', name: 'arrow', size: 18 %}</a>
+                    {%- endif -%}
+                  </div>
                 </div>
               </article>
             </li>
@@ -63,6 +72,7 @@
   "name": "t:sections.treatments.name",
   "tag": "div",
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.all.eyebrow.label", "default": "Signature care" },
     { "type": "inline_richtext", "id": "heading", "label": "t:sections.all.heading.label", "default": "Our treatments" },
     { "type": "inline_richtext", "id": "subheading", "label": "t:sections.treatments.settings.subheading.label", "default": "Unhurried care, tailored to you." },
     { "type": "range", "id": "columns_desktop", "min": 2, "max": 4, "step": 1, "label": "t:sections.all.columns_desktop.label", "default": 3 },

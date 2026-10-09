@@ -1,7 +1,7 @@
 {%- comment -%}
   Aura Wellness — sections/header.liquid
   Contenu : logo, menu multi-niveaux + MEGA MENU natif (blocs), recherche prédictive,
-  panier (compteur live), compte, sélecteur de palette (visiteur), langue/devise, annonce par marché.
+  panier (compteur live), compte, langue/devise, annonce par marché.
 {%- endcomment -%}
 {%- liquid
   assign menu = section.settings.menu
@@ -37,11 +37,34 @@
       {% render 'icon', name: 'menu' %}<span class="visually-hidden">{{ 'header.menu' | t }}</span>
     </button>
 
-    <a class="site-logo" href="{{ routes.root_url }}">
-      {%- if section.settings.logo != blank -%}
-        {{ section.settings.logo | image_url: width: 600 | image_tag: width: section.settings.logo_width, loading: 'eager', fetchpriority: 'high', alt: shop.name }}
-      {%- else -%}
-        <span class="site-logo__text">{{ shop.name }}</span>
+    {%- liquid
+      comment
+        Logo de la section, sinon celui de l'admin (Paramètres → Marque).
+      endcomment
+      assign logo = section.settings.logo | default: shop.brand.logo
+      assign logo_sizes = section.settings.logo_width | append: 'px'
+      assign show_logo_img = false
+      if section.settings.show_logo and logo != blank
+        assign show_logo_img = true
+      endif
+      comment
+        Sans logo affiché, le nom s'affiche toujours (le header n'est jamais vide).
+      endcomment
+      assign show_name = section.settings.show_store_name
+      unless show_logo_img
+        assign show_name = true
+      endunless
+      assign logo_alt = shop.name
+      if show_name
+        assign logo_alt = ''
+      endif
+    -%}
+    <a class="site-logo header__brand" href="{{ routes.root_url }}" style="--logo-w:{{ section.settings.logo_width }}px">
+      {%- if show_logo_img -%}
+        {{ logo | image_url: width: 640 | image_tag: width: section.settings.logo_width, widths: '160,240,320,480,640', sizes: logo_sizes, loading: 'eager', fetchpriority: 'high', alt: logo_alt }}
+      {%- endif -%}
+      {%- if show_name -%}
+        <span class="site-logo__text header__store-name">{{ shop.name }}</span>
       {%- endif -%}
     </a>
 
@@ -51,10 +74,12 @@
       {%- if menu != blank and menu.links.size > 0 -%}
         {%- for link in menu.links -%}
           {%- assign mega = nil -%}
-          {%- assign lt = link.title | downcase | strip -%}
+          {%- comment -%} Bloc mega menu lié par handle (insensible à la casse et aux accents) ou par URL {%- endcomment -%}
           {%- for block in section.blocks -%}
-            {%- assign bm = block.settings.menu_item | downcase | strip -%}
-            {%- if block.type == 'mega_menu' and bm == lt -%}{%- assign mega = block -%}{%- endif -%}
+            {%- if block.type != 'mega_menu' or block.settings.menu_item == blank %}{% continue %}{% endif -%}
+            {%- assign bm = block.settings.menu_item | strip -%}
+            {%- assign bh = bm | handleize -%}
+            {%- if bh == link.handle or bm == link.url -%}{%- assign mega = block -%}{%- break -%}{%- endif -%}
           {%- endfor -%}
           {%- assign has_sub = false -%}
           {%- if link.links.size > 0 or mega %}{% assign has_sub = true %}{% endif -%}
@@ -96,30 +121,35 @@
           </li>
         {%- endfor -%}
       {%- else -%}
-        {%- comment -%} Menu par défaut : chaque lien n'apparaît que si sa cible existe (aucune 404). {%- endcomment -%}
-        <li class="nav__item"><a class="nav__link" href="{{ routes.all_products_collection_url }}">{{ 'navigation.treatments' | t }}</a></li>
-        <li class="nav__item"><a class="nav__link" href="{{ routes.collections_url }}">{{ 'navigation.rituals' | t }}</a></li>
-        {%- if pages['about'] != empty %}<li class="nav__item"><a class="nav__link" href="{{ pages['about'].url }}">{{ 'navigation.about' | t }}</a></li>{% endif -%}
-        {%- if blogs['news'] != empty %}<li class="nav__item"><a class="nav__link" href="{{ blogs['news'].url }}">{{ 'navigation.journal' | t }}</a></li>{% endif -%}
-        {%- if pages['contact'] != empty %}<li class="nav__item"><a class="nav__link" href="{{ pages['contact'].url }}">{{ 'navigation.contact' | t }}</a></li>{% endif -%}
+        {%- comment -%} Menu par défaut : chaque lien n'apparaît que si sa cible existe (aucune 404). Drapeaux cur_* réutilisés par le menu mobile. {%- endcomment -%}
+        {%- liquid
+          assign cur_treat = false
+          if request.path == routes.all_products_collection_url
+            assign cur_treat = true
+          endif
+          assign cur_rituals = false
+          if request.page_type == 'list-collections'
+            assign cur_rituals = true
+          endif
+          assign cur_journal = false
+          if blogs['news'] != empty and request.path contains blogs['news'].url
+            assign cur_journal = true
+          endif
+          assign cur_contact = false
+          if pages['contact'] != empty and request.path == pages['contact'].url
+            assign cur_contact = true
+          endif
+        -%}
+        <li class="nav__item"><a class="nav__link" href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>{{ 'navigation.home' | t }}</a></li>
+        <li class="nav__item"><a class="nav__link" href="{{ routes.all_products_collection_url }}"{% if cur_treat %} aria-current="page"{% endif %}>{{ 'navigation.treatments' | t }}</a></li>
+        <li class="nav__item"><a class="nav__link" href="{{ routes.collections_url }}"{% if cur_rituals %} aria-current="page"{% endif %}>{{ 'navigation.rituals' | t }}</a></li>
+        {%- if blogs['news'] != empty %}<li class="nav__item"><a class="nav__link" href="{{ blogs['news'].url }}"{% if cur_journal %} aria-current="page"{% endif %}>{{ 'navigation.journal' | t }}</a></li>{% endif -%}
+        {%- if pages['contact'] != empty %}<li class="nav__item"><a class="nav__link" href="{{ pages['contact'].url }}"{% if cur_contact %} aria-current="page"{% endif %}>{{ 'navigation.contact' | t }}</a></li>{% endif -%}
       {%- endif -%}
       </ul>
     </nav>
 
     <div class="header-actions">
-      {%- if section.settings.show_scheme_switcher -%}
-        <div class="scheme-switcher">
-          <button class="icon-btn" type="button" aria-expanded="false" aria-controls="scheme-menu" data-scheme-toggle>
-            {% render 'icon', name: 'palette' %}<span class="visually-hidden">{{ 'header.color_scheme' | t }}</span>
-          </button>
-          <ul id="scheme-menu" class="scheme-menu color-{{ scheme }}" role="list" hidden>
-            {%- for sc in settings.color_schemes -%}
-              {%- assign nk = 'schemes.' | append: sc.id | replace: '-', '_' -%}
-              <li><button type="button" data-scheme-choice="{{ sc.id }}"><span class="dot" style="background:{{ sc.settings.accent }}"></span>{{ nk | t }}</button></li>
-            {%- endfor -%}
-          </ul>
-        </div>
-      {%- endif -%}
 
       {%- if section.settings.show_localization -%}
         <div class="header-localization">{% render 'localization-form', id: 'header-loc', show_language: true, show_country: true %}</div>
@@ -132,12 +162,12 @@
       {%- endif -%}
 
       {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
-        <a class="icon-btn" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
+        <a class="icon-btn header-account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
           {% render 'icon', name: 'user' %}<span class="visually-hidden">{{ 'header.account' | t }}</span>
         </a>
       {%- endif -%}
 
-      <a class="icon-btn cart-link" href="{{ routes.cart_url }}" data-cart-link aria-haspopup="dialog">
+      <a class="icon-btn cart-link" href="{{ routes.cart_url }}" data-cart-link aria-haspopup="dialog"{% if settings.cart_type == 'drawer' %} aria-expanded="false" aria-controls="cart-drawer"{% endif %}>
         {% render 'icon', name: 'cart' %}<span class="visually-hidden">{{ 'header.cart' | t }}</span>
         <span class="cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count>{{ cart.item_count }}</span>
       </a>
@@ -164,18 +194,27 @@
                     {%- endfor -%}
                   </ul>
                 </details>
-              {%- else -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endif -%}
+              {%- else -%}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>{%- endif -%}
             </li>
           {%- endfor -%}
         {%- else -%}
-          <li><a href="{{ routes.all_products_collection_url }}">{{ 'navigation.treatments' | t }}</a></li>
-          <li><a href="{{ routes.collections_url }}">{{ 'navigation.rituals' | t }}</a></li>
-          {%- if pages['about'] != empty %}<li><a href="{{ pages['about'].url }}">{{ 'navigation.about' | t }}</a></li>{% endif -%}
-          {%- if blogs['news'] != empty %}<li><a href="{{ blogs['news'].url }}">{{ 'navigation.journal' | t }}</a></li>{% endif -%}
-          {%- if pages['contact'] != empty %}<li><a href="{{ pages['contact'].url }}">{{ 'navigation.contact' | t }}</a></li>{% endif -%}
+          <li><a href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>{{ 'navigation.home' | t }}</a></li>
+          <li><a href="{{ routes.all_products_collection_url }}"{% if cur_treat %} aria-current="page"{% endif %}>{{ 'navigation.treatments' | t }}</a></li>
+          <li><a href="{{ routes.collections_url }}"{% if cur_rituals %} aria-current="page"{% endif %}>{{ 'navigation.rituals' | t }}</a></li>
+          {%- if blogs['news'] != empty %}<li><a href="{{ blogs['news'].url }}"{% if cur_journal %} aria-current="page"{% endif %}>{{ 'navigation.journal' | t }}</a></li>{% endif -%}
+          {%- if pages['contact'] != empty %}<li><a href="{{ pages['contact'].url }}"{% if cur_contact %} aria-current="page"{% endif %}>{{ 'navigation.contact' | t }}</a></li>{% endif -%}
         {%- endif -%}
       </ul>
     </nav>
+    {%- comment -%} Compte (masqué dans le header < 750px) + langue/pays (masqués dans le header < 990px) {%- endcomment -%}
+    <div class="mobile-menu__footer">
+      {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+        <a class="mobile-menu__account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% render 'icon', name: 'user' %}<span>{{ 'header.account' | t }}</span></a>
+      {%- endif -%}
+      {%- if section.settings.show_localization -%}
+        {%- render 'localization-form', id: 'mobile-loc', show_language: true, show_country: true -%}
+      {%- endif -%}
+    </div>
   </div>
 </header>
 
@@ -220,9 +259,23 @@
       "content": "t:sections.header.settings.header_logo.content"
     },
     {
+      "type": "checkbox",
+      "id": "show_logo",
+      "label": "t:sections.header.settings.show_logo.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_store_name",
+      "label": "t:sections.header.settings.show_store_name.label",
+      "info": "t:sections.header.settings.show_store_name.info",
+      "default": false
+    },
+    {
       "type": "image_picker",
       "id": "logo",
-      "label": "t:sections.header.settings.logo.label"
+      "label": "t:sections.header.settings.logo.label",
+      "info": "t:sections.header.settings.logo.info"
     },
     {
       "type": "range",
@@ -270,12 +323,6 @@
       "type": "checkbox",
       "id": "show_account",
       "label": "t:sections.header.settings.show_account.label",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_scheme_switcher",
-      "label": "t:sections.header.settings.show_scheme_switcher.label",
       "default": true
     },
     {

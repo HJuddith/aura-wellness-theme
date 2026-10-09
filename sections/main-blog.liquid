@@ -10,6 +10,22 @@
           <p class="muted small"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time></p>
           <p>{{ article.excerpt_or_content | strip_html | truncate: 140 }}</p>
         </li>
+      {%- else -%}
+        {%- if collections.all.products_count == 0 or request.design_mode -%}
+          {%- comment -%} Blog vide : articles d'exemple non cliquables. {%- endcomment -%}
+          {%- for i in (1..3) -%}
+            {%- assign k = i | minus: 1 -%}
+            {%- assign title_key = 'onboarding.article_title_' | append: k -%}
+            <li class="article-card article-card--sample">
+              {% render 'placeholder', type: 'article', ratio: '3/2' %}
+              <h2>{{ title_key | t }}</h2>
+              <p class="muted small"><time datetime="{{ 'now' | date: '%Y-%m-%d' }}">{{ 'now' | date: format: 'date' }}</time></p>
+              <p>{{ 'onboarding.article_excerpt' | t }}</p>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <li class="empty empty--full"><p>{{ 'blog.empty' | t }}</p><a class="btn" href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+        {%- endif -%}
       {%- endfor -%}
     </ul>
     {%- if paginate.pages > 1 -%}

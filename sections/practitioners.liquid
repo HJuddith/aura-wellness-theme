@@ -10,12 +10,12 @@
     <ul class="product-list product-list--grid" role="list" style="--cols:{{ section.settings.columns_desktop }};--cols-m:{{ section.settings.columns_mobile }}">
       {%- for block in section.blocks -%}
         {%- assign b = block.settings -%}
-        <li {{ block.shopify_attributes }}>
+        <li {{ block.shopify_attributes }} data-reveal style="--i:{{ forloop.index0 | modulo: section.settings.columns_desktop }}">
           <article class="practitioner">
             {%- if b.image != blank -%}
               <div class="practitioner__photo">{{ b.image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240,360,480', sizes: '220px', alt: b.image.alt | default: b.name }}</div>
             {%- else -%}
-              {% render 'placeholder', ratio: '1/1', class: 'practitioner__photo' %}
+              {% render 'placeholder', index: forloop.index, ratio: '1/1', class: 'practitioner__photo' %}
             {%- endif -%}
             <h3>{{ b.name }}</h3>
             {%- if b.specialty != blank %}<p class="eyebrow">{{ b.specialty }}</p>{% endif -%}

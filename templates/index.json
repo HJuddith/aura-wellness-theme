@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -9,7 +18,8 @@
       }
     },
     "best_sellers": {
-      "type": "best-sellers"
+      "type": "best-sellers",
+      "settings": {}
     },
     "story": {
       "type": "scrolling-cards",
@@ -40,7 +50,8 @@
         "c1",
         "c2",
         "c3"
-      ]
+      ],
+      "settings": {}
     },
     "market": {
       "type": "market-content",
@@ -49,23 +60,24 @@
           "type": "message",
           "settings": {
             "countries": "FR",
-            "heading": "Complimentary shipping in France",
-            "text": "<p>On orders over €60.</p>"
+            "heading": "Gift cards available",
+            "text": "<p>Offer a treatment or a full spa day, sent by email and ready to print.</p>"
           }
         },
         "m2": {
           "type": "message",
           "settings": {
             "countries": "BE,NL,DE,ES,IT",
-            "heading": "Complimentary shipping in the EU",
-            "text": "<p>On orders over €90.</p>"
+            "heading": "Gift cards across Europe",
+            "text": "<p>Delivered instantly by email, valid on every treatment and package.</p>"
           }
         }
       },
       "block_order": [
         "m1",
         "m2"
-      ]
+      ],
+      "settings": {}
     },
     "trust": {
       "type": "trust-badges",
@@ -107,10 +119,12 @@
         "b3",
         "b4",
         "b5"
-      ]
+      ],
+      "settings": {}
     },
     "newsletter": {
-      "type": "newsletter"
+      "type": "newsletter",
+      "settings": {}
     },
     "treatments": {
       "type": "treatments",
@@ -175,14 +189,161 @@
         "p3"
       ],
       "settings": {}
+    },
+    "rituals": {
+      "type": "rituals",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {}
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Your treatment",
+            "duration": "60 min",
+            "text": "Tailored care from one of our certified therapists."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Tea & rest",
+            "duration": "15 min",
+            "text": "Linger in the relaxation lounge before you leave."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {}
+    },
+    "packages": {
+      "type": "spa-packages",
+      "blocks": {
+        "k1": {
+          "type": "package",
+          "settings": {
+            "featured": true
+          }
+        },
+        "k2": {
+          "type": "package",
+          "settings": {
+            "title": "Couples retreat",
+            "included": "Side-by-side massage\nPrivate hammam\nTea ceremony",
+            "duration": "2 h",
+            "price": "$380",
+            "compare_price": ""
+          }
+        },
+        "k3": {
+          "type": "package",
+          "settings": {
+            "title": "Full-day sanctuary",
+            "included": "Signature massage\nRadiance facial\nBody scrub\nSpa lunch",
+            "duration": "6 h",
+            "price": "$520",
+            "compare_price": "$600"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3"
+      ],
+      "settings": {}
+    },
+    "hours": {
+      "type": "hours-location",
+      "blocks": {
+        "h1": {
+          "type": "hours",
+          "settings": {}
+        },
+        "h2": {
+          "type": "hours",
+          "settings": {
+            "days": "Saturday",
+            "hours": "10:00 – 19:00"
+          }
+        },
+        "h3": {
+          "type": "hours",
+          "settings": {
+            "days": "Sunday",
+            "hours": "10:00 – 17:00"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "settings": {
+        "address": "12 rue des Thermes\n75008 Paris, France",
+        "phone": "+33 1 23 45 67 89",
+        "email": "contact@aura-wellness-demo.com"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {}
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "When should I arrive?",
+            "answer": "<p>Please arrive 15 minutes early to settle in and complete a short health form.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "What should I wear?",
+            "answer": "<p>We provide robes and slippers. Just bring yourself.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I book a treatment while pregnant?",
+            "answer": "<p>Some treatments are not suitable during pregnancy or with certain health conditions. Please let us know when booking so we can advise you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {}
+    },
+    "gift_cards": {
+      "type": "gift-cards",
+      "settings": {}
     }
   },
   "order": [
     "hero",
     "treatments",
-    "best_sellers",
     "story",
+    "rituals",
+    "packages",
     "practitioners",
+    "hours",
+    "gift_cards",
+    "faq",
+    "best_sellers",
     "market",
     "trust",
     "newsletter"

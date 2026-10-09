@@ -112,9 +112,6 @@
     "footer": {
       "name": "Footer",
       "settings": {
-        "show_trust_badges": {
-          "label": "Show trust badges"
-        },
         "header_localization": {
           "content": "Localization"
         },
@@ -127,6 +124,10 @@
         "header_bottom_bar": {
           "content": "Bottom bar"
         },
+        "show_trust_badges": {
+          "label": "Show trust badges in the footer",
+          "info": "The 5 spa badges (therapists, products, hygiene, booking, gift cards), shown above the legal links."
+        },
         "show_payment_icons": {
           "label": "Payment methods"
         },
@@ -137,6 +138,30 @@
         "copyright": {
           "label": "Copyright",
           "info": "Variables: {year} {shop}. Empty = “All rights reserved © year store”."
+        },
+        "color_scheme": {
+          "info": "The darkest scheme (4) follows each theme style: brown, olive or navy."
+        },
+        "header_brand": {
+          "content": "Brand"
+        },
+        "logo": {
+          "label": "Footer logo"
+        },
+        "description": {
+          "label": "Description",
+          "info": "Empty = default spa description."
+        },
+        "header_social": {
+          "content": "Social media"
+        },
+        "show_social": {
+          "label": "Show social media icons",
+          "info": "Links are set in Theme settings > Social media."
+        },
+        "show_legal_links": {
+          "label": "Show legal links",
+          "info": "Store policies (Settings > Policies) and the pages with handles \"mentions-legales\" and \"cookies\" when they exist."
         }
       },
       "blocks": {
@@ -144,10 +169,20 @@
           "name": "Menu",
           "settings": {
             "heading": {
-              "label": "Heading"
+              "label": "Heading",
+              "info": "Empty = automatic translated heading when no menu is selected."
             },
             "menu": {
-              "label": "Menu"
+              "label": "Menu",
+              "info": "Empty = default links below (only links whose page exists)."
+            },
+            "default_links": {
+              "label": "Default links",
+              "options": {
+                "treatments": "Treatments",
+                "none": "None",
+                "explore": "Explore (Journal, Contact, Search)"
+              }
             }
           }
         },
@@ -165,6 +200,9 @@
             },
             "phone": {
               "label": "Phone"
+            },
+            "address": {
+              "label": "Address"
             }
           }
         },
@@ -230,7 +268,8 @@
           "content": "Logo"
         },
         "logo": {
-          "label": "Logo (transparent PNG or SVG)"
+          "label": "Logo (transparent PNG or SVG)",
+          "info": "If empty, the logo from Settings → Brand is used. Height capped at 40px on mobile."
         },
         "logo_width": {
           "label": "Logo width"
@@ -240,7 +279,7 @@
         },
         "menu": {
           "label": "Main menu",
-          "info": "If empty: Treatments, Rituals, About, Journal, Contact (links only appear when the page exists)."
+          "info": "If empty: Home, Treatments, Rituals, Journal, Contact (links only appear when the page exists)."
         },
         "header_options": {
           "content": "Options"
@@ -254,9 +293,6 @@
         "show_account": {
           "label": "Show account icon (when customer accounts are enabled)"
         },
-        "show_scheme_switcher": {
-          "label": "Color palette selector for visitors"
-        },
         "show_localization": {
           "label": "Language / country selector in header"
         },
@@ -269,6 +305,13 @@
         },
         "announcement_scheme": {
           "label": "Announcement color scheme"
+        },
+        "show_logo": {
+          "label": "Show logo"
+        },
+        "show_store_name": {
+          "label": "Show store name",
+          "info": "Displayed next to the logo. Always shown when no logo is set."
         }
       },
       "blocks": {
@@ -276,8 +319,8 @@
           "name": "Mega menu",
           "settings": {
             "menu_item": {
-              "label": "Main menu item",
-              "info": "Must exactly match the title of a top-level menu link (e.g. Catalog)."
+              "label": "Main menu item (handle)",
+              "info": "Handle of the top-level menu link, e.g. treatments for “Treatments”. Case and accents don't matter. You can also paste the link URL (e.g. /collections/treatments)."
             },
             "columns": {
               "label": "Link columns",
@@ -330,7 +373,8 @@
           "label": "Image"
         },
         "height": {
-          "label": "Height"
+          "label": "Height",
+          "info": "0 = height adapts to the content."
         },
         "overlay": {
           "label": "Dark overlay"
@@ -671,6 +715,204 @@
           }
         }
       }
+    },
+    "rituals": {
+      "name": "Ritual",
+      "settings": {
+        "subheading": {
+          "label": "Subheading"
+        },
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "horizontal": "Horizontal timeline",
+            "vertical": "Vertical timeline"
+          }
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Step",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "duration": {
+              "label": "Duration"
+            },
+            "text": {
+              "label": "Description"
+            },
+            "image": {
+              "label": "Image (optional)"
+            }
+          }
+        }
+      }
+    },
+    "spa_packages": {
+      "name": "Spa packages",
+      "settings": {
+        "subheading": {
+          "label": "Subheading"
+        },
+        "button_label": {
+          "label": "Default button label"
+        },
+        "button_link": {
+          "label": "Default booking link"
+        }
+      },
+      "blocks": {
+        "package": {
+          "name": "Package",
+          "settings": {
+            "title": {
+              "label": "Package name"
+            },
+            "featured": {
+              "label": "Highlight this package"
+            },
+            "badge": {
+              "label": "Highlight badge"
+            },
+            "included": {
+              "label": "Included treatments",
+              "info": "One per line."
+            },
+            "duration": {
+              "label": "Total duration"
+            },
+            "product": {
+              "label": "Linked product (optional)",
+              "info": "Uses the product price and compare-at price, and shows the savings automatically."
+            },
+            "price": {
+              "label": "Price",
+              "info": "Shown when no product is linked."
+            },
+            "compare_price": {
+              "label": "Original price (optional)"
+            },
+            "button_label": {
+              "label": "Button label"
+            },
+            "button_link": {
+              "label": "Booking link"
+            }
+          }
+        }
+      }
+    },
+    "hours_location": {
+      "name": "Hours & location",
+      "settings": {
+        "address": {
+          "label": "Address",
+          "info": "Leave empty to use your store address."
+        },
+        "phone": {
+          "label": "Phone",
+          "info": "Leave empty to use your store phone."
+        },
+        "email": {
+          "label": "Email",
+          "info": "Leave empty to use your store email."
+        },
+        "image": {
+          "label": "Map image"
+        },
+        "map_link": {
+          "label": "Map link",
+          "info": "Leave empty to generate a Google Maps link from the address."
+        },
+        "interactive_map": {
+          "label": "Show interactive map",
+          "info": "The map loads only when a visitor clicks it. No third-party cookies before that."
+        }
+      },
+      "blocks": {
+        "hours": {
+          "name": "Opening hours",
+          "settings": {
+            "days": {
+              "label": "Day(s)"
+            },
+            "hours": {
+              "label": "Hours"
+            }
+          }
+        }
+      }
+    },
+    "faq": {
+      "name": "FAQ",
+      "settings": {
+        "subheading": {
+          "label": "Subheading"
+        },
+        "structured_data": {
+          "label": "Add FAQ structured data (SEO)",
+          "info": "Helps search engines understand your questions. Enable it on only one FAQ section per page."
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Question",
+          "settings": {
+            "question": {
+              "label": "Question"
+            },
+            "answer": {
+              "label": "Answer"
+            }
+          }
+        }
+      }
+    },
+    "gift_cards": {
+      "name": "Gift cards",
+      "settings": {
+        "image": {
+          "label": "Image",
+          "info": "Leave empty to use the gift card product image."
+        },
+        "product": {
+          "label": "Gift card product",
+          "info": "Its amounts are listed automatically."
+        },
+        "image_position": {
+          "label": "Image position",
+          "options": {
+            "left": "Left",
+            "right": "Right"
+          }
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link",
+          "info": "Used when no product is selected."
+        }
+      }
+    },
+    "main_contact": {
+      "name": "Contact page",
+      "settings": {
+        "fallback_title": {
+          "label": "Title (if the page has none)"
+        },
+        "info_heading": {
+          "label": "Information heading"
+        }
+      }
     }
   },
   "settings_schema": {
@@ -729,6 +971,10 @@
         "heading_letter_spacing": {
           "label": "Letter spacing (headings)",
           "info": "In hundredths of an em (e.g. 5 = 0.05em)"
+        },
+        "type_display_font": {
+          "label": "Display font",
+          "info": "Large titles (H1 and H2). The heading font is used for smaller headings."
         }
       }
     },

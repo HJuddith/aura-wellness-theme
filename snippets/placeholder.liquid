@@ -1,29 +1,33 @@
 {%- comment -%}
-  Placeholder SVG décoratif (affiché quand aucune image n'est définie).
+  Placeholder décoratif spa (affiché quand aucune image n'est définie).
+  Illustrations SVG au trait dans assets/ (galets, feuille, bougie, lotus, serviettes roulées + composition hero),
+  intégrées en ligne (inline_asset_content) pour hériter de la couleur du schéma, sans requête supplémentaire.
   Paramètres :
-  - type : 'product' | 'collection' | 'hero' | 'article' | 'editorial' | autre = image générique
-  - index : numéro pour alterner (product/collection : 1-6, hero : 1-2)
+  - type : 'product' | 'collection' | 'hero' | 'banner' | 'article' | 'editorial' | autre
+  - index : numéro pour alterner les 5 illustrations
   - ratio : ratio CSS (ex. '4/5'), défaut 1/1
   - class : classes supplémentaires
   Usage : {% render 'placeholder', type: 'product', index: forloop.index, ratio: '4/5' %}
 {%- endcomment -%}
 {%- liquid
-  assign n = index | default: 1 | minus: 1
+  assign spa_set = 'pebbles,leaf,candle,lotus,towel' | split: ','
+  assign n = index | default: 1 | minus: 1 | modulo: 5
   case type
-    when 'product', 'collection'
-      assign n = n | modulo: 6 | plus: 1
-      assign name = type | append: '-' | append: n
     when 'hero', 'banner'
-      assign n = n | modulo: 2 | plus: 1
-      assign name = 'lifestyle-' | append: n
+      assign name = 'hero'
     when 'article'
-      assign name = 'lifestyle-2'
+      assign name = 'leaf'
     when 'editorial'
-      assign name = 'lifestyle-1'
+      if index
+        assign name = spa_set[n]
+      else
+        assign name = 'lotus'
+      endif
     else
-      assign name = 'image'
+      assign name = spa_set[n]
   endcase
+  assign file = 'placeholder-' | append: name | append: '.svg'
 -%}
-<div class="placeholder {{ class }}" aria-hidden="true"{% if ratio %} style="--ph-ratio:{{ ratio }}"{% endif %}>
-  {{- name | placeholder_svg_tag: 'placeholder__svg' -}}
+<div class="placeholder placeholder--{{ name }} {{ class }}" aria-hidden="true"{% if ratio %} style="--ph-ratio:{{ ratio }}"{% endif %}>
+  {{- file | inline_asset_content -}}
 </div>

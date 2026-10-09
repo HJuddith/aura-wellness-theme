@@ -32,22 +32,8 @@
       {%- else -%}
         {%- comment -%} Boutique sans produits : cartes d'exemple pour prévisualiser la section. {%- endcomment -%}
         {%- assign sample_count = section.settings.products_to_show | at_least: 4 | at_most: 8 -%}
-        {%- assign sample_prices = '12000,9500,8000,11000' | split: ',' -%}
         {%- for i in (1..sample_count) -%}
-          {%- assign k = i | minus: 1 | modulo: 4 -%}
-          {%- assign sample_key = 'onboarding.treatment_' | append: k -%}
-          <li>
-            <article class="product-card product-card--sample">
-              <div class="product-card__media">{% render 'placeholder', type: 'product', index: i, class: 'product-card__img' %}</div>
-              {%- if section.settings.badge_text != blank -%}
-                <div class="product-card__badges"><span class="badge" style="{% if section.settings.badge_bg != blank %}background:{{ section.settings.badge_bg }};{% endif %}{% if section.settings.badge_color != blank %}color:{{ section.settings.badge_color }};{% endif %}">{{ section.settings.badge_text }}</span></div>
-              {%- endif -%}
-              <div class="product-card__info">
-                <h3 class="product-card__title">{{ sample_key | t }}</h3>
-                <div class="price"><span class="price__current">{{ 'products.from' | t }} {{ sample_prices[k] | plus: 0 | money_without_trailing_zeros }}</span></div>
-              </div>
-            </article>
-          </li>
+          <li>{% render 'sample-card', index: i, badge_text: section.settings.badge_text, badge_bg: section.settings.badge_bg, badge_color: section.settings.badge_color %}</li>
         {%- endfor -%}
       {%- endfor -%}
     </ul>

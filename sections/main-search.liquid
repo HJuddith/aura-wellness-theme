@@ -24,6 +24,20 @@
         {%- endif -%}
       {%- endif -%}
     {%- endpaginate -%}
+    {%- if search.performed == false or search.results_count == 0 -%}
+      {%- comment -%} Recherche vide ou sans résultat : soins populaires + liens rapides (seulement vers des pages existantes). {%- endcomment -%}
+      {% render 'suggested-products', heading_key: 'onboarding.popular_treatments' %}
+      <nav class="quick-links" aria-label="{{ 'onboarding.quick_links' | t }}">
+        <h2 class="h3">{{ 'onboarding.quick_links' | t }}</h2>
+        <ul role="list">
+          {%- if pages['faq'] != empty %}<li><a class="link-arrow" href="{{ pages['faq'].url }}">{{ pages['faq'].title }}</a></li>{% endif -%}
+          {%- if pages['booking'] != empty %}<li><a class="link-arrow" href="{{ pages['booking'].url }}">{{ pages['booking'].title }}</a></li>{% endif -%}
+          {%- if collections['gift-cards'] != blank %}<li><a class="link-arrow" href="{{ collections['gift-cards'].url }}">{{ 'onboarding.gift_cards' | t }}</a></li>{% endif -%}
+          {%- if pages['contact'] != empty %}<li><a class="link-arrow" href="{{ pages['contact'].url }}">{{ 'navigation.contact' | t }}</a></li>{% endif -%}
+          <li><a class="link-arrow" href="{{ routes.collections_url }}">{{ 'navigation.rituals' | t }}</a></li>
+        </ul>
+      </nav>
+    {%- endif -%}
   </div>
 </section>
 {% schema %}

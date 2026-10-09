@@ -2,7 +2,12 @@
   <div class="page-width">
     <h1>{{ 'cart.title' | t }}</h1>
     {%- if cart.item_count == 0 -%}
-      <div class="empty"><p>{{ 'cart.empty' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></div>
+      <div class="empty">
+        <p class="empty__title h3">{{ 'cart.empty_title' | t }}</p>
+        <p>{{ 'cart.empty_text' | t }}</p>
+        {% render 'empty-actions' %}
+      </div>
+      {% render 'suggested-products', heading_key: 'onboarding.popular_treatments' %}
     {%- else -%}
       <form action="{{ routes.cart_url }}" method="post" class="cart-page__grid">
         <div>

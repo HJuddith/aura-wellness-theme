@@ -1,8 +1,40 @@
 <section class="not-found color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}">
-  <div class="page-width page--narrow" style="text-align:center">
-    <h1>{{ 'general.404_title' | t }}</h1>
-    <p>{{ 'general.404_text' | t }}</p>
-    <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+  {%- liquid
+    assign treatments_url = routes.all_products_collection_url
+    if collections['treatments'] != blank
+      assign treatments_url = collections['treatments'].url
+    endif
+  -%}
+  <div class="page-width">
+    <div class="page--narrow not-found__head">
+      <h1>{{ 'general.404_title' | t }}</h1>
+      <p>{{ 'general.404_text' | t }}</p>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+        <label class="visually-hidden" for="nf-q">{{ 'header.search' | t }}</label>
+        <input id="nf-q" type="search" name="q" placeholder="{{ 'header.search_placeholder' | t }}">
+        <button class="btn" type="submit">{{ 'header.search' | t }}</button>
+      </form>
+    </div>
+    {%- comment -%} Chaque lien pointe vers une cible qui existe (jamais une autre 404). {%- endcomment -%}
+    <ul class="link-cards" role="list">
+      <li class="link-card">
+        <h2 class="h3"><a href="{{ treatments_url }}">{{ 'navigation.treatments' | t }}</a></h2>
+        <p class="muted">{{ 'onboarding.link_treatments' | t }}</p>
+      </li>
+      <li class="link-card">
+        <h2 class="h3"><a href="{{ routes.collections_url }}">{{ 'navigation.rituals' | t }}</a></h2>
+        <p class="muted">{{ 'onboarding.link_rituals' | t }}</p>
+      </li>
+      <li class="link-card">
+        {%- if pages['contact'] != empty -%}
+          <h2 class="h3"><a href="{{ pages['contact'].url }}">{{ 'navigation.contact' | t }}</a></h2>
+          <p class="muted">{{ 'onboarding.link_contact' | t }}</p>
+        {%- else -%}
+          <h2 class="h3"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></h2>
+          <p class="muted">{{ 'onboarding.link_home' | t }}</p>
+        {%- endif -%}
+      </li>
+    </ul>
   </div>
 </section>
 {% schema %}

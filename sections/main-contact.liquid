@@ -1,0 +1,183 @@
+{%- comment -%}
+  Aura Wellness — Page contact (template page.contact). Formulaire natif Shopify (envoyé à l'e-mail de la boutique)
+  + colonne d'infos : adresse / téléphone / e-mail (réglages de la section, sinon ceux de la boutique) et horaires (blocs).
+  Page sans contenu : texte d'introduction par défaut.
+{%- endcomment -%}
+{%- liquid
+  assign address = section.settings.address
+  if address == blank and shop.address.address1 != blank
+    assign address = shop.address.address1 | append: ', ' | append: shop.address.zip | append: ' ' | append: shop.address.city | append: ', ' | append: shop.address.country
+  endif
+  assign phone = section.settings.phone | default: shop.phone
+  assign email = section.settings.email | default: shop.email
+  assign has_info = false
+  if address != blank or phone != blank or email != blank or section.blocks.size > 0
+    assign has_info = true
+  endif
+-%}
+<section class="contact color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}">
+  <div class="page-width contact__grid">
+    <div class="contact__main">
+      <h1>{{ page.title | default: section.settings.fallback_title }}</h1>
+      {%- if page.content != blank -%}
+        <div class="rte">{{ page.content }}</div>
+      {%- else -%}
+        <p class="contact__intro">{{ 'contact.intro' | t }}</p>
+      {%- endif -%}
+      {%- form 'contact', id: 'ContactForm', class: 'contact__form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-ok" role="status">{{ 'contact.success' | t }}</p>
+        {%- elsif form.errors -%}
+          <p class="form-error" role="alert">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        <div class="contact__row">
+          <div class="field"><label for="ct-name">{{ 'contact.name' | t }}</label><input id="ct-name" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}"></div>
+          <div class="field"><label for="ct-email">{{ 'contact.email' | t }} <span aria-hidden="true">*</span></label><input id="ct-email" type="email" name="contact[email]" autocomplete="email" value="{{ form.email }}" required aria-required="true"></div>
+        </div>
+        <div class="field"><label for="ct-phone">{{ 'contact.phone' | t }}</label><input id="ct-phone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></div>
+        <div class="field"><label for="ct-body">{{ 'contact.message' | t }}</label><textarea id="ct-body" name="contact[body]" rows="6">{{ form.body }}</textarea></div>
+        <button class="btn" type="submit">{{ 'contact.send' | t }}</button>
+      {%- endform -%}
+    </div>
+    {%- if has_info or request.design_mode -%}
+      <aside class="contact__info" aria-labelledby="ct-info-{{ section.id }}">
+        <h2 id="ct-info-{{ section.id }}" class="h3">{{ section.settings.info_heading }}</h2>
+        {%- if has_info -%}
+          {%- if address != blank %}<address class="location__address">{{ address | escape | newline_to_br }}</address>{% endif -%}
+          <ul class="location__links" role="list">
+            {%- if phone != blank %}<li><a class="link-arrow" href="tel:{{ phone | remove: ' ' | remove: '.' }}">{{ phone }}</a></li>{% endif -%}
+            {%- if email != blank %}<li><a class="link-arrow" href="mailto:{{ email }}">{{ email }}</a></li>{% endif -%}
+          </ul>
+          {%- if section.blocks.size > 0 -%}
+            <h3 class="location__subtitle">{{ 'hours_location.opening_hours' | t }}</h3>
+            <dl class="location__hours">
+              {%- for block in section.blocks -%}
+                <div {{ block.shopify_attributes }}><dt>{{ block.settings.days }}</dt><dd>{{ block.settings.hours }}</dd></div>
+              {%- endfor -%}
+            </dl>
+          {%- endif -%}
+        {%- else -%}
+          <p class="onboarding-note">{{ 'contact.onboarding' | t }}</p>
+        {%- endif -%}
+      </aside>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_contact.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "fallback_title",
+      "label": "t:sections.main_contact.settings.fallback_title.label",
+      "default": "Contact"
+    },
+    {
+      "type": "text",
+      "id": "info_heading",
+      "label": "t:sections.main_contact.settings.info_heading.label",
+      "default": "Visit us"
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "label": "t:sections.hours_location.settings.address.label",
+      "info": "t:sections.hours_location.settings.address.info"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "t:sections.hours_location.settings.phone.label",
+      "info": "t:sections.hours_location.settings.phone.info"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "t:sections.hours_location.settings.email.label",
+      "info": "t:sections.hours_location.settings.email.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ],
+      "default": "normal"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hours",
+      "name": "t:sections.hours_location.blocks.hours.name",
+      "limit": 7,
+      "settings": [
+        {
+          "type": "text",
+          "id": "days",
+          "label": "t:sections.hours_location.blocks.hours.settings.days.label",
+          "default": "Monday – Friday"
+        },
+        {
+          "type": "text",
+          "id": "hours",
+          "label": "t:sections.hours_location.blocks.hours.settings.hours.label",
+          "default": "9:00 – 20:00"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
