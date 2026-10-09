@@ -33,7 +33,6 @@
     "menu": "Menu",
     "search": "Rechercher",
     "search_placeholder": "Rechercher un produit, une collection…",
-    "account": "Mon compte",
     "cart": "Panier",
     "main_navigation": "Navigation principale",
     "open_submenu": "Ouvrir le sous-menu : {{ title }}",
