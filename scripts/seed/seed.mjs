@@ -3,6 +3,7 @@
 //   node --env-file=scripts/seed/.env scripts/seed/seed.mjs --dry-run          → lecture seule, affiche ce qui serait fait
 //   node --env-file=scripts/seed/.env scripts/seed/seed.mjs                    → exécution réelle
 //   node --env-file=scripts/seed/.env scripts/seed/seed.mjs --only=pages,menus → étapes choisies
+//   … --only=menus --reset-menus → réécrit main-menu et footer à l'identique (sinon : ajout des seuls liens absents)
 // Étapes : collections, products, reviews, blog, pages, menus, policies (dans cet ordre).
 // L'étape reviews exige les droits write_metaobject_definitions et write_metaobjects sur l'app.
 import { gql, check, hasCredentials } from './lib/shopify.mjs';
@@ -15,6 +16,7 @@ import { reviewDefinition, reviews } from './data/reviews.mjs';
 
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry-run');
+const RESET_MENUS = args.includes('--reset-menus');
 const ONLY = (args.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 const STEPS = ['collections', 'products', 'reviews', 'blog', 'pages', 'menus', 'policies'];
 const run = (step) => !ONLY.length || ONLY.includes(step);
@@ -259,20 +261,42 @@ async function resolveRefs() {
   }
 }
 
+// Menu existant : on garde les liens du marchand (titres, ordre, sous-menus) et on n'insère que les liens absents,
+// juste après le lien qui les précède dans data/menus.mjs. Un lien est « présent » s'il vise la même ressource/URL ou porte le même titre.
+const MENU_ITEM = 'id title type url resourceId tags';
+const MENU_ITEMS = `items { ${MENU_ITEM} items { ${MENU_ITEM} items { ${MENU_ITEM} } } }`;
+const toUpdateInput = (i) => ({ id: i.id, title: i.title, type: i.type, tags: i.tags || [], ...(i.resourceId ? { resourceId: i.resourceId } : { url: i.url }), items: (i.items || []).map(toUpdateInput) });
+const sameLink = (a, b) => (b.resourceId ? a.resourceId === b.resourceId : a.type === b.type && a.url === b.url) || a.title.trim().toLowerCase() === b.title.trim().toLowerCase();
+
 async function seedMenus() {
   console.log('\nMenus');
   await resolveRefs();
-  const existing = Object.fromEntries((await gql(`{ menus(first: 50) { nodes { id handle } } }`)).menus.nodes.map((m) => [m.handle, m.id]));
+  const existing = Object.fromEntries((await gql(`{ menus(first: 50) { nodes { id handle title ${MENU_ITEMS} } } }`)).menus.nodes.map((m) => [m.handle, m]));
   for (const m of menus) {
     await attempt('menu', m.handle, async () => {
       const missing = m.items.filter((i) => i.ref && !refs[i.ref]).map((i) => i.ref);
-      const items = m.items.filter((i) => !i.ref || refs[i.ref]).map((i) => (
+      const note = missing.length ? ` (manquants : ${missing.join(', ')})` : '';
+      let items = m.items.filter((i) => !i.ref || refs[i.ref]).map((i) => (
         i.ref ? { title: i.title, type: i.type, resourceId: refs[i.ref] } : { title: i.title, type: i.type, url: i.url }));
-      const id = existing[m.handle];
-      log(id ? 'update' : 'create', 'menu', m.handle, items.map((i) => i.title).join(', ') + (missing.length ? ` (manquants : ${missing.join(', ')})` : ''));
+      const cur = existing[m.handle], id = cur?.id;
+      let title = m.title;
+      if (cur && !RESET_MENUS) {
+        const merged = cur.items.map(toUpdateInput), added = [];
+        items.forEach((w, k) => {
+          if (merged.some((o) => sameLink(o, w))) return;
+          const after = items.slice(0, k).reverse().map((p) => merged.findIndex((o) => sameLink(o, p))).find((x) => x >= 0);
+          merged.splice(after === undefined ? merged.length : after + 1, 0, w);
+          added.push(w.title);
+        });
+        if (!added.length) { log('skip', 'menu', m.handle, `déjà à jour : ${merged.map((i) => i.title).join(', ')}${note}`); return; }
+        log('update', 'menu', m.handle, `ajout de ${added.join(', ')} → ${merged.map((i) => i.title).join(', ')}${note}`);
+        items = merged; title = cur.title;
+      } else {
+        log(id ? 'update' : 'create', 'menu', m.handle, items.map((i) => i.title).join(', ') + (id ? ' (réécriture --reset-menus)' : '') + note);
+      }
       if (DRY) return;
       const d = id
-        ? await gql(`mutation($id: ID!, $title: String!, $items: [MenuItemUpdateInput!]!) { menuUpdate(id: $id, title: $title, items: $items) { menu { id } userErrors { field message } } }`, { id, title: m.title, items })
+        ? await gql(`mutation($id: ID!, $title: String!, $items: [MenuItemUpdateInput!]!) { menuUpdate(id: $id, title: $title, items: $items) { menu { id } userErrors { field message } } }`, { id, title, items })
         : await gql(`mutation($title: String!, $handle: String!, $items: [MenuItemCreateInput!]!) { menuCreate(title: $title, handle: $handle, items: $items) { menu { id } userErrors { field message } } }`, { title: m.title, handle: m.handle, items });
       check(d.menuUpdate || d.menuCreate, 'menu');
     });

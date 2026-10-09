@@ -177,7 +177,11 @@ Shopify has no native booking system. Aura Wellness connects to the booking tool
 
 1. In **Online Store > Pages**, create a page called "Reviews".
 2. In the **Theme template** field, choose **page.reviews**.
-3. Add the page to your menu.
+3. Add the page to your main menu, ideally after your treatments: reviews are the first thing spa clients check.
+
+### Reviews in the main menu
+
+In the demo stores, **Reviews is in the main menu by default** (Home, Treatments, Rituals, Reviews, Journal, Contact) and in the footer. To remove it from the header, go to **Online Store > Navigation > Main menu** and delete the Reviews item. The page and the footer link stay.
 
 ### Display reviews
 

@@ -63,10 +63,12 @@
             </fieldset>
             <div class="field">
               <label for="{{ fid }}-treatment">{{ 'reviews.form_treatment' | t }}</label>
+              <div class="select-premium select-premium--field">
               <select id="{{ fid }}-treatment" name="contact[Treatment]">
                 <option value="">{{ 'reviews.form_treatment_none' | t }}</option>
                 {%- for p in treatments.products limit: 50 -%}<option value="{{ p.title | escape }}">{{ p.title }}</option>{%- endfor -%}
-              </select>
+              </select>{% render 'icon', name: 'chevron', size: 16 %}
+              </div>
             </div>
           </div>
           <div class="field"><label for="{{ fid }}-title">{{ 'reviews.form_title' | t }}</label><input id="{{ fid }}-title" type="text" name="contact[Title]" maxlength="120"></div>

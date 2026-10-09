@@ -1,4 +1,5 @@
-// Menus par défaut de toute boutique : "main-menu" et "footer" (mis à jour, jamais dupliqués).
+// Menus par défaut de toute boutique : "main-menu" et "footer" (jamais dupliqués).
+// Menu existant : seuls les liens absents sont ajoutés, à leur place (--reset-menus pour réécrire le menu à l'identique).
 // target : { type, url } pour les liens fixes, { type, ref } pour une ressource créée par le script (résolue en ID).
 export const menus = [
   {
@@ -7,6 +8,7 @@ export const menus = [
       { title: 'Home', type: 'FRONTPAGE', url: '/' },
       { title: 'Treatments', type: 'COLLECTION', ref: 'collection:treatments' },
       { title: 'Rituals', type: 'COLLECTIONS', url: '/collections' },
+      { title: 'Reviews', type: 'PAGE', ref: 'page:reviews' }, // les avis : 1er critère de choix d'un spa
       { title: 'Journal', type: 'BLOG', ref: 'blog:news' },
       { title: 'Contact', type: 'PAGE', ref: 'page:contact' },
     ],

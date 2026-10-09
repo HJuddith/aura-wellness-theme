@@ -65,22 +65,22 @@
       {%- if total > 0 -%}
         <div class="reviews__filters" role="group" aria-label="{{ 'reviews.filters' | t }}">
           {%- if section.settings.filter_rating -%}
-            <label>{{ 'reviews.filter_rating' | t }}
-              <select data-rf="rating"><option value="0">{{ 'search.all' | t }}</option>
+            <div class="select-premium"><label for="rf-rating-{{ section.id }}">{{ 'reviews.filter_rating' | t }}</label>
+              <select id="rf-rating-{{ section.id }}" data-rf="rating"><option value="0">{{ 'search.all' | t }}</option>
                 {%- for n in (1..5) reversed -%}<option value="{{ n }}">{{ 'reviews.stars_and_up' | t: n: n }}</option>{%- endfor -%}
-              </select></label>
+              </select>{% render 'icon', name: 'chevron', size: 16 %}</div>
           {%- endif -%}
           {%- if section.settings.filter_type and type_list.size > 0 -%}
-            <label>{{ 'reviews.filter_type' | t }}
-              <select data-rf="type"><option value="">{{ 'search.all' | t }}</option>
+            <div class="select-premium"><label for="rf-type-{{ section.id }}">{{ 'reviews.filter_type' | t }}</label>
+              <select id="rf-type-{{ section.id }}" data-rf="type"><option value="">{{ 'search.all' | t }}</option>
                 {%- for t in type_list -%}<option value="{{ t | escape }}">{{ t }}</option>{%- endfor -%}
-              </select></label>
+              </select>{% render 'icon', name: 'chevron', size: 16 %}</div>
           {%- endif -%}
           {%- if section.settings.filter_date -%}
-            <label>{{ 'reviews.filter_date' | t }}
-              <select data-rf="date"><option value="0">{{ 'reviews.any_time' | t }}</option>
+            <div class="select-premium"><label for="rf-date-{{ section.id }}">{{ 'reviews.filter_date' | t }}</label>
+              <select id="rf-date-{{ section.id }}" data-rf="date"><option value="0">{{ 'reviews.any_time' | t }}</option>
                 <option value="30">{{ 'reviews.last_30' | t }}</option><option value="90">{{ 'reviews.last_90' | t }}</option><option value="365">{{ 'reviews.last_year' | t }}</option>
-              </select></label>
+              </select>{% render 'icon', name: 'chevron', size: 16 %}</div>
           {%- endif -%}
           <p class="reviews__shown" role="status" aria-live="polite" data-rv-status></p>
         </div>

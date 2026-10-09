@@ -131,6 +131,10 @@
           if blogs['news'] != empty and request.path contains blogs['news'].url
             assign cur_journal = true
           endif
+          assign cur_reviews = false
+          if pages['reviews'] != empty and request.path == pages['reviews'].url
+            assign cur_reviews = true
+          endif
           assign cur_contact = false
           if pages['contact'] != empty and request.path == pages['contact'].url
             assign cur_contact = true
@@ -139,6 +143,7 @@
         <li class="nav__item"><a class="nav__link" href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>{{ 'navigation.home' | t }}</a></li>
         <li class="nav__item"><a class="nav__link" href="{{ routes.all_products_collection_url }}"{% if cur_treat %} aria-current="page"{% endif %}>{{ 'navigation.treatments' | t }}</a></li>
         <li class="nav__item"><a class="nav__link" href="{{ routes.collections_url }}"{% if cur_rituals %} aria-current="page"{% endif %}>{{ 'navigation.rituals' | t }}</a></li>
+        {%- if pages['reviews'] != empty %}<li class="nav__item"><a class="nav__link" href="{{ pages['reviews'].url }}"{% if cur_reviews %} aria-current="page"{% endif %}>{{ 'navigation.reviews' | t }}</a></li>{% endif -%}
         {%- if blogs['news'] != empty %}<li class="nav__item"><a class="nav__link" href="{{ blogs['news'].url }}"{% if cur_journal %} aria-current="page"{% endif %}>{{ 'navigation.journal' | t }}</a></li>{% endif -%}
         {%- if pages['contact'] != empty %}<li class="nav__item"><a class="nav__link" href="{{ pages['contact'].url }}"{% if cur_contact %} aria-current="page"{% endif %}>{{ 'navigation.contact' | t }}</a></li>{% endif -%}
       {%- endif -%}
@@ -216,6 +221,7 @@
           <li><a href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>{{ 'navigation.home' | t }}</a></li>
           <li><a href="{{ routes.all_products_collection_url }}"{% if cur_treat %} aria-current="page"{% endif %}>{{ 'navigation.treatments' | t }}</a></li>
           <li><a href="{{ routes.collections_url }}"{% if cur_rituals %} aria-current="page"{% endif %}>{{ 'navigation.rituals' | t }}</a></li>
+          {%- if pages['reviews'] != empty %}<li><a href="{{ pages['reviews'].url }}"{% if cur_reviews %} aria-current="page"{% endif %}>{{ 'navigation.reviews' | t }}</a></li>{% endif -%}
           {%- if blogs['news'] != empty %}<li><a href="{{ blogs['news'].url }}"{% if cur_journal %} aria-current="page"{% endif %}>{{ 'navigation.journal' | t }}</a></li>{% endif -%}
           {%- if pages['contact'] != empty %}<li><a href="{{ pages['contact'].url }}"{% if cur_contact %} aria-current="page"{% endif %}>{{ 'navigation.contact' | t }}</a></li>{% endif -%}
         {%- endif -%}
@@ -242,17 +248,17 @@
         <button class="icon-btn" type="button" data-search-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
       </form>
       <div class="search-filters" data-search-filters hidden>
-        <label>{{ 'search.filter_category' | t }}
-          <select data-sf="type"><option value="">{{ 'search.all' | t }}</option></select>
-        </label>
-        <label>{{ 'search.filter_price' | t }}
-          <select data-sf="price">
+        <div class="select-premium"><label for="sf-type">{{ 'search.filter_category' | t }}</label>
+          <select id="sf-type" data-sf="type"><option value="">{{ 'search.all' | t }}</option></select>{% render 'icon', name: 'chevron', size: 16 %}
+        </div>
+        <div class="select-premium"><label for="sf-price">{{ 'search.filter_price' | t }}</label>
+          <select id="sf-price" data-sf="price">
             <option value="">{{ 'search.all' | t }}</option>
             <option value="2500">{{ 'search.under' | t: amount: a1 }}</option>
             <option value="5000">{{ 'search.under' | t: amount: a2 }}</option>
             <option value="10000">{{ 'search.under' | t: amount: a3 }}</option>
-          </select>
-        </label>
+          </select>{% render 'icon', name: 'chevron', size: 16 %}
+        </div>
         <label class="check"><input type="checkbox" data-sf="available"> {{ 'search.in_stock_only' | t }}</label>
       </div>
       <div class="search-history" data-search-history></div>
@@ -307,7 +313,8 @@
       "type": "link_list",
       "id": "menu",
       "label": "t:sections.header.settings.menu.label",
-      "info": "t:sections.header.settings.menu.info"
+      "info": "t:sections.header.settings.menu.info",
+      "default": "main-menu"
     },
     {
       "type": "header",

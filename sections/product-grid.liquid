@@ -58,7 +58,7 @@
           </button>
         {%- endif -%}
         {%- if section.settings.enable_sorting and allowed.size > 0 -%}
-          <div class="pg-pill pg-pill--select pg__sort">
+          <div class="pg-pill select-premium pg__sort">
             <label for="sort-{{ section.id }}">{{ 'collection.sort_by' | t }}</label>
             <select id="sort-{{ section.id }}" name="sort_by" form="pg-form" data-autosubmit>
               {%- for option in collection.sort_options -%}
