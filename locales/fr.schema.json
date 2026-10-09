@@ -312,6 +312,10 @@
         "show_store_name": {
           "label": "Afficher le nom de la boutique",
           "info": "Affiché à côté du logo. Toujours visible si aucun logo n'est défini."
+        },
+        "customer_account_menu": {
+          "label": "Menu du compte",
+          "info": "Liens affichés dans le panneau du compte (commandes, profil…). Par défaut : customer-account-main-menu."
         }
       },
       "blocks": {
@@ -400,9 +404,6 @@
     },
     "main_cart": {
       "name": "Panier"
-    },
-    "main_customers": {
-      "name": "Pages client"
     },
     "main_list_collections": {
       "name": "Liste des collections"

@@ -177,7 +177,7 @@
         "max": 160,
         "step": 8,
         "label": "t:settings_schema.layout.settings.section_spacing.label",
-        "default": 96,
+        "default": 80,
         "unit": "px"
       },
       {

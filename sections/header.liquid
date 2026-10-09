@@ -33,10 +33,6 @@
 <header class="site-header color-{{ scheme }}">
   <div class="page-width site-header__inner">
 
-    <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-toggle-menu>
-      {% render 'icon', name: 'menu' %}<span class="visually-hidden">{{ 'header.menu' | t }}</span>
-    </button>
-
     {%- liquid
       comment
         Logo de la section, sinon celui de l'admin (Paramètres → Marque).
@@ -161,22 +157,41 @@
         </button>
       {%- endif -%}
 
+      {%- comment -%}
+        Compte : composant natif <shopify-account> (requis Theme Store) — connexion sans mot de passe, Shop, réseaux sociaux,
+        panneau compte + menu (commandes, profil). Script injecté par Shopify. Déconnecté : notre icône ; connecté : avatar.
+      {%- endcomment -%}
       {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
-        <a class="icon-btn header-account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
-          {% render 'icon', name: 'user' %}<span class="visually-hidden">{{ 'header.account' | t }}</span>
-        </a>
+        <div class="header-account">
+          <shopify-account menu="{{ section.settings.customer_account_menu | default: 'customer-account-main-menu' }}">
+            {%- if customer -%}
+              <span class="header-account__fallback" aria-hidden="true"></span>
+            {%- else -%}
+              <span slot="signed-out-avatar" class="header-account__icon" aria-hidden="true">{% render 'icon', name: 'user' %}</span>
+            {%- endif -%}
+          </shopify-account>
+        </div>
       {%- endif -%}
 
       <a class="icon-btn cart-link" href="{{ routes.cart_url }}" data-cart-link aria-haspopup="dialog"{% if settings.cart_type == 'drawer' %} aria-expanded="false" aria-controls="cart-drawer"{% endif %}>
         {% render 'icon', name: 'cart' %}<span class="visually-hidden">{{ 'header.cart' | t }}</span>
         <span class="cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count>{{ cart.item_count }}</span>
       </a>
+
+      {%- comment -%} Burger à droite (< 990px), dernier élément : ordre DOM = ordre visuel = ordre de tabulation ; ouvre le tiroir droit {%- endcomment -%}
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-toggle-menu>
+        {% render 'icon', name: 'menu' %}<span class="visually-hidden">{{ 'header.menu' | t }}</span>
+      </button>
     </div>
   </div>
 
   {%- comment -%} ---------- MENU MOBILE ---------- {%- endcomment -%}
-  <div id="mobile-menu" class="mobile-menu color-{{ scheme }}" hidden>
-    <nav aria-label="{{ 'header.main_navigation' | t }}">
+  <div class="mobile-menu-backdrop" data-close-menu aria-hidden="true"></div>
+  <div id="mobile-menu" class="mobile-menu color-{{ scheme }}" role="dialog" aria-modal="true" aria-label="{{ 'header.menu' | t | escape }}" hidden>
+    <div class="mobile-menu__head">
+      <button class="icon-btn" type="button" data-close-menu>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="{{ 'header.main_navigation' | t }}">
       <ul role="list">
         {%- if menu != blank -%}
           {%- for link in menu.links -%}
@@ -206,11 +221,8 @@
         {%- endif -%}
       </ul>
     </nav>
-    {%- comment -%} Compte (masqué dans le header < 750px) + langue/pays (masqués dans le header < 990px) {%- endcomment -%}
+    {%- comment -%} Langue/pays (masqués dans le header < 990px). Le compte reste dans le header à toutes les largeurs. {%- endcomment -%}
     <div class="mobile-menu__footer">
-      {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
-        <a class="mobile-menu__account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% render 'icon', name: 'user' %}<span>{{ 'header.account' | t }}</span></a>
-      {%- endif -%}
       {%- if section.settings.show_localization -%}
         {%- render 'localization-form', id: 'mobile-loc', show_language: true, show_country: true -%}
       {%- endif -%}
@@ -324,6 +336,13 @@
       "id": "show_account",
       "label": "t:sections.header.settings.show_account.label",
       "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "customer_account_menu",
+      "label": "t:sections.header.settings.customer_account_menu.label",
+      "info": "t:sections.header.settings.customer_account_menu.info",
+      "default": "customer-account-main-menu"
     },
     {
       "type": "checkbox",

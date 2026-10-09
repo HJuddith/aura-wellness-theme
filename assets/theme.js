@@ -19,7 +19,8 @@
   /* ---------- Menu mobile ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-toggle-menu]');
-    if (t) { if ($('#mobile-menu').hidden) openMenu(t); else closeMenu(); return; }
+    if (t) { if (!menuIsOpen()) openMenu(t); else closeMenu(); return; }
+    if (e.target.closest('[data-close-menu]')) { closeMenu(); return; }
     /* Mega menu : bouton chevron (clavier / tactile) */
     var tg = e.target.closest('.nav__toggle');
     $$('.nav__item.is-open').forEach(function (li) { if (!tg || li !== tg.parentNode) { li.classList.remove('is-open'); var b = $('.nav__toggle', li); if (b) b.setAttribute('aria-expanded', 'false'); } });
@@ -36,13 +37,22 @@
   var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
   function focusables(c) { return $$(FOCUSABLE, c).filter(function (el) { return el.offsetWidth || el.offsetHeight || el.getClientRects().length; }); }
   function focusFirst(c) { var f = focusables(c); if (f[0]) f[0].focus(); }
-  var menuOpener = null;
-  function openMenu(btn) { var m = $('#mobile-menu'); if (!m) return; menuOpener = btn; m.hidden = false; btn.setAttribute('aria-expanded', 'true'); focusFirst(m); }
-  function closeMenu() { var m = $('#mobile-menu'); if (!m || m.hidden) return; m.hidden = true; if (menuOpener) { menuOpener.setAttribute('aria-expanded', 'false'); menuOpener.focus(); } }
-  /* Zone piégée = panneau ouvert (+ son bouton pour le menu mobile, qui reste un disclosure sous le header) */
+  /* Tiroir droit : hidden retiré → reflow → classe (transition 300ms) ; à la fermeture, hidden remis après la transition */
+  var menuOpener = null, menuTimer;
+  function menuIsOpen() { return document.body.classList.contains('menu-open'); }
+  function openMenu(btn) { var m = $('#mobile-menu'); if (!m) return; clearTimeout(menuTimer); menuOpener = btn; m.hidden = false; void m.offsetWidth; document.body.classList.add('menu-open'); lockScroll(true); btn.setAttribute('aria-expanded', 'true'); focusFirst(m); }
+  function closeMenu() {
+    var m = $('#mobile-menu'); if (!m || !menuIsOpen()) return;
+    document.body.classList.remove('menu-open'); lockScroll(false);
+    menuTimer = setTimeout(function () { m.hidden = true; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300);
+    if (menuOpener) { menuOpener.setAttribute('aria-expanded', 'false'); menuOpener.focus(); menuOpener = null; }
+  }
+  /* Passage en desktop (menu horizontal) : on referme le tiroir pour libérer le scroll */
+  var mqDesk = matchMedia('(min-width: 990px)'); if (mqDesk.addEventListener) mqDesk.addEventListener('change', function (q) { if (q.matches) closeMenu(); });
+  /* Zone piégée = panneau ouvert (tiroir menu, overlay recherche ou tiroir filtres) */
   function trapTab(e) {
     var f = null, m = $('#mobile-menu'), so = $('#search-overlay');
-    if (m && !m.hidden && menuOpener) f = [menuOpener].concat(focusables(m));
+    if (m && menuIsOpen()) f = focusables(m);
     else if (so && !so.hidden) f = focusables(so);
     else if (pgDrawer()) f = focusables(pgDrawer());
     if (!f || !f.length) return;

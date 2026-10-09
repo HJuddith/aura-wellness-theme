@@ -117,6 +117,12 @@
                   <div class="rte">{{ r.merchant_reply | escape | newline_to_br }}</div>
                 </div>
               {%- endif -%}
+              {%- comment -%} Visible seulement dans l'éditeur de thème (le marchand) : ouvre l'avis dans l'admin pour remplir merchant_reply. {%- endcomment -%}
+              {%- if request.design_mode -%}
+                <a class="review__admin-reply link-arrow" href="https://{{ shop.permanent_domain }}/admin/content/metaobjects/entries/{{ r.system.type }}/{{ r.system.id }}" target="_blank" rel="noopener">
+                  {%- if r.merchant_reply.value != blank %}{{ 'reviews.edit_reply' | t }}{% else %}{{ 'reviews.reply' | t }}{% endif -%}
+                </a>
+              {%- endif -%}
             </li>
           {%- endfor -%}
         </ul>

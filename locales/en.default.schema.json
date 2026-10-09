@@ -312,6 +312,10 @@
         "show_store_name": {
           "label": "Show store name",
           "info": "Displayed next to the logo. Always shown when no logo is set."
+        },
+        "customer_account_menu": {
+          "label": "Account menu",
+          "info": "Links shown in the account panel (orders, profile…). Default: customer-account-main-menu."
         }
       },
       "blocks": {
@@ -400,9 +404,6 @@
     },
     "main_cart": {
       "name": "Cart"
-    },
-    "main_customers": {
-      "name": "Customer pages"
     },
     "main_list_collections": {
       "name": "Collections list"
