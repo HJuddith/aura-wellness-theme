@@ -19,7 +19,8 @@
     "back_to": "Back to {{ title }}",
     "404_title": "Page not found",
     "404_text": "The page you are looking for does not exist.",
-    "home": "Back to home"
+    "home": "Back to home",
+    "new_window": "opens in a new window"
   },
   "navigation": {
     "treatments": "Treatments",
@@ -124,7 +125,25 @@
     "no_match": "No review matches these filters.",
     "none": "No reviews yet.",
     "verified": "Verified purchase",
-    "reply_label": "Response from the spa"
+    "reply_label": "Response from the spa",
+    "write_review": "Write a review",
+    "share_experience": "Share your experience",
+    "share_text": "Been to Aura Wellness? Tell us about your visit and help other guests choose their next ritual.",
+    "form_name": "Name",
+    "form_email": "Email",
+    "form_rating": "Your rating",
+    "form_treatment": "Treatment",
+    "form_treatment_none": "Select a treatment (optional)",
+    "form_title": "Review title",
+    "form_review": "Your review",
+    "send_review": "Send my review",
+    "thanks_pending": "Thank you! Your review has been sent. It will be published after moderation.",
+    "photos_email": "Reply to our confirmation email to send photos.",
+    "read_more": "Read more",
+    "read_less": "Show less",
+    "photo_alt": "Review by {{ author }}",
+    "enlarge_photo": "Enlarge photo from {{ author }}",
+    "photo_dialog": "Review photo"
   },
   "trust": {
     "label": "Our commitments",

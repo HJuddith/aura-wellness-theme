@@ -258,6 +258,22 @@
       ],
       "settings": {}
     },
+    "guest_stories": {
+      "type": "guest-stories",
+      "settings": {
+        "heading": "What our guests say",
+        "subheading": "Real reviews from real guests",
+        "count": 3,
+        "min_rating": 5,
+        "verified_only": true,
+        "show_average": true,
+        "button_label": "Read all reviews",
+        "button_link": "shopify://pages/reviews",
+        "color_scheme": "scheme-2",
+        "spacing_top": "normal",
+        "spacing_bottom": "normal"
+      }
+    },
     "hours": {
       "type": "hours-location",
       "blocks": {
@@ -330,7 +346,9 @@
     },
     "gift_cards": {
       "type": "gift-cards",
-      "settings": {}
+      "settings": {
+        "product": "aura-gift-card"
+      }
     }
   },
   "order": [
@@ -339,6 +357,7 @@
     "story",
     "rituals",
     "packages",
+    "guest_stories",
     "practitioners",
     "hours",
     "gift_cards",

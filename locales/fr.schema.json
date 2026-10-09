@@ -536,6 +536,66 @@
         },
         "filter_date": {
           "label": "Filtre par date"
+        },
+        "cta_label": {
+          "info": "Laisser vide pour utiliser le texte traduit par défaut (« Laisser un avis »)."
+        },
+        "cta_link": {
+          "info": "Par défaut : section « Laisser un avis » de cette page (#leave-review)."
+        },
+        "photo_style": {
+          "label": "Style des photos",
+          "options": {
+            "4_3": "Photos 4:3, illustration 16:9",
+            "placeholder": "Tout en 16:9 (compact)"
+          }
+        }
+      }
+    },
+    "review_form": {
+      "name": "Laisser un avis",
+      "settings": {
+        "heading": {
+          "info": "Laisser vide pour utiliser le texte traduit par défaut."
+        },
+        "mode": {
+          "label": "Mode de collecte",
+          "options": {
+            "form": "Formulaire intégré (envoyé à l'e-mail de la boutique)",
+            "link": "Lien externe (app d’avis, formulaire…)",
+            "app": "Bloc d'application (Judge.me, Loox…)"
+          }
+        },
+        "external_url": {
+          "label": "Lien externe",
+          "info": "Utilisé en mode « Lien externe »."
+        },
+        "collection": {
+          "label": "Liste des soins",
+          "info": "Produits proposés dans le champ « Soin ». Par défaut : collection « treatments »."
+        }
+      }
+    },
+    "guest_stories": {
+      "name": "Témoignages clients",
+      "settings": {
+        "subheading": {
+          "label": "Sous-titre"
+        },
+        "count": {
+          "label": "Nombre d'avis"
+        },
+        "min_rating": {
+          "label": "Note minimale"
+        },
+        "verified_only": {
+          "label": "Avis vérifiés uniquement"
+        },
+        "show_average": {
+          "label": "Afficher la note moyenne"
+        },
+        "button_link": {
+          "info": "Par défaut : page des avis (/pages/reviews)."
         }
       }
     },

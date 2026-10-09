@@ -262,6 +262,37 @@
     });
     render();
   });
+  /* ---------- Avis : "Lire la suite" (texte coupé à 4 lignes) + lightbox <dialog> ---------- */
+  function clampCheck(root) {
+    $('[data-rv-body]', root).forEach(function (b) {
+      var btn = b.nextElementSibling; if (!btn || !btn.hasAttribute('data-rv-more') || b.classList.contains('is-expanded')) return;
+      btn.hidden = !(b.offsetParent && b.scrollHeight > b.clientHeight + 1);
+    });
+  }
+  clampCheck(document);
+  document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('[data-reviews]')) clampCheck(document); });
+  document.addEventListener('click', function (e) {
+    var more = e.target.closest && e.target.closest('[data-rv-more]');
+    if (more) {
+      var body = more.previousElementSibling, open = body.classList.toggle('is-expanded');
+      more.setAttribute('aria-expanded', open); more.textContent = open ? (more.dataset.less || more.textContent) : (more.dataset.more || more.textContent);
+      return;
+    }
+    if (e.target.closest && e.target.closest('[data-reviews] [data-rv-pager]')) { setTimeout(function () { clampCheck(document); }); return; }
+    var opener = e.target.closest && e.target.closest('[data-lightbox]');
+    if (opener) {
+      var dlg = $('[data-lightbox-dialog]', opener.closest('section') || document); if (!dlg || !dlg.showModal) return;
+      var img = $('img', dlg); img.src = opener.dataset.lightbox; img.alt = opener.dataset.lightboxAlt || '';
+      dlg._opener = opener; dlg.showModal(); $('[data-lightbox-close]', dlg).focus();
+      return;
+    }
+    var d = e.target.closest && e.target.closest('[data-lightbox-dialog]');
+    if (d && (e.target === d || e.target.closest('[data-lightbox-close]'))) d.close();
+  });
+  $('[data-lightbox-dialog]').forEach(function (d) {
+    d.addEventListener('close', function () { if (d._opener) d._opener.focus(); });
+  });
+  var rvResize; window.addEventListener('resize', function () { clearTimeout(rvResize); rvResize = setTimeout(function () { clampCheck(document); }, 200); });
   /* ---------- Carte interactive (chargée seulement au clic) ---------- */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-map-load]'); if (!a) return;

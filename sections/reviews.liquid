@@ -6,15 +6,23 @@
                     merchant_reply (texte multiligne, optionnel), merchant_replied_at (date, optionnel) → réponse du spa sous l'avis.
   Filtres (note, type de produit, date) + "Voir plus" ou pagination classique : exécutés côté navigateur
   sur les 250 avis les plus récents chargés (limite Shopify d'une page de métaobjets).
+  Photo : 4/3 (ou 16/9 si photo_style = placeholder), clic → lightbox <dialog> ; sans photo → placeholder spa 16/9 atténué.
+  CTA "Write a review" : ancre #leave-review (section review-form) par défaut.
   Emplacement App Block : Loox, Judge.me, Stamped, Yotpo, Ali Reviews… (blocs d'application).
 {%- endcomment -%}
-{%- assign mtype = section.settings.metaobject_type | default: 'review' -%}
-{%- assign entries = shop.metaobjects[mtype] -%}
+{%- liquid
+  assign mtype = section.settings.metaobject_type | default: 'review'
+  assign entries = shop.metaobjects[mtype]
+  assign cta_label = 'reviews.write_review' | t
+  if section.settings.cta_label != blank
+    assign cta_label = section.settings.cta_label
+  endif
+  assign cta_link = section.settings.cta_link | default: '#leave-review'
+-%}
 <section class="reviews color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="rv-{{ section.id }}"
          data-reviews data-per-page="{{ section.settings.per_page }}" data-mode="{{ section.settings.pagination }}"
          data-t-more="{{ 'reviews.load_more' | t }}" data-t-showing="{{ 'reviews.showing' | t: shown: '__S__', total: '__T__' }}">
   <div class="page-width">
-    <h1 id="rv-{{ section.id }}">{{ section.settings.heading }}</h1>
 
     {%- paginate entries.values by 250 -%}
       {%- liquid
@@ -36,15 +44,23 @@
         assign type_list = types | split: '||'
         assign avg = 0
         if total > 0
-          assign avg = sum | divided_by: total | round: 1
+          assign avg = sum | times: 1.0 | divided_by: total | round: 1
         endif
       -%}
 
-      <div class="reviews__summary">
-        <p class="reviews__avg">{{ avg }}<span>/5</span></p>
-        {% render 'stars', rating: avg %}
-        <p class="muted">{{ 'reviews.count' | t: count: total }}</p>
-      </div>
+      <header class="reviews__header">
+        <h1 id="rv-{{ section.id }}">{{ section.settings.heading }}</h1>
+        {%- if total > 0 -%}
+          <div class="reviews__summary">
+            <p class="reviews__avg">{{ avg }}<span>/5</span></p>
+            {% render 'stars', rating: avg %}
+            <p class="muted">{{ 'reviews.count' | t: count: total }}</p>
+          </div>
+        {%- endif -%}
+        {%- if cta_label != blank -%}
+          <a class="btn reviews__cta" href="{{ cta_link }}">{% render 'icon', name: 'pencil', size: 18 %}{{ cta_label }}</a>
+        {%- endif -%}
+      </header>
 
       {%- if total > 0 -%}
         <div class="reviews__filters" role="group" aria-label="{{ 'reviews.filters' | t }}">
@@ -74,14 +90,20 @@
             {%- assign rv = r.rating.value -%}
             {%- assign rating = rv.value | default: rv | plus: 0 -%}
             {%- assign ts = r.date.value | date: '%s' -%}
-            <li class="review" data-rating="{{ rating | round }}" data-type="{{ r.product.value.type | escape }}" data-ts="{{ ts }}">
+            <li class="review review--media" data-rating="{{ rating | round }}" data-type="{{ r.product.value.type | escape }}" data-ts="{{ ts }}">
+              {%- if r.photo.value != blank -%}
+                {%- assign photo_alt = 'reviews.photo_alt' | t: author: r.author -%}
+                <button type="button" class="review__photo review__photo--{{ section.settings.photo_style }}" data-lightbox="{{ r.photo.value | image_url: width: 1600 }}" data-lightbox-alt="{{ photo_alt | escape }}" aria-label="{{ 'reviews.enlarge_photo' | t: author: r.author | escape }}" aria-haspopup="dialog">
+                  {{- r.photo.value | image_url: width: 720 | image_tag: loading: 'lazy', widths: '360,540,720', sizes: '(min-width: 1100px) 360px, (min-width: 750px) 50vw, 100vw', alt: photo_alt -}}
+                </button>
+              {%- else -%}
+                {% render 'placeholder', type: 'review', index: forloop.index, ratio: '16/9', class: 'placeholder--soft review__placeholder' %}
+              {%- endif -%}
               <div class="review__head">{% render 'stars', rating: rating %}
                 {%- if r.verified.value %}<span class="badge">{{ 'reviews.verified' | t }}</span>{% endif -%}</div>
               {%- if r.title != blank %}<h3>{{ r.title }}</h3>{% endif -%}
-              <div class="rte">{{ r.body | escape | newline_to_br }}</div>
-              {%- if r.photo.value != blank -%}
-                {{ r.photo.value | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240,480', sizes: '240px', class: 'review__photo', alt: r.title }}
-              {%- endif -%}
+              <div class="rte review__body" id="rv-body-{{ section.id }}-{{ forloop.index }}" data-rv-body>{{ r.body | escape | newline_to_br }}</div>
+              <button type="button" class="review__more" data-rv-more aria-expanded="false" aria-controls="rv-body-{{ section.id }}-{{ forloop.index }}" data-more="{{ 'reviews.read_more' | t | escape }}" data-less="{{ 'reviews.read_less' | t | escape }}" hidden>{{ 'reviews.read_more' | t }}</button>
               <p class="review__meta">
                 <strong>{{ r.author }}</strong>
                 {%- if r.date.value != blank %} · <time datetime="{{ r.date.value | date: '%Y-%m-%d' }}">{{ r.date.value | date: format: 'date' }}</time>{% endif -%}
@@ -104,6 +126,11 @@
         <p class="muted">{{ 'reviews.none' | t }}</p>
       {%- endif -%}
     {%- endpaginate -%}
+
+    <dialog class="lightbox" data-lightbox-dialog aria-label="{{ 'reviews.photo_dialog' | t | escape }}">
+      <button type="button" class="lightbox__close" data-lightbox-close aria-label="{{ 'general.close' | t | escape }}">{% render 'icon', name: 'close' %}</button>
+      <img class="lightbox__img" src="data:," alt="" width="1600" height="1200">
+    </dialog>
 
     {%- comment -%} Emplacement App Blocks {%- endcomment -%}
     {%- for block in section.blocks -%}
@@ -129,6 +156,34 @@
       "label": "t:sections.reviews.settings.metaobject_type.label",
       "default": "review",
       "info": "t:sections.reviews.settings.metaobject_type.info"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:sections.all.button_label.label",
+      "info": "t:sections.reviews.settings.cta_label.info"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:sections.all.button_link.label",
+      "info": "t:sections.reviews.settings.cta_link.info"
+    },
+    {
+      "type": "select",
+      "id": "photo_style",
+      "label": "t:sections.reviews.settings.photo_style.label",
+      "options": [
+        {
+          "value": "4-3",
+          "label": "t:sections.reviews.settings.photo_style.options.4_3"
+        },
+        {
+          "value": "placeholder",
+          "label": "t:sections.reviews.settings.photo_style.options.placeholder"
+        }
+      ],
+      "default": "4-3"
     },
     {
       "type": "color_scheme",

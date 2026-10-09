@@ -19,7 +19,8 @@
     "back_to": "Retour à {{ title }}",
     "404_title": "Page introuvable",
     "404_text": "La page que vous cherchez n'existe pas.",
-    "home": "Retour à l'accueil"
+    "home": "Retour à l'accueil",
+    "new_window": "s'ouvre dans une nouvelle fenêtre"
   },
   "navigation": {
     "treatments": "Soins",
@@ -124,7 +125,25 @@
     "no_match": "Aucun avis ne correspond à ces filtres.",
     "none": "Aucun avis pour le moment.",
     "verified": "Achat vérifié",
-    "reply_label": "Réponse du spa"
+    "reply_label": "Réponse du spa",
+    "write_review": "Laisser un avis",
+    "share_experience": "Partagez votre expérience",
+    "share_text": "Vous êtes venu chez Aura Wellness ? Racontez-nous votre visite et aidez les autres clients à choisir leur prochain rituel.",
+    "form_name": "Nom",
+    "form_email": "E-mail",
+    "form_rating": "Votre note",
+    "form_treatment": "Soin",
+    "form_treatment_none": "Choisir un soin (facultatif)",
+    "form_title": "Titre de l'avis",
+    "form_review": "Votre avis",
+    "send_review": "Envoyer mon avis",
+    "thanks_pending": "Merci ! Votre avis a bien été envoyé. Il sera publié après modération.",
+    "photos_email": "Répondez à notre e-mail de confirmation pour envoyer vos photos.",
+    "read_more": "Lire la suite",
+    "read_less": "Réduire",
+    "photo_alt": "Avis de {{ author }}",
+    "enlarge_photo": "Agrandir la photo de {{ author }}",
+    "photo_dialog": "Photo de l'avis"
   },
   "trust": {
     "label": "Nos engagements",

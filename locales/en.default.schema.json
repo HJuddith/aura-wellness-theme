@@ -536,6 +536,66 @@
         },
         "filter_date": {
           "label": "Filter by date"
+        },
+        "cta_label": {
+          "info": "Leave blank to use the translated default (“Write a review”)."
+        },
+        "cta_link": {
+          "info": "Defaults to the “Leave a review” section on this page (#leave-review)."
+        },
+        "photo_style": {
+          "label": "Photo style",
+          "options": {
+            "4_3": "Photos 4:3, placeholder 16:9",
+            "placeholder": "Everything 16:9 (compact)"
+          }
+        }
+      }
+    },
+    "review_form": {
+      "name": "Leave a review",
+      "settings": {
+        "heading": {
+          "info": "Leave blank to use the translated default."
+        },
+        "mode": {
+          "label": "Collection method",
+          "options": {
+            "form": "Built-in form (sent to the store email)",
+            "link": "External link (review app, form…)",
+            "app": "App block (Judge.me, Loox…)"
+          }
+        },
+        "external_url": {
+          "label": "External link",
+          "info": "Used in “External link” mode."
+        },
+        "collection": {
+          "label": "Treatments list",
+          "info": "Products offered in the “Treatment” field. Defaults to the “treatments” collection."
+        }
+      }
+    },
+    "guest_stories": {
+      "name": "Guest stories",
+      "settings": {
+        "subheading": {
+          "label": "Subheading"
+        },
+        "count": {
+          "label": "Number of reviews"
+        },
+        "min_rating": {
+          "label": "Minimum rating"
+        },
+        "verified_only": {
+          "label": "Verified reviews only"
+        },
+        "show_average": {
+          "label": "Show average rating"
+        },
+        "button_link": {
+          "info": "Defaults to the reviews page (/pages/reviews)."
         }
       }
     },
