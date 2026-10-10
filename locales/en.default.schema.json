@@ -458,6 +458,9 @@
     "predictive_search": {
       "name": "Predictive search"
     },
+    "pickup_availability": {
+      "name": "Pickup availability"
+    },
     "product_grid": {
       "name": "Product grid",
       "settings": {

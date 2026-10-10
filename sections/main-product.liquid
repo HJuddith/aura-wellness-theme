@@ -64,6 +64,7 @@
         <p class="form-error" role="alert" data-product-error hidden></p>
       {%- endform -%}
 
+      <div class="product__pickup" data-pickup>{% render 'pickup-availability', variant: current %}</div>
       {%- if section.settings.show_trust %}{% render 'trust-badges', kinds: 'secure,shipping,returns,refund,support' %}{% endif -%}
       {%- if product.description != blank %}<div class="rte product__desc">{{ product.description }}</div>{% endif -%}
       {%- for block in section.blocks -%}

@@ -64,7 +64,15 @@
     "from": "À partir de",
     "regular_price": "Prix habituel",
     "unit_price": "Prix unitaire",
-    "unit_price_separator": "par"
+    "unit_price_separator": "par",
+    "pickup": {
+      "available_at_html": "Retrait disponible à <strong>{{ location }}</strong>",
+      "unavailable_at_html": "Retrait actuellement indisponible à <strong>{{ location }}</strong>",
+      "available": "Retrait disponible",
+      "unavailable": "Retrait actuellement indisponible",
+      "view_store": "Voir les informations du magasin",
+      "check_other": "Vérifier la disponibilité dans d'autres magasins"
+    }
   },
   "cart": {
     "title": "Panier",

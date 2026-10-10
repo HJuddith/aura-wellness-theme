@@ -64,7 +64,15 @@
     "from": "From",
     "regular_price": "Regular price",
     "unit_price": "Unit price",
-    "unit_price_separator": "per"
+    "unit_price_separator": "per",
+    "pickup": {
+      "available_at_html": "Pickup available at <strong>{{ location }}</strong>",
+      "unavailable_at_html": "Pickup currently unavailable at <strong>{{ location }}</strong>",
+      "available": "Pickup available",
+      "unavailable": "Pickup currently unavailable",
+      "view_store": "View store information",
+      "check_other": "Check availability at other stores"
+    }
   },
   "cart": {
     "title": "Cart",
