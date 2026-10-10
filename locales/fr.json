@@ -203,6 +203,15 @@
     "contact_address": "Adresse",
     "explore": "Explorer"
   },
+  "password": {
+    "title": "Ouverture prochaine",
+    "enter_heading": "Accéder avec le mot de passe",
+    "label": "Mot de passe",
+    "enter": "Entrer",
+    "incorrect": "Mot de passe incorrect. Veuillez réessayer.",
+    "newsletter": "Soyez averti de l'ouverture",
+    "admin_html": "Vous êtes le propriétaire de la boutique ? <a href=\"{{ link }}\">Connectez-vous ici</a>"
+  },
   "newsletter": {
     "email": "Adresse e-mail",
     "subscribe": "S'inscrire",

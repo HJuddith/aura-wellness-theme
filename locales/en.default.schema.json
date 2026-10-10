@@ -416,6 +416,20 @@
     "main_page": {
       "name": "Page"
     },
+    "main_password": {
+      "name": "Password page",
+      "settings": {
+        "logo": {
+          "info": "Defaults to the brand logo set in Settings > Brand."
+        },
+        "heading": {
+          "info": "Leave empty to show \"Opening soon\"."
+        },
+        "show_newsletter": {
+          "label": "Show newsletter signup"
+        }
+      }
+    },
     "main_product": {
       "name": "Product",
       "settings": {

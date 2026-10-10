@@ -416,6 +416,20 @@
     "main_page": {
       "name": "Page"
     },
+    "main_password": {
+      "name": "Page mot de passe",
+      "settings": {
+        "logo": {
+          "info": "Par défaut, le logo défini dans Paramètres > Marque."
+        },
+        "heading": {
+          "info": "Laisser vide pour afficher « Ouverture prochaine »."
+        },
+        "show_newsletter": {
+          "label": "Afficher l'inscription à la newsletter"
+        }
+      }
+    },
     "main_product": {
       "name": "Produit",
       "settings": {
