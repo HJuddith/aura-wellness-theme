@@ -1,0 +1,174 @@
+{%- comment -%}
+  Aura Wellness — FAQ : <details> natifs (0 JS, clavier et lecteurs d'écran gérés par le navigateur).
+  JSON-LD FAQPage optionnel (une seule section FAQ par page pour éviter les doublons).
+{%- endcomment -%}
+<section class="faq color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="fq-{{ section.id }}">
+  <div class="page-width page--narrow">
+    <div class="section-intro section-intro--center">
+      <h2 id="fq-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank %}<p class="muted">{{ section.settings.subheading }}</p>{% endif -%}
+    </div>
+    <div class="faq__list">
+      {%- for block in section.blocks -%}
+        <details class="faq__item" {{ block.shopify_attributes }}>
+          <summary><span>{{ block.settings.question }}</span>{% render 'icon', name: 'plus', size: 20 %}</summary>
+          <div class="rte faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- if section.settings.structured_data and section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.faq.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "Good to know"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "t:sections.faq.settings.subheading.label",
+      "default": "Everything you need before your visit."
+    },
+    {
+      "type": "checkbox",
+      "id": "structured_data",
+      "label": "t:sections.faq.settings.structured_data.label",
+      "info": "t:sections.faq.settings.structured_data.info",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "default": "normal",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "default": "normal",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "t:sections.faq.blocks.question.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:sections.faq.blocks.question.settings.question.label",
+          "default": "What is your cancellation policy?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "t:sections.faq.blocks.question.settings.answer.label",
+          "default": "<p>You can cancel or reschedule free of charge up to 24 hours before your appointment.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.faq.name",
+      "blocks": [
+        {
+          "type": "question"
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "When should I arrive?",
+            "answer": "<p>Please arrive 15 minutes early to settle in and complete a short health form.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What should I wear?",
+            "answer": "<p>We provide robes and slippers. Just bring yourself.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Can I book a treatment while pregnant?",
+            "answer": "<p>Some treatments are not suitable during pregnancy or with certain health conditions. Please let us know when booking so we can advise you.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

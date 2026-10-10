@@ -1,6 +1,6 @@
 {%- comment -%}
   Carte produit réutilisable.
-  Paramètres : product, badge_text, badge_bg, badge_color, eager (bool), sizes
+  Paramètres : product, badge_text, badge_bg, badge_color, eager (bool), sizes, placeholder_index
   - lazy loading par défaut, 2e image au survol (désactivée si reduce-motion)
   - badges : custom (Best Seller…), promo, épuisé ; swatches couleur (options "Color/Couleur")
 {%- endcomment -%}
@@ -16,7 +16,8 @@
         {{ second | image_url: width: 640 | image_tag: loading: 'lazy', widths: '240,360,480,640', sizes: sizes | default: '(min-width: 990px) 25vw, 50vw', alt: '', class: 'product-card__img product-card__img--alt' }}
       {%- endif -%}
     {%- else -%}
-      <div class="placeholder" role="img" aria-label="{{ product.title | escape }}"></div>
+      {%- assign ph_index = placeholder_index | default: product.id | default: 1 -%}
+      {% render 'placeholder', type: 'product', index: ph_index, class: 'product-card__img' %}
     {%- endif -%}
   </a>
   <div class="product-card__badges">

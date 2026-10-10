@@ -1,36 +1,117 @@
-{% render 'dev-style', section: section %}
-<section class="list-collections color-{{ section.settings.color_scheme }} section-pad {% render 'dev-classes', section: section %}">
+{%- comment -%}
+  Liste publique des collections. Les collections système (frontpage = « Home page », all, vendors, types) sont masquées.
+{%- endcomment -%}
+{%- paginate collections by section.settings.per_page -%}
+{%- liquid
+  assign system_handles = 'frontpage,all,vendors,types' | split: ','
+  assign visible_count = 0
+  for c in collections
+    unless system_handles contains c.handle
+      assign visible_count = visible_count | plus: 1
+    endunless
+  endfor
+-%}
+<section class="list-collections color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}">
   <div class="page-width">
     <h1>{{ 'collection.list_title' | t }}</h1>
     <ul class="product-list product-list--grid" role="list" style="--cols:3;--cols-m:1">
-      {%- for c in collections -%}
-        <li class="article-card">
-          {%- if c.featured_image -%}<a href="{{ c.url }}" tabindex="-1" aria-hidden="true">{{ c.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,800', sizes: '(min-width: 990px) 33vw, 100vw', alt: c.title }}</a>{%- endif -%}
-          <h2><a href="{{ c.url }}">{{ c.title }}</a></h2>
-        </li>
-      {%- endfor -%}
+      {%- if visible_count > 0 -%}
+        {%- for c in collections -%}
+          {%- if system_handles contains c.handle %}{% continue %}{% endif -%}
+          <li class="article-card">
+            {%- if c.featured_image -%}<a href="{{ c.url }}" tabindex="-1" aria-hidden="true">{{ c.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,800', sizes: '(min-width: 990px) 33vw, 100vw', alt: c.title }}</a>{%- else -%}<a href="{{ c.url }}" tabindex="-1" aria-hidden="true">{% render 'placeholder', type: 'collection', index: forloop.index, ratio: '1/1' %}</a>{%- endif -%}
+            <h2><a href="{{ c.url }}">{{ c.title }}</a></h2>
+          </li>
+        {%- endfor -%}
+      {%- elsif collections.all.products_count == 0 or request.design_mode -%}
+        {%- comment -%} Aucune collection visible : tuiles d'exemple non cliquables. {%- endcomment -%}
+        {%- for i in (1..6) -%}
+          {%- assign k = i | minus: 1 -%}
+          {%- assign title_key = 'onboarding.collection_' | append: k -%}
+          <li class="article-card article-card--sample">
+            {% render 'placeholder', type: 'collection', index: i, ratio: '1/1' %}
+            <h2>{{ title_key | t }}</h2>
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        <li class="empty empty--full"><p>{{ 'collection.none' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'onboarding.discover_treatments' | t }}</a></li>
+      {%- endif -%}
     </ul>
+    {% render 'pagination', paginate: paginate %}
   </div>
 </section>
+{%- endpaginate -%}
 {% schema %}
-{ "name": "Collections list", "settings": [
-  { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" },
-  {"type": "header", "content": "Mode Développeur"},
-    {"type": "checkbox", "id": "dev_mode", "label": "Activer le mode développeur", "info": "Expose bordures, couleur de texte, ID HTML, classes CSS, marges et paddings.", "default": false},
-    {"type": "range", "id": "dev_border_top", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure haut", "default": 0},
-    {"type": "range", "id": "dev_border_right", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure droite", "default": 0},
-    {"type": "range", "id": "dev_border_bottom", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure bas", "default": 0},
-    {"type": "range", "id": "dev_border_left", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure gauche", "default": 0},
-    {"type": "color", "id": "dev_border_color", "label": "Couleur de bordure"},
-    {"type": "color", "id": "dev_text_color", "label": "Couleur de texte (indépendante du schéma)"},
-    {"type": "text", "id": "dev_html_id", "label": "ID HTML (ancre)", "info": "Lien : #votre-id"},
-    {"type": "text", "id": "dev_css_classes", "label": "Classes CSS personnalisées"},
-    {"type": "range", "id": "dev_margin_top", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge haut", "default": 0},
-    {"type": "range", "id": "dev_margin_right", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge droite", "default": 0},
-    {"type": "range", "id": "dev_margin_bottom", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge bas", "default": 0},
-    {"type": "range", "id": "dev_margin_left", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge gauche", "default": 0},
-    {"type": "range", "id": "dev_padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding haut", "default": 0},
-    {"type": "range", "id": "dev_padding_right", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding droite", "default": 0},
-    {"type": "range", "id": "dev_padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bas", "default": 0},
-    {"type": "range", "id": "dev_padding_left", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding gauche", "default": 0} ] }
+{
+  "name": "t:sections.main_list_collections.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "min": 12,
+      "max": 48,
+      "step": 6,
+      "label": "t:sections.main_list_collections.settings.per_page.label",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ],
+      "default": "normal"
+    }
+  ]
+}
 {% endschema %}

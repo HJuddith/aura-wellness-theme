@@ -1,0 +1,23 @@
+{%- comment -%}
+  Carte produit d'exemple (boutique sans produits ou éditeur de thème). Non cliquable.
+  Règle d'affichage (à vérifier par l'appelant) : collections.all.products_count == 0 ou request.design_mode.
+  Paramètres :
+  - index : 1-8 (titre, prix et placeholder alternent)
+  - badge_text, badge_bg, badge_color : badge optionnel
+  Usage : {% render 'sample-card', index: forloop.index %}
+{%- endcomment -%}
+{%- liquid
+  assign k = index | default: 1 | minus: 1 | modulo: 8
+  assign sample_key = 'onboarding.treatment_' | append: k
+  assign sample_prices = '12000,13000,9500,14000,15000,18000,24000,38000' | split: ','
+-%}
+<article class="product-card product-card--sample">
+  <div class="product-card__media">{% render 'placeholder', type: 'product', index: index, class: 'product-card__img' %}</div>
+  {%- if badge_text != blank -%}
+    <div class="product-card__badges"><span class="badge" style="{% if badge_bg != blank %}background:{{ badge_bg }};{% endif %}{% if badge_color != blank %}color:{{ badge_color }};{% endif %}">{{ badge_text }}</span></div>
+  {%- endif -%}
+  <div class="product-card__info">
+    <h3 class="product-card__title">{{ sample_key | t }}</h3>
+    <div class="price"><span class="price__current">{{ 'products.from' | t }} {{ sample_prices[k] | plus: 0 | money_without_trailing_zeros }}</span></div>
+  </div>
+</article>

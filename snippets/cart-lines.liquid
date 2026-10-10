@@ -3,7 +3,7 @@
 {%- for item in cart.items -%}
   <li class="cart-line" data-key="{{ item.key }}">
     <a href="{{ item.url }}" class="cart-line__img">
-      {%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100,200', sizes: '100px', alt: item.image.alt | default: item.product.title }}{%- endif -%}
+      {%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100,200', sizes: '100px', alt: item.image.alt | default: item.product.title }}{%- else -%}{% render 'placeholder', type: 'image', ratio: '4/5' %}{%- endif -%}
     </a>
     <div class="cart-line__info">
       <a href="{{ item.url }}" class="cart-line__title">{{ item.product.title }}</a>

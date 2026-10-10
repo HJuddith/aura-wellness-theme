@@ -17,6 +17,8 @@ AGENTS.md
 # ─── CLI Shopify ───────────────────────────────────────────
 .shopify/
 *.shopify-cli.log
+shopify.theme.toml
+*.theme.toml
 
 # ─── Archives ──────────────────────────────────────────────
 *.zip

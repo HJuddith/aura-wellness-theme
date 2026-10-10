@@ -1,0 +1,33 @@
+{%- comment -%}
+  Rangée de produits suggérés pour les états vides (panier, recherche).
+  Source : collection "best-sellers", sinon "all". Boutique sans produits : cartes d'exemple
+  (seulement si collections.all.products_count == 0 ou dans l'éditeur).
+  Paramètres : heading_key (clé de traduction du titre), limit (défaut 4)
+{%- endcomment -%}
+{%- liquid
+  assign limit = limit | default: 4
+  assign coll = collections['best-sellers']
+  if coll == blank or coll.products_count == 0
+    assign coll = collections['all']
+  endif
+  assign show_samples = false
+  if collections.all.products_count == 0 or request.design_mode
+    assign show_samples = true
+  endif
+-%}
+{%- if coll.products_count > 0 or show_samples -%}
+  <div class="suggested">
+    {%- if heading_key != blank %}<h2 class="suggested__title h3">{{ heading_key | t }}</h2>{% endif -%}
+    <ul class="product-list product-list--grid" role="list" style="--cols:{{ limit }};--cols-m:2">
+      {%- if coll.products_count > 0 -%}
+        {%- for product in coll.products limit: limit -%}
+          <li>{% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}</li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          <li>{% render 'sample-card', index: i %}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+{%- endif -%}

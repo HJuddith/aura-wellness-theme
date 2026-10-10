@@ -1,5 +1,4 @@
 {
-  "general_comment": "Aura Wellness — Français",
   "accessibility": {
     "skip_to_content": "Aller au contenu",
     "skip_to_footer": "Aller au pied de page"
@@ -19,33 +18,27 @@
     "tagged": "Étiquette « {{ tags }} »",
     "back_to": "Retour à {{ title }}",
     "404_title": "Page introuvable",
-    "404_text": "La page que vous cherchez n'existe pas."
+    "404_text": "La page que vous cherchez n'existe pas.",
+    "home": "Retour à l'accueil",
+    "new_window": "s'ouvre dans une nouvelle fenêtre"
   },
   "navigation": {
-    "brand": "Marque",
-    "catalog": "Catalogue",
-    "contact": "Contact",
+    "treatments": "Soins",
+    "rituals": "Rituels",
     "reviews": "Avis",
     "journal": "Journal",
-    "claims": "Réclamations"
+    "contact": "Contact",
+    "home": "Accueil"
   },
   "header": {
     "menu": "Menu",
     "search": "Rechercher",
     "search_placeholder": "Rechercher un produit, une collection…",
-    "account": "Mon compte",
     "cart": "Panier",
-    "color_scheme": "Palette de couleurs",
     "main_navigation": "Navigation principale",
     "open_submenu": "Ouvrir le sous-menu : {{ title }}",
     "view_all": "Tout voir",
     "announcement": "Annonce"
-  },
-  "schemes": {
-    "scheme_1": "Beauty",
-    "scheme_2": "Wellness",
-    "scheme_3": "Clean",
-    "scheme_4": "Spa"
   },
   "search": {
     "title": "Recherche",
@@ -88,7 +81,9 @@
     "error": "Une erreur est survenue. Veuillez réessayer.",
     "items_count": "{{ n }} article(s) dans votre panier",
     "free_shipping_remaining": "Plus que {{ amount }} pour la livraison offerte",
-    "free_shipping_reached": "Livraison offerte !"
+    "free_shipping_reached": "Livraison offerte !",
+    "empty_title": "Votre parenthèse commence ici",
+    "empty_text": "Votre panier est vide. Découvrez nos soins ou offrez une carte cadeau à un proche."
   },
   "collection": {
     "filters": "Filtres",
@@ -103,11 +98,12 @@
     "products_count": {
       "one": "{{ count }} produit",
       "other": "{{ count }} produits"
-    }
+    },
+    "empty_collection": "Cette collection ne contient pas encore de soins.",
+    "none": "Aucune collection pour le moment."
   },
   "sections": {
-    "view_all": "Tout voir",
-    "no_products": "Aucun produit à afficher pour le moment."
+    "view_all": "Tout voir"
   },
   "reviews": {
     "rating_label": "Noté {{ rating }} sur 5",
@@ -128,7 +124,28 @@
     "showing": "{{ shown }} avis affichés sur {{ total }}",
     "no_match": "Aucun avis ne correspond à ces filtres.",
     "none": "Aucun avis pour le moment.",
-    "verified": "Achat vérifié"
+    "verified": "Achat vérifié",
+    "reply_label": "Réponse du spa",
+    "reply": "Répondre dans l'admin",
+    "edit_reply": "Modifier la réponse dans l'admin",
+    "write_review": "Laisser un avis",
+    "share_experience": "Partagez votre expérience",
+    "share_text": "Vous êtes venu chez Aura Wellness ? Racontez-nous votre visite et aidez les autres clients à choisir leur prochain rituel.",
+    "form_name": "Nom",
+    "form_email": "E-mail",
+    "form_rating": "Votre note",
+    "form_treatment": "Soin",
+    "form_treatment_none": "Choisir un soin (facultatif)",
+    "form_title": "Titre de l'avis",
+    "form_review": "Votre avis",
+    "send_review": "Envoyer mon avis",
+    "thanks_pending": "Merci ! Votre avis a bien été envoyé. Il sera publié après modération.",
+    "photos_email": "Répondez à notre e-mail de confirmation pour envoyer vos photos.",
+    "read_more": "Lire la suite",
+    "read_less": "Réduire",
+    "photo_alt": "Avis de {{ author }}",
+    "enlarge_photo": "Agrandir la photo de {{ author }}",
+    "photo_dialog": "Photo de l'avis"
   },
   "trust": {
     "label": "Nos engagements",
@@ -137,53 +154,104 @@
     "free_shipping_over": "Livraison offerte dès {{ amount }}",
     "returns": "Retours sous {{ days }} jours",
     "money_back": "Satisfait ou remboursé",
-    "support": "Service client 7j/7"
+    "support": "Service client 7j/7",
+    "therapists": "Praticiens certifiés",
+    "products": "Produits premium",
+    "hygiene": "Hygiène garantie",
+    "booking": "Réservation flexible",
+    "gift_cards": "Cartes cadeaux disponibles"
   },
   "footer": {
     "claims_title": "Réclamations",
     "claims_button": "Faire une réclamation",
-    "newsletter_title": "Newsletter",
     "payment_methods": "Moyens de paiement",
-    "copyright": "Tous droits réservés © {{ year }} {{ shop }}"
+    "copyright": "Tous droits réservés © {{ year }} {{ shop }}",
+    "description": "Un sanctuaire de beauté lente : massages, soins du visage et rituels spa au cœur de la ville.",
+    "follow_us": "Suivez-nous",
+    "legal": "Informations légales",
+    "legal_terms": "Conditions d'utilisation",
+    "legal_privacy": "Politique de confidentialité",
+    "legal_refund": "Politique de remboursement",
+    "legal_shipping": "Politique d'expédition",
+    "legal_notice": "Mentions légales",
+    "legal_cookies": "Politique de cookies",
+    "contact_phone": "Téléphone",
+    "contact_email": "E-mail",
+    "contact_address": "Adresse",
+    "explore": "Explorer"
   },
   "newsletter": {
     "email": "Adresse e-mail",
     "subscribe": "S'inscrire",
     "success": "Merci pour votre inscription !"
   },
-  "customer": {
-    "account": "Mon compte",
-    "login": "Se connecter",
-    "logout": "Se déconnecter",
-    "create_account": "Créer un compte",
-    "email": "E-mail",
-    "password": "Mot de passe",
-    "confirm_password": "Confirmer le mot de passe",
-    "first_name": "Prénom",
-    "last_name": "Nom",
-    "orders": "Commandes",
-    "no_orders": "Vous n'avez pas encore passé de commande.",
-    "order": "Commande {{ name }}",
-    "date": "Date",
-    "total": "Total",
-    "addresses": "Adresses",
-    "back": "Retour au compte",
-    "reset_password": "Réinitialiser le mot de passe",
-    "activate": "Activer le compte"
-  },
   "gift_card": {
     "title": "Votre carte cadeau",
     "use": "Utiliser ma carte",
     "expires": "Expire le {{ date }}"
   },
-  "health": {
-    "title": "Santé du thème",
-    "score": "Score de performance estimé (pas Lighthouse)",
-    "sections": "Sections utilisées :",
-    "alert_scripts": "Cette page charge {{ n }} script(s) d'apps tierces. Désactivez les apps inutiles.",
-    "alert_images": "{{ n }} image(s) ne sont pas en lazy-loading.",
-    "alert_alt": "{{ n }} image(s) sans attribut alt.",
-    "all_good": "Aucun problème détecté sur cette page.",
-    "tips": "Conseil : compressez les images et retirez les apps inutiles."
+  "date_formats": {
+    "date": "%d/%m/%Y"
+  },
+  "onboarding": {
+    "treatment_0": "Massage signature",
+    "treatment_1": "Rituel visage",
+    "treatment_2": "Gommage corps",
+    "treatment_3": "Séance d'aromathérapie",
+    "treatment_4": "Pierres chaudes",
+    "treatment_5": "Rituel anti-âge",
+    "treatment_6": "Évasion demi-journée",
+    "treatment_7": "Escapade en duo",
+    "collection_note": "Soins d'exemple. Ajoutez les vôtres dans Admin > Produits : ils remplaceront automatiquement ces cartes.",
+    "discover_treatments": "Découvrir nos soins",
+    "gift_cards": "Cartes cadeaux",
+    "popular_treatments": "Soins populaires",
+    "quick_links": "Liens rapides",
+    "article_title_0": "Votre premier article",
+    "article_title_1": "Bien préparer sa visite au spa",
+    "article_title_2": "Le rituel du massage aux pierres chaudes",
+    "article_excerpt": "Partagez vos rituels, conseils et actualités avec vos clients. Cet article d'exemple disparaît dès la publication de votre premier billet.",
+    "collection_0": "Soins",
+    "collection_1": "Massages",
+    "collection_2": "Soins du visage",
+    "collection_3": "Forfaits",
+    "collection_4": "Produits",
+    "collection_5": "Cartes cadeaux",
+    "link_treatments": "Massages, soins du visage et du corps.",
+    "link_rituals": "Nos parcours spa et forfaits.",
+    "link_contact": "Questions, réservations, accès.",
+    "link_home": "Repartir de la page d'accueil."
+  },
+  "practitioners": {
+    "instagram": "{{ name }} sur Instagram",
+    "book_with": "Réserver avec {{ name }}"
+  },
+  "packages": {
+    "save": "Économisez {{ amount }}"
+  },
+  "hours_location": {
+    "opening_hours": "Horaires d'ouverture",
+    "get_directions": "Itinéraire",
+    "call_us": "Nous appeler",
+    "email_us": "Nous écrire",
+    "load_map": "Afficher la carte interactive",
+    "map_notice": "Charger la carte partage des données avec Google.",
+    "map_title": "Carte de notre adresse"
+  },
+  "gift_cards": {
+    "amounts": "Montants disponibles"
+  },
+  "blog": {
+    "empty": "Aucun article pour le moment. Revenez bientôt."
+  },
+  "contact": {
+    "intro": "Une question sur un soin, une réservation ou une carte cadeau ? Écrivez-nous, notre équipe vous répond sous 24 heures.",
+    "name": "Nom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "message": "Message",
+    "send": "Envoyer le message",
+    "success": "Merci. Votre message a bien été envoyé, nous vous répondons rapidement.",
+    "onboarding": "Ajoutez votre adresse, téléphone et e-mail dans les réglages de cette section, ou dans Paramètres > Coordonnées de la boutique."
   }
 }

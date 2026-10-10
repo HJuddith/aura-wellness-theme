@@ -2,12 +2,11 @@
   Aura Wellness — Badges de confiance natifs. Plaçable partout (accueil, produit, panier…).
   Valeurs (seuil livraison offerte, jours de retour) : Réglages du thème > Confiance & livraison.
 {%- endcomment -%}
-{% render 'dev-style', section: section %}
-<section class="trust color-{{ section.settings.color_scheme }} {% render 'dev-classes', section: section %}" aria-label="{{ 'trust.label' | t }}">
+<section class="trust color-{{ section.settings.color_scheme }}" aria-label="{{ 'trust.label' | t }}">
   <div class="page-width">
     <ul class="trust-badges" role="list">
       {%- for block in section.blocks -%}
-        {% render 'trust-badge', kind: block.settings.kind %}
+        {% render 'trust-badge', kind: block.settings.kind, text: block.settings.text %}
       {%- endfor -%}
     </ul>
   </div>
@@ -15,40 +14,115 @@
 
 {% schema %}
 {
-  "name": "Trust badges",
+  "name": "t:sections.trust_badges.name",
   "tag": "div",
   "settings": [
-    { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-2" },
-    {"type": "header", "content": "Mode Développeur"},
-    {"type": "checkbox", "id": "dev_mode", "label": "Activer le mode développeur", "info": "Expose bordures, couleur de texte, ID HTML, classes CSS, marges et paddings.", "default": false},
-    {"type": "range", "id": "dev_border_top", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure haut", "default": 0},
-    {"type": "range", "id": "dev_border_right", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure droite", "default": 0},
-    {"type": "range", "id": "dev_border_bottom", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure bas", "default": 0},
-    {"type": "range", "id": "dev_border_left", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure gauche", "default": 0},
-    {"type": "color", "id": "dev_border_color", "label": "Couleur de bordure"},
-    {"type": "color", "id": "dev_text_color", "label": "Couleur de texte (indépendante du schéma)"},
-    {"type": "text", "id": "dev_html_id", "label": "ID HTML (ancre)", "info": "Lien : #votre-id"},
-    {"type": "text", "id": "dev_css_classes", "label": "Classes CSS personnalisées"},
-    {"type": "range", "id": "dev_margin_top", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge haut", "default": 0},
-    {"type": "range", "id": "dev_margin_right", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge droite", "default": 0},
-    {"type": "range", "id": "dev_margin_bottom", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge bas", "default": 0},
-    {"type": "range", "id": "dev_margin_left", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge gauche", "default": 0},
-    {"type": "range", "id": "dev_padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding haut", "default": 0},
-    {"type": "range", "id": "dev_padding_right", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding droite", "default": 0},
-    {"type": "range", "id": "dev_padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bas", "default": 0},
-    {"type": "range", "id": "dev_padding_left", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding gauche", "default": 0}
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-2"
+    }
   ],
   "blocks": [
-    { "type": "badge", "name": "Badge", "settings": [
-      { "type": "select", "id": "kind", "label": "Type", "options": [
-        { "value": "secure", "label": "Paiement sécurisé" }, { "value": "shipping", "label": "Livraison offerte" },
-        { "value": "returns", "label": "Retours 30 jours" }, { "value": "refund", "label": "Satisfait ou remboursé" },
-        { "value": "support", "label": "Service client 7j/7" } ], "default": "secure" } ] }
+    {
+      "type": "badge",
+      "name": "t:sections.trust_badges.blocks.badge.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "kind",
+          "label": "t:sections.trust_badges.blocks.badge.settings.kind.label",
+          "options": [
+            {
+              "value": "therapists",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.therapists"
+            },
+            {
+              "value": "products",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.products"
+            },
+            {
+              "value": "hygiene",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.hygiene"
+            },
+            {
+              "value": "booking",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.booking"
+            },
+            {
+              "value": "gift_cards",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.gift_cards"
+            },
+            {
+              "value": "secure",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.secure"
+            },
+            {
+              "value": "shipping",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.shipping"
+            },
+            {
+              "value": "returns",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.returns"
+            },
+            {
+              "value": "refund",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.refund"
+            },
+            {
+              "value": "support",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.support"
+            }
+          ],
+          "default": "therapists"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.trust_badges.blocks.badge.settings.text.label",
+          "info": "t:sections.trust_badges.blocks.badge.settings.text.info"
+        }
+      ]
+    }
   ],
   "max_blocks": 5,
-  "presets": [ { "name": "Trust badges", "blocks": [
-    { "type": "badge", "settings": { "kind": "secure" } }, { "type": "badge", "settings": { "kind": "shipping" } },
-    { "type": "badge", "settings": { "kind": "returns" } }, { "type": "badge", "settings": { "kind": "refund" } },
-    { "type": "badge", "settings": { "kind": "support" } } ] } ]
+  "presets": [
+    {
+      "name": "t:sections.trust_badges.name",
+      "blocks": [
+        {
+          "type": "badge",
+          "settings": {
+            "kind": "therapists"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "kind": "products"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "kind": "hygiene"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "kind": "booking"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "kind": "gift_cards"
+          }
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

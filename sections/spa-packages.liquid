@@ -1,0 +1,265 @@
+{%- comment -%}
+  Aura Wellness — Forfaits spa (cartes de tarification) : soins inclus, durée totale, prix dominant
+  (produit lié ou texte), forfait mis en avant (bordure accent, badge, légère élévation), numérotation 01, 02…
+  L'économie (« Save … ») n'est calculée que si un produit avec prix barré est lié.
+{%- endcomment -%}
+<section class="packages color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="pk-{{ section.id }}">
+  <div class="page-width">
+    <div class="section-intro section-intro--center" data-reveal>
+      {%- if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{% endif -%}
+      <h2 id="pk-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank %}<p class="muted">{{ section.settings.subheading }}</p>{% endif -%}
+    </div>
+    <ul class="product-list product-list--grid packages__grid" role="list" style="--cols:{{ section.settings.columns_desktop }};--cols-m:1">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign linked = b.product
+          assign title = b.title | default: linked.title
+          assign label = b.button_label | default: section.settings.button_label
+          assign link = b.button_link | default: section.settings.button_link | default: linked.url
+          assign items = b.included | newline_to_br | split: '<br />'
+          assign stagger = forloop.index0 | modulo: section.settings.columns_desktop
+        -%}
+        <li {{ block.shopify_attributes }} data-reveal style="--i:{{ stagger }}">
+          <article class="package{% if b.featured %} package--featured{% endif %}">
+            {%- if b.featured and b.badge != blank %}<span class="package__badge">{% render 'icon', name: 'sparkle', size: 14 %}{{ b.badge }}</span>{% endif -%}
+            <div class="package__head">
+              <span class="index-num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+              <h3 class="package__title">{{ title }}</h3>
+              {%- if b.duration != blank %}<span class="pill">{% render 'icon', name: 'clock', size: 14 %}{{ b.duration }}</span>{% endif -%}
+            </div>
+            {%- if b.included != blank -%}
+              <ul class="package__items" role="list">
+                {%- for item in items -%}
+                  {%- assign item = item | strip -%}
+                  {%- if item != blank %}<li><span class="package__check">{% render 'icon', name: 'check', size: 12 %}</span>{{ item }}</li>{% endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            <div class="package__price">
+              {%- if linked != blank -%}
+                {% render 'price', product: linked %}
+                {%- if linked.compare_at_price > linked.price -%}
+                  {%- assign saving = linked.compare_at_price | minus: linked.price | money_without_trailing_zeros -%}
+                  <span class="badge badge--promo">{{ 'packages.save' | t: amount: saving }}</span>
+                {%- endif -%}
+              {%- else -%}
+                <div class="price">
+                  {%- if b.compare_price != blank -%}<s class="price__compare"><span class="visually-hidden">{{ 'products.regular_price' | t }}</span> {{ b.compare_price }}</s>{%- endif -%}
+                  {%- if b.price != blank %}<span class="price__current">{{ b.price }}</span>{% endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+            {%- if label != blank and link != blank -%}
+              <a class="btn btn--block btn--arrow{% unless b.featured %} btn--outline{% endunless %}" href="{{ link }}">{{ label }}<span class="visually-hidden"> — {{ title }}</span>{% render 'icon', name: 'arrow', size: 18 %}</a>
+            {%- endif -%}
+          </article>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.spa_packages.name",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.all.eyebrow.label", "default": "Spa journeys" },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "Spa packages"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "t:sections.spa_packages.settings.subheading.label",
+      "default": "Curated journeys for a half-day or a whole day of calm."
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "t:sections.all.columns_desktop.label",
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.spa_packages.settings.button_label.label",
+      "default": "Book this package"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.spa_packages.settings.button_link.label",
+      "default": "/collections/all"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "default": "normal",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "default": "normal",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "package",
+      "name": "t:sections.spa_packages.blocks.package.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.spa_packages.blocks.package.settings.title.label",
+          "default": "Half-day escape"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "t:sections.spa_packages.blocks.package.settings.featured.label",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "t:sections.spa_packages.blocks.package.settings.badge.label",
+          "default": "Most popular"
+        },
+        {
+          "type": "textarea",
+          "id": "included",
+          "label": "t:sections.spa_packages.blocks.package.settings.included.label",
+          "info": "t:sections.spa_packages.blocks.package.settings.included.info",
+          "default": "Signature massage\nRadiance facial\nHammam access"
+        },
+        {
+          "type": "text",
+          "id": "duration",
+          "label": "t:sections.spa_packages.blocks.package.settings.duration.label",
+          "default": "2 h 30"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.spa_packages.blocks.package.settings.product.label",
+          "info": "t:sections.spa_packages.blocks.package.settings.product.info"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "t:sections.spa_packages.blocks.package.settings.price.label",
+          "info": "t:sections.spa_packages.blocks.package.settings.price.info",
+          "default": "$240"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "t:sections.spa_packages.blocks.package.settings.compare_price.label",
+          "default": "$280"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.spa_packages.blocks.package.settings.button_label.label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.spa_packages.blocks.package.settings.button_link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.spa_packages.name",
+      "blocks": [
+        {
+          "type": "package",
+          "settings": {
+            "featured": true
+          }
+        },
+        {
+          "type": "package",
+          "settings": {
+            "title": "Couples retreat",
+            "duration": "2 h",
+            "included": "Side-by-side massage\nPrivate hammam\nTea ceremony",
+            "price": "$380",
+            "compare_price": ""
+          }
+        },
+        {
+          "type": "package",
+          "settings": {
+            "title": "Full-day sanctuary",
+            "duration": "6 h",
+            "included": "Signature massage\nRadiance facial\nBody scrub\nSpa lunch",
+            "price": "$520",
+            "compare_price": "$600"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

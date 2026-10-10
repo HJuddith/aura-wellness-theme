@@ -1,0 +1,34 @@
+{%- comment -%}
+  Placeholder décoratif spa (affiché quand aucune image n'est définie).
+  Illustrations SVG au trait dans assets/ (galets, feuille, bougie, lotus, serviettes roulées + composition hero),
+  intégrées en ligne (inline_asset_content) pour hériter de la couleur du schéma, sans requête supplémentaire.
+  Paramètres :
+  - type : 'product' | 'collection' | 'hero' | 'banner' | 'article' | 'editorial' | 'review' | autre
+    ('review' : alterne les 5 illustrations ; avec class 'placeholder--soft' → illustration réduite, opacité 0.5)
+  - index : numéro pour alterner les 5 illustrations
+  - ratio : ratio CSS (ex. '4/5'), défaut 1/1
+  - class : classes supplémentaires
+  Usage : {% render 'placeholder', type: 'product', index: forloop.index, ratio: '4/5' %}
+{%- endcomment -%}
+{%- liquid
+  assign spa_set = 'pebbles,leaf,candle,lotus,towel' | split: ','
+  assign n = index | default: 1 | minus: 1 | modulo: 5
+  case type
+    when 'hero', 'banner'
+      assign name = 'hero'
+    when 'article'
+      assign name = 'leaf'
+    when 'editorial'
+      if index
+        assign name = spa_set[n]
+      else
+        assign name = 'lotus'
+      endif
+    else
+      assign name = spa_set[n]
+  endcase
+  assign file = 'placeholder-' | append: name | append: '.svg'
+-%}
+<div class="placeholder placeholder--{{ name }} {{ class }}" aria-hidden="true"{% if ratio %} style="--ph-ratio:{{ ratio }}"{% endif %}>
+  {{- file | inline_asset_content -}}
+</div>

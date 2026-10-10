@@ -10,7 +10,11 @@
       <button class="icon-btn" type="button" data-close-cart>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
     </div>
     {%- if cart.item_count == 0 -%}
-      <div class="cart-drawer__empty"><p>{{ 'cart.empty' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></div>
+      <div class="cart-drawer__empty">
+        <p class="empty__title h3">{{ 'cart.empty_title' | t }}</p>
+        <p>{{ 'cart.empty_text' | t }}</p>
+        {% render 'empty-actions' %}
+      </div>
     {%- else -%}
       <div class="cart-drawer__body" aria-live="polite">
         {% render 'free-shipping-bar' %}
@@ -29,9 +33,14 @@
 
 {% schema %}
 {
-  "name": "Cart drawer",
+  "name": "t:sections.cart_drawer.name",
   "settings": [
-    { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" }
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    }
   ]
 }
 {% endschema %}

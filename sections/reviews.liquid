@@ -2,19 +2,27 @@
   Aura Wellness — sections/reviews.liquid  (page témoignages)
   Source des avis : métaobjets (type configurable, défaut "review") → agrégation de TOUS les avis boutique.
   Champs attendus : rating (nombre 1-5 ou type Rating), title, body, author, date, product (réf. produit),
-                    photo (fichier image, optionnel), verified (booléen, optionnel).
+                    photo (fichier image, optionnel), verified (booléen, optionnel),
+                    merchant_reply (texte multiligne, optionnel), merchant_replied_at (date, optionnel) → réponse du spa sous l'avis.
   Filtres (note, type de produit, date) + "Voir plus" ou pagination classique : exécutés côté navigateur
   sur les 250 avis les plus récents chargés (limite Shopify d'une page de métaobjets).
+  Photo : 4/3 (ou 16/9 si photo_style = placeholder), clic → lightbox <dialog> ; sans photo → placeholder spa 16/9 atténué.
+  CTA "Write a review" : ancre #leave-review (section review-form) par défaut.
   Emplacement App Block : Loox, Judge.me, Stamped, Yotpo, Ali Reviews… (blocs d'application).
 {%- endcomment -%}
-{% render 'dev-style', section: section %}
-{%- assign mtype = section.settings.metaobject_type | default: 'review' -%}
-{%- assign entries = shop.metaobjects[mtype] -%}
-<section class="reviews color-{{ section.settings.color_scheme }} section-pad {% render 'dev-classes', section: section %}" aria-labelledby="rv-{{ section.id }}"
+{%- liquid
+  assign mtype = section.settings.metaobject_type | default: 'review'
+  assign entries = shop.metaobjects[mtype]
+  assign cta_label = 'reviews.write_review' | t
+  if section.settings.cta_label != blank
+    assign cta_label = section.settings.cta_label
+  endif
+  assign cta_link = section.settings.cta_link | default: '#leave-review'
+-%}
+<section class="reviews color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="rv-{{ section.id }}"
          data-reviews data-per-page="{{ section.settings.per_page }}" data-mode="{{ section.settings.pagination }}"
          data-t-more="{{ 'reviews.load_more' | t }}" data-t-showing="{{ 'reviews.showing' | t: shown: '__S__', total: '__T__' }}">
   <div class="page-width">
-    <h1 id="rv-{{ section.id }}">{{ section.settings.heading }}</h1>
 
     {%- paginate entries.values by 250 -%}
       {%- liquid
@@ -36,35 +44,43 @@
         assign type_list = types | split: '||'
         assign avg = 0
         if total > 0
-          assign avg = sum | divided_by: total | round: 1
+          assign avg = sum | times: 1.0 | divided_by: total | round: 1
         endif
       -%}
 
-      <div class="reviews__summary">
-        <p class="reviews__avg">{{ avg }}<span>/5</span></p>
-        {% render 'stars', rating: avg %}
-        <p class="muted">{{ 'reviews.count' | t: count: total }}</p>
-      </div>
+      <header class="reviews__header">
+        <h1 id="rv-{{ section.id }}">{{ section.settings.heading }}</h1>
+        {%- if total > 0 -%}
+          <div class="reviews__summary">
+            <p class="reviews__avg">{{ avg }}<span>/5</span></p>
+            {% render 'stars', rating: avg %}
+            <p class="muted">{{ 'reviews.count' | t: count: total }}</p>
+          </div>
+        {%- endif -%}
+        {%- if cta_label != blank -%}
+          <a class="btn reviews__cta" href="{{ cta_link }}">{% render 'icon', name: 'pencil', size: 18 %}{{ cta_label }}</a>
+        {%- endif -%}
+      </header>
 
       {%- if total > 0 -%}
         <div class="reviews__filters" role="group" aria-label="{{ 'reviews.filters' | t }}">
           {%- if section.settings.filter_rating -%}
-            <label>{{ 'reviews.filter_rating' | t }}
-              <select data-rf="rating"><option value="0">{{ 'search.all' | t }}</option>
+            <div class="select-premium"><label for="rf-rating-{{ section.id }}">{{ 'reviews.filter_rating' | t }}</label>
+              <select id="rf-rating-{{ section.id }}" data-rf="rating"><option value="0">{{ 'search.all' | t }}</option>
                 {%- for n in (1..5) reversed -%}<option value="{{ n }}">{{ 'reviews.stars_and_up' | t: n: n }}</option>{%- endfor -%}
-              </select></label>
+              </select>{% render 'icon', name: 'chevron', size: 16 %}</div>
           {%- endif -%}
           {%- if section.settings.filter_type and type_list.size > 0 -%}
-            <label>{{ 'reviews.filter_type' | t }}
-              <select data-rf="type"><option value="">{{ 'search.all' | t }}</option>
+            <div class="select-premium"><label for="rf-type-{{ section.id }}">{{ 'reviews.filter_type' | t }}</label>
+              <select id="rf-type-{{ section.id }}" data-rf="type"><option value="">{{ 'search.all' | t }}</option>
                 {%- for t in type_list -%}<option value="{{ t | escape }}">{{ t }}</option>{%- endfor -%}
-              </select></label>
+              </select>{% render 'icon', name: 'chevron', size: 16 %}</div>
           {%- endif -%}
           {%- if section.settings.filter_date -%}
-            <label>{{ 'reviews.filter_date' | t }}
-              <select data-rf="date"><option value="0">{{ 'reviews.any_time' | t }}</option>
+            <div class="select-premium"><label for="rf-date-{{ section.id }}">{{ 'reviews.filter_date' | t }}</label>
+              <select id="rf-date-{{ section.id }}" data-rf="date"><option value="0">{{ 'reviews.any_time' | t }}</option>
                 <option value="30">{{ 'reviews.last_30' | t }}</option><option value="90">{{ 'reviews.last_90' | t }}</option><option value="365">{{ 'reviews.last_year' | t }}</option>
-              </select></label>
+              </select>{% render 'icon', name: 'chevron', size: 16 %}</div>
           {%- endif -%}
           <p class="reviews__shown" role="status" aria-live="polite" data-rv-status></p>
         </div>
@@ -74,28 +90,53 @@
             {%- assign rv = r.rating.value -%}
             {%- assign rating = rv.value | default: rv | plus: 0 -%}
             {%- assign ts = r.date.value | date: '%s' -%}
-            <li class="review" data-rating="{{ rating | round }}" data-type="{{ r.product.value.type | escape }}" data-ts="{{ ts }}">
+            <li class="review review--media" data-rating="{{ rating | round }}" data-type="{{ r.product.value.type | escape }}" data-ts="{{ ts }}">
+              {%- if r.photo.value != blank -%}
+                {%- assign photo_alt = 'reviews.photo_alt' | t: author: r.author -%}
+                <button type="button" class="review__photo review__photo--{{ section.settings.photo_style }}" data-lightbox="{{ r.photo.value | image_url: width: 1600 }}" data-lightbox-alt="{{ photo_alt | escape }}" aria-label="{{ 'reviews.enlarge_photo' | t: author: r.author | escape }}" aria-haspopup="dialog">
+                  {{- r.photo.value | image_url: width: 720 | image_tag: loading: 'lazy', widths: '360,540,720', sizes: '(min-width: 1100px) 360px, (min-width: 750px) 50vw, 100vw', alt: photo_alt -}}
+                </button>
+              {%- else -%}
+                {% render 'placeholder', type: 'review', index: forloop.index, ratio: '16/9', class: 'placeholder--soft review__placeholder' %}
+              {%- endif -%}
               <div class="review__head">{% render 'stars', rating: rating %}
                 {%- if r.verified.value %}<span class="badge">{{ 'reviews.verified' | t }}</span>{% endif -%}</div>
               {%- if r.title != blank %}<h3>{{ r.title }}</h3>{% endif -%}
-              <div class="rte">{{ r.body | escape | newline_to_br }}</div>
-              {%- if r.photo.value != blank -%}
-                {{ r.photo.value | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240,480', sizes: '240px', class: 'review__photo', alt: r.title }}
-              {%- endif -%}
+              <div class="rte review__body" id="rv-body-{{ section.id }}-{{ forloop.index }}" data-rv-body>{{ r.body | escape | newline_to_br }}</div>
+              <button type="button" class="review__more" data-rv-more aria-expanded="false" aria-controls="rv-body-{{ section.id }}-{{ forloop.index }}" data-more="{{ 'reviews.read_more' | t | escape }}" data-less="{{ 'reviews.read_less' | t | escape }}" hidden>{{ 'reviews.read_more' | t }}</button>
               <p class="review__meta">
                 <strong>{{ r.author }}</strong>
-                {%- if r.date.value != blank %} · <time datetime="{{ r.date.value | date: '%Y-%m-%d' }}">{{ r.date.value | date: '%d/%m/%Y' }}</time>{% endif -%}
+                {%- if r.date.value != blank %} · <time datetime="{{ r.date.value | date: '%Y-%m-%d' }}">{{ r.date.value | date: format: 'date' }}</time>{% endif -%}
                 {%- if r.product.value %} · <a href="{{ r.product.value.url }}">{{ r.product.value.title }}</a>{% endif -%}
               </p>
+              {%- if r.merchant_reply != blank -%}
+                <div class="review__reply">
+                  <p class="review__reply-label">{{ 'reviews.reply_label' | t }}
+                    {%- if r.merchant_replied_at.value != blank %} · <time datetime="{{ r.merchant_replied_at.value | date: '%Y-%m-%d' }}">{{ r.merchant_replied_at.value | date: format: 'date' }}</time>{% endif -%}
+                  </p>
+                  <div class="rte">{{ r.merchant_reply | escape | newline_to_br }}</div>
+                </div>
+              {%- endif -%}
+              {%- comment -%} Visible seulement dans l'éditeur de thème (le marchand) : ouvre l'avis dans l'admin pour remplir merchant_reply. {%- endcomment -%}
+              {%- if request.design_mode -%}
+                <a class="review__admin-reply link-arrow" href="https://{{ shop.permanent_domain }}/admin/content/metaobjects/entries/{{ r.system.type }}/{{ r.system.id }}" target="_blank" rel="noopener">
+                  {%- if r.merchant_reply.value != blank %}{{ 'reviews.edit_reply' | t }}{% else %}{{ 'reviews.reply' | t }}{% endif -%}
+                </a>
+              {%- endif -%}
             </li>
           {%- endfor -%}
         </ul>
-        <div class="reviews__pager" data-rv-pager></div>
+        <nav class="pagination reviews__pager" aria-label="{{ 'general.pagination' | t }}" data-rv-pager data-t-page="{{ 'general.page' | t: page: '__N__' }}"></nav>
         <p class="reviews__empty" data-rv-empty hidden>{{ 'reviews.no_match' | t }}</p>
       {%- else -%}
         <p class="muted">{{ 'reviews.none' | t }}</p>
       {%- endif -%}
     {%- endpaginate -%}
+
+    <dialog class="lightbox" data-lightbox-dialog aria-label="{{ 'reviews.photo_dialog' | t | escape }}">
+      <button type="button" class="lightbox__close" data-lightbox-close aria-label="{{ 'general.close' | t | escape }}">{% render 'icon', name: 'close' %}</button>
+      <img class="lightbox__img" src="data:," alt="" width="1600" height="1200">
+    </dialog>
 
     {%- comment -%} Emplacement App Blocks {%- endcomment -%}
     {%- for block in section.blocks -%}
@@ -106,38 +147,165 @@
 
 {% schema %}
 {
-  "name": "Reviews",
+  "name": "t:sections.reviews.name",
   "tag": "div",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Titre", "default": "Ils nous font confiance" },
-    { "type": "text", "id": "metaobject_type", "label": "Type de métaobjet des avis", "default": "review", "info": "Voir le README pour créer la définition « review »." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Schéma de couleurs", "default": "scheme-1" },
-    { "type": "range", "id": "per_page", "min": 4, "max": 24, "step": 2, "label": "Avis par page", "default": 8 },
-    { "type": "select", "id": "pagination", "label": "Pagination", "options": [{ "value": "load_more", "label": "Bouton « Voir plus »" }, { "value": "classic", "label": "Pagination classique" }], "default": "load_more" },
-    { "type": "header", "content": "Filtres" },
-    { "type": "checkbox", "id": "filter_rating", "label": "Filtre par note", "default": true },
-    { "type": "checkbox", "id": "filter_type", "label": "Filtre par type de produit", "default": true },
-    { "type": "checkbox", "id": "filter_date", "label": "Filtre par date", "default": true },
-    {"type": "header", "content": "Mode Développeur"},
-    {"type": "checkbox", "id": "dev_mode", "label": "Activer le mode développeur", "info": "Expose bordures, couleur de texte, ID HTML, classes CSS, marges et paddings.", "default": false},
-    {"type": "range", "id": "dev_border_top", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure haut", "default": 0},
-    {"type": "range", "id": "dev_border_right", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure droite", "default": 0},
-    {"type": "range", "id": "dev_border_bottom", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure bas", "default": 0},
-    {"type": "range", "id": "dev_border_left", "min": 0, "max": 20, "step": 1, "unit": "px", "label": "Bordure gauche", "default": 0},
-    {"type": "color", "id": "dev_border_color", "label": "Couleur de bordure"},
-    {"type": "color", "id": "dev_text_color", "label": "Couleur de texte (indépendante du schéma)"},
-    {"type": "text", "id": "dev_html_id", "label": "ID HTML (ancre)", "info": "Lien : #votre-id"},
-    {"type": "text", "id": "dev_css_classes", "label": "Classes CSS personnalisées"},
-    {"type": "range", "id": "dev_margin_top", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge haut", "default": 0},
-    {"type": "range", "id": "dev_margin_right", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge droite", "default": 0},
-    {"type": "range", "id": "dev_margin_bottom", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge bas", "default": 0},
-    {"type": "range", "id": "dev_margin_left", "min": -40, "max": 160, "step": 4, "unit": "px", "label": "Marge gauche", "default": 0},
-    {"type": "range", "id": "dev_padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding haut", "default": 0},
-    {"type": "range", "id": "dev_padding_right", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding droite", "default": 0},
-    {"type": "range", "id": "dev_padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bas", "default": 0},
-    {"type": "range", "id": "dev_padding_left", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding gauche", "default": 0}
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "What our guests say"
+    },
+    {
+      "type": "text",
+      "id": "metaobject_type",
+      "label": "t:sections.reviews.settings.metaobject_type.label",
+      "default": "review",
+      "info": "t:sections.reviews.settings.metaobject_type.info"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:sections.all.button_label.label",
+      "info": "t:sections.reviews.settings.cta_label.info"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:sections.all.button_link.label",
+      "info": "t:sections.reviews.settings.cta_link.info"
+    },
+    {
+      "type": "select",
+      "id": "photo_style",
+      "label": "t:sections.reviews.settings.photo_style.label",
+      "options": [
+        {
+          "value": "4-3",
+          "label": "t:sections.reviews.settings.photo_style.options.4_3"
+        },
+        {
+          "value": "placeholder",
+          "label": "t:sections.reviews.settings.photo_style.options.placeholder"
+        }
+      ],
+      "default": "4-3"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "label": "t:sections.reviews.settings.per_page.label",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "pagination",
+      "label": "t:sections.reviews.settings.pagination.label",
+      "options": [
+        {
+          "value": "load_more",
+          "label": "t:sections.reviews.settings.pagination.options.load_more"
+        },
+        {
+          "value": "classic",
+          "label": "t:sections.reviews.settings.pagination.options.classic"
+        }
+      ],
+      "default": "load_more"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_filters.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "filter_rating",
+      "label": "t:sections.reviews.settings.filter_rating.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "filter_type",
+      "label": "t:sections.reviews.settings.filter_type.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "filter_date",
+      "label": "t:sections.reviews.settings.filter_date.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ],
+      "default": "normal"
+    }
   ],
-  "blocks": [ { "type": "@app" } ],
-  "presets": [ { "name": "Reviews" } ]
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.reviews.name"
+    }
+  ]
 }
 {% endschema %}
