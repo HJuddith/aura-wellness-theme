@@ -161,8 +161,8 @@
     function onVariant() {
       var sel = selected(), v = variants.filter(function (x) { return x.options.every(function (o, i) { return o === sel[i]; }); })[0];
       setBtn(v); if (!v) return;
-      $('[data-variant-id]', sec).value = v.id;
-      var p = $('[data-price]', sec); if (p) p.innerHTML = '<div class="price' + (v.compare ? ' price--sale' : '') + '">' + (v.compare ? '<s class="price__compare">' + v.compare + '</s>' : '') + '<span class="price__current">' + v.price + '</span></div>';
+      var vid = $('[data-variant-id]', sec); vid.value = v.id; vid.dispatchEvent(new Event('change', { bubbles: true })); // Shop Pay Installments suit l'input id
+      var p = $('[data-price]', sec); if (p) p.innerHTML = '<div class="price' + (v.compare ? ' price--sale' : '') + '">' + (v.compare ? '<s class="price__compare">' + v.compare + '</s>' : '') + '<span class="price__current">' + v.price + '</span>' + (v.unit || '') + '</div>';
       var sp = $('[data-sticky-price]', sec); if (sp) sp.textContent = v.price;
       if (history.replaceState) history.replaceState(null, '', '?variant=' + v.id);
       if (v.media) { var s = $('[data-media-id="' + v.media + '"]', sec); if (s && s.parentNode.scrollTo) s.parentNode.scrollTo({ left: s.offsetLeft - s.parentNode.offsetLeft, behavior: 'smooth' }); }

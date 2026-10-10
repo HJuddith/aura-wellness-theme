@@ -62,7 +62,9 @@
     "sold_out": "Sold out",
     "sale": "Sale",
     "from": "From",
-    "regular_price": "Regular price"
+    "regular_price": "Regular price",
+    "unit_price": "Unit price",
+    "unit_price_separator": "per"
   },
   "cart": {
     "title": "Cart",

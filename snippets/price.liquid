@@ -1,4 +1,5 @@
-{%- comment -%} Prix produit. Usage : {% render 'price', product: product %} {%- endcomment -%}
+{%- comment -%} Prix produit. Usage : {% render 'price', product: product %} (+ variant: optionnel pour le prix unitaire) {%- endcomment -%}
+{%- assign unit_variant = variant | default: product.selected_or_first_available_variant -%}
 {%- assign on_sale = false -%}
 {%- if product.compare_at_price > product.price and product.available %}{% assign on_sale = true %}{% endif -%}
 <div class="price{% if on_sale %} price--sale{% endif %}">
@@ -8,4 +9,7 @@
   <span class="price__current">
     {%- if product.price_varies %}{{ 'products.from' | t }} {% endif -%}{{ product.price | money }}
   </span>
+  {%- if unit_variant.unit_price_measurement -%}
+    {%- render 'unit-price', unit_price: unit_variant.unit_price, measurement: unit_variant.unit_price_measurement -%}
+  {%- endif -%}
 </div>

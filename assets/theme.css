@@ -90,7 +90,8 @@ body.menu-open .mobile-menu{transform:none}body.menu-open .mobile-menu-backdrop{
 .predictive__item a{display:flex;gap:.8rem;text-decoration:none;align-items:center}.predictive__item img{width:80px;height:80px;object-fit:cover;border-radius:var(--radius)}
 .predictive__info{display:grid;gap:.15rem}.predictive__name{font-weight:600}.predictive__links{list-style:none;padding:0;margin:.5rem 0;display:flex;gap:1rem;flex-wrap:wrap}
 /* ---- Cartes produit & listes ---- */
-.price{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap}.price__compare{color:var(--color-muted)}.price--sale .price__current{color:var(--color-accent);font-weight:700}
+.price{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap}.price__compare{color:var(--color-muted)}.price--sale .price__current{color:var(--color-accent);font-weight:700}.price__unit{flex-basis:100%;font-size:.8125rem;color:var(--color-muted)}
+.product__installments{margin-top:1rem;font-size:.875rem}
 .product-list{list-style:none;margin:0;padding:0}
 .product-list--grid{display:grid;gap:1.25rem;grid-template-columns:repeat(var(--cols-m,2),minmax(0,1fr))}.product-list>li{min-width:0}
 @media(min-width:750px){.product-list--grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.5rem}}

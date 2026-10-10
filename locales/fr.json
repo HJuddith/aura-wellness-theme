@@ -62,7 +62,9 @@
     "sold_out": "Épuisé",
     "sale": "Promo",
     "from": "À partir de",
-    "regular_price": "Prix habituel"
+    "regular_price": "Prix habituel",
+    "unit_price": "Prix unitaire",
+    "unit_price_separator": "par"
   },
   "cart": {
     "title": "Panier",
