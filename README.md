@@ -27,7 +27,7 @@
 
 ## Overview
 
-Aura Wellness is a service-first theme for day spas, urban wellness centers, retreats and beauty salons. Seven signature spa sections — Treatments, Practitioners, Rituals, Spa Packages, Hours & Location, Gift Cards and FAQ — put the guest experience first, with products and gift cards alongside. Three ready-to-use presets set the mood in one click. The theme is lightweight (a single deferred script of about 20 KB, 6 KB gzipped), accessible (every preset color scheme reaches AAA contrast, 7:1 or higher), and market-aware (content, accent color and fonts for up to 3 markets). Built on an original codebase, not derived from Dawn or Horizon.
+Aura Wellness is a service-first theme for day spas, urban wellness centers, retreats and beauty salons. Seven signature spa sections — Treatments, Practitioners, Rituals, Spa Packages, Hours & Location, Gift Cards and FAQ — put the guest experience first, with products and gift cards alongside. Three ready-to-use presets set the mood in one click. The theme is lightweight (a single deferred script of about 25 KB, 7.7 KB gzipped), accessible (every preset color scheme reaches AAA contrast, 7:1 or higher), and market-aware (content, accent color and fonts for up to 3 markets). Built on an original codebase, not derived from Dawn or Horizon.
 
 ## Requirements
 
@@ -322,7 +322,7 @@ The **Market content** section adds blocks visible only to the countries you lis
 
 ## Performance
 
-- **JavaScript**: one vanilla script of about 20 KB (6 KB gzipped), loaded with `defer`. No framework and no jQuery, well under the 50 KB budget.
+- **JavaScript**: one vanilla script of about 25 KB (7.7 KB gzipped), loaded with `defer`. No framework and no jQuery, well under the 50 KB budget.
 - **CSS**: critical styles inline. The main stylesheet loads without blocking rendering.
 - **Images**: responsive `srcset`, lazy-loading below the fold, and an eager, high-priority hero image for a fast LCP.
 - **Maps and third parties**: the map loads only when the guest asks for it. Recommendations load when scrolled into view.
@@ -330,8 +330,8 @@ The **Market content** section adds blocks visible only to the countries you lis
 
 ## Support
 
-- Documentation and help center: <!-- Fill in before Theme Store submission --> https://support.example.com
-- Contact: support@example.com
+- Documentation and help center: https://aura-wellness-demo.myshopify.com
+- Contact: https://aura-wellness-demo.myshopify.com/pages/contact
 
 Please include your store URL and theme version when contacting support.
 

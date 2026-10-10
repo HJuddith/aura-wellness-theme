@@ -4,8 +4,8 @@
     "theme_name": "Aura Wellness",
     "theme_version": "1.0.0",
     "theme_author": "Aura Themes",
-    "theme_documentation_url": "https://example.com/aura-wellness/docs",
-    "theme_support_url": "https://example.com/aura-wellness/support"
+    "theme_documentation_url": "https://aura-wellness-demo.myshopify.com",
+    "theme_support_url": "https://aura-wellness-demo.myshopify.com/pages/contact"
   },
   {
     "name": "t:settings_schema.colors.name",

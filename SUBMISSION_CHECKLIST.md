@@ -27,7 +27,7 @@ Les exigences marquées « à confirmer » doivent être relues dans les
 |---|---|---|
 | ❌ | Mesure officielle | Pas encore mesuré. Mesurer sur la boutique démo publiée (pas sur `theme dev`, non représentatif), pages accueil, produit et collection, en mobile et desktop. Lighthouse 13.5 est disponible en local (`npx lighthouse`). |
 | ✅ | Poids JS | Un seul script différé : `theme.js` fait 25 Ko, 7,7 Ko gzippé. |
-| ⚠️ | Affirmation README | Le README annonce « about 20 KB, 6 KB gzipped » : corriger en 25 Ko / 8 Ko. |
+| ✅ | Affirmation README | README corrigé : « about 25 KB, 7.7 KB gzipped ». |
 
 ## 3. Technique
 
@@ -59,8 +59,8 @@ Les exigences marquées « à confirmer » doivent être relues dans les
 | | Point | État / action |
 |---|---|---|
 | ✅ | README | Installation, presets, booking, avis (natif/app, réponses, fils), multi-langue. |
-| ❌ | URL de documentation | `settings_schema.json` contient `https://example.com/aura-wellness/docs` : remplacer par une vraie URL. |
-| ❌ | URL de support | `settings_schema.json` contient `https://example.com/aura-wellness/support` ; le README contient `support.example.com` et `support@example.com`. À remplacer. |
+| ⚠️ | URL de documentation | `https://aura-wellness-demo.myshopify.com` (boutique démo) : remplacer par un vrai site de documentation si exigé. |
+| ⚠️ | URL de support | `https://aura-wellness-demo.myshopify.com/pages/contact` (settings_schema + README) : vérifier que la page existe ; une adresse e-mail de support dédiée peut être demandée. |
 | ⚠️ | Auteur | `theme_author` vaut « Aura Themes » : vérifier qu'il correspond au compte partenaire. |
 
 ## 7. Tester la version française
