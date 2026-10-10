@@ -246,6 +246,28 @@ The section shows the average rating and the review count. Filters by rating, tr
 - Every review also shows a **Reply to this review** button for visitors. It opens your Contact page (`/pages/contact`), so guest questions arrive by email.
 - Leave `merchant_reply` empty to show no response. Line breaks are preserved, and HTML is displayed as plain text.
 
+### Threaded replies (conversations under a review)
+
+**A theme alone can't host conversations.** Shopify themes can't save content sent by visitors: there is no storefront API to create a metaobject or a comment. Built-in reviews therefore support exactly **one public response from the spa** per review (`merchant_reply`). The **Reply to this review** button sends the visitor's message to you by email through the Contact page. Nothing is published automatically.
+
+**What review apps offer.** Review apps store replies on their own servers. Before you choose an app, check its live demo for these features:
+
+| Need | What most review apps offer |
+|---|---|
+| Spa replies publicly to a review | Yes: Judge.me (free plan), Loox, Yotpo, Okendo, Stamped |
+| Guests ask questions, the spa answers | Yes, as a separate Q&A widget (Judge.me, Okendo, Stamped, Yotpo) |
+| Guests reply to each other in nested threads, like social media | Not a standard review-app feature. Check the app's demo before you install it. |
+
+**Recommendation**: **Judge.me**. The free plan includes public replies to reviews, photo reviews, moderation and an app block. Its Q&A widget is the closest thing to a conversation.
+
+**Set up an app:**
+1. Install the app from the Shopify App Store and import your reviews if needed.
+2. In the theme editor, open the Reviews page and set **Reviews source** to **Reviews app**.
+3. In the Reviews section, click **Add block** and choose the app's reviews widget. If the app offers a Q&A block, add it too.
+4. Reply to reviews from the app's dashboard. Replies appear under each review inside the app widget.
+
+The app block is enough: the theme only provides the page width and spacing, and the app styles its own widget. Adjust the app's colors and fonts in its own settings so they match your color scheme.
+
 ### Translating reviews
 
 Reviews are metaobjects, so they can be translated like any other store content. Install Translate & Adapt, then provide French and English versions of each review (including `merchant_reply`). Visitors automatically see the version matching their language.
