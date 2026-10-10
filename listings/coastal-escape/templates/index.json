@@ -1,0 +1,404 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "image-banner",
+      "settings": {
+        "heading": "Breathe the sea",
+        "button_label": "Book your escape",
+        "button_link": "shopify://collections/all",
+        "eyebrow": "Seaside thalasso spa",
+        "text": "<p>Warm seawater, ocean air and marine care facing the Atlantic.</p>"
+      }
+    },
+    "best_sellers": {
+      "type": "best-sellers",
+      "settings": {}
+    },
+    "story": {
+      "type": "scrolling-cards",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "heading": "Pure seawater",
+            "text": "<p>Drawn from the bay and gently warmed to body temperature.</p>"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "heading": "Ocean minerals",
+            "text": "<p>Seaweed and salt rich in magnesium, iodine and trace elements.</p>"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "heading": "Sea views",
+            "text": "<p>Every treatment room opens onto the Atlantic.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "heading": "Why the sea heals"
+      }
+    },
+    "market": {
+      "type": "market-content",
+      "blocks": {
+        "m1": {
+          "type": "message",
+          "settings": {
+            "countries": "FR",
+            "heading": "Gift cards available",
+            "text": "<p>Offer a treatment or a full spa day, sent by email and ready to print.</p>"
+          }
+        },
+        "m2": {
+          "type": "message",
+          "settings": {
+            "countries": "BE,NL,DE,ES,IT",
+            "heading": "Gift cards across Europe",
+            "text": "<p>Delivered instantly by email, valid on every treatment and package.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2"
+      ],
+      "settings": {}
+    },
+    "trust": {
+      "type": "trust-badges",
+      "blocks": {
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "kind": "therapists"
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "kind": "products"
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "kind": "hygiene"
+          }
+        },
+        "b4": {
+          "type": "badge",
+          "settings": {
+            "kind": "booking"
+          }
+        },
+        "b5": {
+          "type": "badge",
+          "settings": {
+            "kind": "gift_cards"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "News from the coast"
+      }
+    },
+    "treatments": {
+      "type": "treatments",
+      "blocks": {
+        "t1": {
+          "type": "treatment",
+          "settings": {
+            "title": "Seawater hydro-massage",
+            "duration": "30 min",
+            "price": "$70",
+            "description": "Jets of warm seawater relax muscles and boost circulation."
+          }
+        },
+        "t2": {
+          "type": "treatment",
+          "settings": {
+            "title": "Marine algae wrap",
+            "duration": "45 min",
+            "price": "$90",
+            "description": "Mineral-rich seaweed remineralises and firms the skin."
+          }
+        },
+        "t3": {
+          "type": "treatment",
+          "settings": {
+            "title": "Sea-salt scrub",
+            "duration": "45 min",
+            "price": "$85",
+            "description": "Fine Atlantic salt and oils leave skin smooth and glowing."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "eyebrow": "Marine care",
+        "heading": "Ocean treatments",
+        "subheading": "The minerals of the sea, for body and mind."
+      }
+    },
+    "practitioners": {
+      "type": "practitioners",
+      "blocks": {
+        "p1": {
+          "type": "practitioner",
+          "settings": {
+            "name": "Marine Le Goff",
+            "specialty": "Thalassotherapist",
+            "bio": "Twelve years of seawater therapy on the Atlantic coast."
+          }
+        },
+        "p2": {
+          "type": "practitioner",
+          "settings": {
+            "name": "Yann Kerbrat",
+            "specialty": "Sports massage",
+            "bio": "Helps surfers and swimmers recover between sessions."
+          }
+        },
+        "p3": {
+          "type": "practitioner",
+          "settings": {
+            "name": "Élise Moreau",
+            "specialty": "Marine skincare",
+            "bio": "Expert in seaweed and mineral facial treatments."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {}
+    },
+    "rituals": {
+      "type": "rituals",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Seawater pool",
+            "duration": "30 min",
+            "text": "Float and stretch in our heated seawater pool."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Your treatment",
+            "duration": "45 min",
+            "text": "Marine care chosen with your therapist."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Ocean lounge",
+            "duration": "20 min",
+            "text": "Rest with a view of the waves."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "heading": "The tide ritual"
+      }
+    },
+    "packages": {
+      "type": "spa-packages",
+      "blocks": {
+        "k1": {
+          "type": "package",
+          "settings": {
+            "featured": true,
+            "title": "Tide escape",
+            "included": "Seawater hydro-massage\nMarine algae wrap\nPool access",
+            "duration": "2 h",
+            "price": "$150",
+            "compare_price": "$175"
+          }
+        },
+        "k2": {
+          "type": "package",
+          "settings": {
+            "title": "Seaside duo",
+            "included": "Two sea-salt scrubs\nSide-by-side massage\nPool access",
+            "duration": "2 h 30",
+            "price": "$310",
+            "compare_price": ""
+          }
+        },
+        "k3": {
+          "type": "package",
+          "settings": {
+            "title": "Thalasso day",
+            "included": "Hydro-massage\nAlgae wrap\nSea-salt scrub\nOcean-view lunch",
+            "duration": "6 h",
+            "price": "$290",
+            "compare_price": "$345"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3"
+      ],
+      "settings": {}
+    },
+    "guest_stories": {
+      "type": "guest-stories",
+      "settings": {
+        "heading": "What our guests say",
+        "subheading": "Real reviews from real guests",
+        "count": 3,
+        "min_rating": 5,
+        "verified_only": true,
+        "show_average": true,
+        "button_label": "Read all reviews",
+        "button_link": "shopify://pages/reviews",
+        "color_scheme": "scheme-2",
+        "spacing_top": "normal",
+        "spacing_bottom": "normal"
+      }
+    },
+    "hours": {
+      "type": "hours-location",
+      "blocks": {
+        "h1": {
+          "type": "hours",
+          "settings": {
+            "days": "Every day",
+            "hours": "8:30 – 20:00"
+          }
+        },
+        "h2": {
+          "type": "hours",
+          "settings": {
+            "days": "Pool",
+            "hours": "7:30 – 21:00"
+          }
+        },
+        "h3": {
+          "type": "hours",
+          "settings": {
+            "days": "Holidays",
+            "hours": "10:00 – 18:00"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "settings": {
+        "address": "3 boulevard de la Plage\n64200 Biarritz, France",
+        "phone": "+33 5 59 12 34 56",
+        "email": "ocean@aura-wellness-demo.com"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {}
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "When should I arrive?",
+            "answer": "<p>Please arrive 15 minutes early to settle in and complete a short health form.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "What should I wear?",
+            "answer": "<p>We provide robes and slippers. Just bring yourself.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I book a treatment while pregnant?",
+            "answer": "<p>Some treatments are not suitable during pregnancy or with certain health conditions. Please let us know when booking so we can advise you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {}
+    },
+    "gift_cards": {
+      "type": "gift-cards",
+      "settings": {
+        "product": "aura-gift-card",
+        "heading": "Give a breath of sea air"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "treatments",
+    "packages",
+    "story",
+    "rituals",
+    "hours",
+    "guest_stories",
+    "practitioners",
+    "gift_cards",
+    "faq",
+    "best_sellers",
+    "market",
+    "trust",
+    "newsletter"
+  ]
+}

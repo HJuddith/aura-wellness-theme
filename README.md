@@ -40,7 +40,7 @@ Aura Wellness is a service-first theme for day spas, urban wellness centers, ret
 ## Installation
 
 1. In your Shopify admin, go to **Online Store > Themes** and add Aura Wellness.
-2. Click **Customize** and choose a preset under **Theme settings > Presets**: Luxury Spa, Organic Retreat or Coastal Escape.
+2. Click **Customize** and choose a preset under **Theme settings > Presets**: Aura Wellness, Organic Retreat or Coastal Escape.
 3. Replace the sample content: treatments, practitioners, packages, hours and address.
 4. Paste your booking link in **Treatments**, **Spa Packages** and **Practitioners**, or add your booking app block.
 5. Activate your store policies in **Settings > Policies**, then create the optional `mentions-legales` and `cookies` pages. Footer legal links appear automatically.
@@ -132,7 +132,7 @@ Aura Wellness is a service-first theme for day spas, urban wellness centers, ret
 
 | Preset | Mood | Ideal for | Display / headings / body |
 |---|---|---|---|
-| **Luxury Spa** | Deep espresso and gold, editorial, square corners | Hotel spas, premium day spas | Cormorant / Playfair Display / Montserrat |
+| **Aura Wellness** | Deep espresso and gold, editorial, square corners | Hotel spas, premium day spas | Cormorant / Playfair Display / Montserrat |
 | **Organic Retreat** | Cream and olive, warm and natural, 12 px rounded corners | Retreats, holistic and natural care centers | Cormorant / Lora / Nunito Sans |
 | **Coastal Escape** | White and navy, airy and clean, 4 px rounded corners | Thalassotherapy, seaside and urban wellness studios | Cormorant / Josefin Sans / Karla |
 

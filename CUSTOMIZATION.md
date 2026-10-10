@@ -5,7 +5,7 @@ Tout se règle depuis l'éditeur de thème, sans toucher au code :
 
 ## 1. Choisir un style de thème
 1. Dans l'éditeur, ouvrez **Paramètres du thème** (icône engrenage).
-2. Choisissez un style : **Luxury Spa** (sombre et or), **Organic Retreat** (crème et olive) ou **Coastal Escape** (blanc et bleu marine).
+2. Choisissez un style : **Aura Wellness** (sombre et or), **Organic Retreat** (crème et olive) ou **Coastal Escape** (blanc et bleu marine).
 3. Enregistrez.
 
 Un style ne fait que pré-remplir les réglages : couleurs, polices, arrondis, espacements. Vous pouvez ensuite tout modifier, et vos changements sont conservés. Shopify ne permet pas d'enregistrer un nouveau style nommé : votre version personnalisée est simplement la configuration en cours du thème. Pour la garder de côté, dupliquez le thème (**Actions → Dupliquer**).
