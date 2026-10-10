@@ -461,9 +461,10 @@ html{scroll-padding-top:calc(var(--header-h) + 1rem);scroll-behavior:smooth}
 .review__reply{margin-top:1rem;padding:1rem 1.1rem;border-left:2px solid var(--color-accent);border-radius:0 var(--radius) var(--radius) 0;background:var(--color-border);background:color-mix(in srgb,var(--color-accent) 8%,var(--color-bg))}
 .review__reply-label{margin:0 0 .4rem;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text)}
 .review__reply .rte{color:var(--color-text)}
-.review__actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
-.review__reply-link,.review__admin-reply{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;min-height:var(--touch-target);border:1px solid var(--color-button);border-radius:var(--btn-radius);background:var(--color-button);color:var(--color-button-label);font-size:.875rem;font-weight:600;text-decoration:none;transition:opacity var(--transition) var(--ease)}
-.review__reply-link:hover,.review__admin-reply:hover{opacity:.88}
+.review__actions{display:flex;flex-wrap:wrap;gap:0 1.25rem;margin-top:.25rem}
+.review__reply-link,.review__admin-reply{display:inline-flex;align-items:center;gap:.35rem;min-height:var(--touch-target);font-size:.8125rem;font-weight:500;color:var(--color-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.review__reply-link .icon,.review__admin-reply .icon{width:14px;height:14px;transition:transform var(--transition) var(--ease)}
+.review__reply-link:hover,.review__admin-reply:hover{text-decoration-thickness:2px}.review__reply-link:hover .icon,.review__admin-reply:hover .icon{transform:translateX(2px)}
 .editor-notice{margin:0 0 1.5rem;padding:.75rem 1rem;border:1px dashed var(--color-text);border-radius:var(--radius);font-size:.875rem;color:var(--color-text)}
 .review--media{display:flex;flex-direction:column}
 .review__photo{display:block;width:100%;padding:0;margin:0 0 1rem;border:0;background:none;border-radius:var(--radius);overflow:hidden;cursor:zoom-in}
