@@ -51,8 +51,9 @@ Les exigences marquées « à confirmer » doivent être relues dans les
 | | Point | État / action |
 |---|---|---|
 | ⚠️ | Boutique démo | `aura-wellness-demo` : 13 produits, 12 avis, menu. |
-| ❌ | Une démo par preset | Créer ou configurer 3 démos (Aura Wellness, Organic Retreat, Coastal Escape) avec un contenu réaliste et des images sous licence. |
-| ❌ | Démos sans mot de passe | Retirer le mot de passe des boutiques démo au moment de soumettre. |
+| ❌ | Une démo par preset | 3 boutiques de développement distinctes (une boutique = un thème publié = une URL de démo) : Aura Wellness, Organic Retreat, Coastal Escape. Preset appliqué, templates de `listings/<preset>`, images sous licence, aucun Lorem Ipsum. |
+| ✅ | Démos sans mot de passe | Inutile de payer un forfait : le lien de démo du Theme Store contourne le mot de passe des boutiques de développement. |
+| ❌ | Règles des démos | Aucune app (sauf avis et traduction gratuits, au cas par cas) : désinstaller Shopify Subscriptions après le test. Bogus Gateway ou Shopify Payments en mode test, autres moyens de paiement désactivés. |
 
 ## 6. Documentation
 
@@ -114,7 +115,7 @@ Toutes les fonctionnalités du § 1 sont présentes. Il reste à tester les abon
 |---|---|
 | ❌ | Preset au nom du thème | Exigence officielle : « One theme preset must take the name of the parent theme ». Aucun des 3 presets ne s'appelle « Aura Wellness » : en renommer un (nom de 1 à 2 mots, moins de 30 caractères). |
 | ❌ | Dossier `/listings` | Structure officielle : `listings/<preset>/templates/*.json` (obligatoire) et `listings/<preset>/sections/*.json` (groupes de sections, facultatif). Un dossier par preset, nommé en minuscules avec tirets d'après l'exemple de la doc. Le contenu des templates doit ressembler à la démo du preset. |
-| ❌ | 3 démos conformes (Aura Wellness, Organic Retreat, Coastal Escape) : contenu réaliste, images sous licence, sans mot de passe. |
+| ❌ | 3 démos conformes (Aura Wellness, Organic Retreat, Coastal Escape) : contenu réaliste, images sous licence, sans app. |
 | ❌ | Fiche par preset (Partner Dashboard) | 2 industries maximum + 1 taille de catalogue par preset ; la démo doit correspondre à l'industrie principale et à la taille de catalogue. Captures de l'accueil : desktop 1000×1248 ou 2000×2496, mobile 750×1334. |
 | ⚠️ | URL de documentation et de support définitives (§ 6). |
 
