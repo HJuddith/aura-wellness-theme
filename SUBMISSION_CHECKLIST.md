@@ -1,6 +1,6 @@
 # Aura Wellness — Checklist de soumission Theme Store
 
-État au 2026-10-10 (commit `7b4c32b`). Légende : ✅ fait · ⚠️ à vérifier / partiel · ❌ à faire.
+État au 2026-10-10 (branche `feat/spa-service-first`). Légende : ✅ fait · ⚠️ à vérifier / partiel · ❌ à faire.
 Les exigences marquées « à confirmer » doivent être relues dans les
 [Theme Store requirements](https://shopify.dev/docs/storefronts/themes/store/requirements) au moment de soumettre (elles évoluent).
 
@@ -14,12 +14,12 @@ Les exigences marquées « à confirmer » doivent être relues dans les
 | ✅ | Sections partout + app blocks | `@app` dans main-product, reviews, review-form, treatments, scrolling-cards. |
 | ✅ | Médias produit | Image, vidéo, vidéo externe, modèle 3D (`model_viewer_tag`). |
 | ✅ | Recherche prédictive, filtres de collection, sélecteur langue/pays | Présents. |
-| ❌ | Selling plans (abonnements) | Aucun `selling_plan` dans `main-product`. Probablement exigé : à ajouter. |
-| ❌ | Prix unitaire | Aucun `unit_price`. À ajouter (produit, carte, panier). |
-| ❌ | Retrait en magasin | Aucun `pickup_availability`. À ajouter sur la fiche produit. |
-| ❌ | Shop Pay Installments | Aucun `form 'product'` + `payment_terms`. À ajouter. |
-| ❌ | Carte cadeau : formulaire destinataire | Aucun `recipient`. À ajouter sur la fiche produit des cartes cadeaux. |
-| ⚠️ | Recommandations complémentaires | `product-recommendations` sans intent `complementary`. À confirmer, puis ajouter. |
+| ✅ | Selling plans (abonnements) | Sélecteur achat unique / plans, prix par plan et par variante, `selling_plan` envoyé au panier, nom du plan dans le panier. À tester avec Shopify Subscriptions (voir § 8). |
+| ✅ | Prix unitaire | Snippet `unit-price` : fiche produit, carte produit, panier. |
+| ✅ | Retrait en magasin | Section `pickup-availability`, rechargée au changement de variante. |
+| ✅ | Shop Pay Installments | `form 'product'` + `payment_terms`. |
+| ✅ | Carte cadeau : formulaire destinataire | Snippet `gift-card-recipient-form` dans le formulaire produit (si `product.gift_card?`) : nom, e-mail, message (200 car.), date d'envoi (≤ 90 j), décalage horaire. Propriétés de ligne affichées dans le panier, message affiché sur `gift_card.liquid`. |
+| ✅ | Recommandations complémentaires | Intent `complementary` (app Search & Discovery pour les associer). |
 
 ## 2. Lighthouse (seuils Theme Store : Performance ≥ 60, Accessibilité ≥ 90)
 
@@ -70,10 +70,57 @@ Le français est déjà publié. Ouvrir `http://127.0.0.1:9292/fr-fr` (URL au fo
 - **Textes du thème** (boutons, libellés, messages) : déjà en français, ils viennent de `locales/fr.json`.
 - **Contenu marchand** (menu, textes des sections, produits, pages, avis) : encore en anglais. À traduire dans Translate & Adapt, par exemple avec « Traduire automatiquement », puis à relire. Une traduction enregistrée est en ligne tout de suite.
 
+## 8. Tester les abonnements (Shopify Subscriptions)
+
+1. **Installer** : admin > Apps > Shopify App Store > « Shopify Subscriptions » (app gratuite de Shopify). La boutique doit avoir une passerelle compatible (Shopify Payments, en mode test sur une boutique de développement).
+2. **Créer un plan** : Apps > Subscriptions > Plans d'abonnement > Créer. Nom « Livraison mensuelle », produit `aromatherapy-candle`, fréquence tous les 1 mois, remise 10 %. Enregistrer.
+3. **Fiche produit** (`/products/aromatherapy-candle`) :
+   - Le bloc « Options d'achat » apparaît : « Achat unique » + le plan, chacun avec son prix.
+   - En choisissant le plan, le prix principal passe à −10 %. En revenant à « Achat unique », il revient au prix normal.
+   - Ajouter au panier, puis ouvrir `/cart.js` : `items[0].selling_plan_allocation.selling_plan.id` doit être renseigné. On peut aussi regarder dans DevTools > Réseau le corps de `POST /cart/add.js` : `selling_plan` doit y figurer.
+4. **Panier** (tiroir et page) : le nom du plan s'affiche sous le titre, et le prix de la ligne est remisé.
+5. **Paiement** : le récapitulatif mentionne l'abonnement. Commande test possible avec la carte de test Shopify Payments.
+
+## 9. Feuille de route par stage
+
+### Stage 1 : fonctionnalités ✅
+Toutes les fonctionnalités du § 1 sont présentes. Il reste à tester les abonnements (§ 8) et la carte cadeau avec destinataire : créer un produit carte cadeau, cocher « Je veux l'offrir à quelqu'un », vérifier que l'e-mail est obligatoire, puis que les propriétés apparaissent dans le panier et sur la commande.
+
+### Stage 2 : Lighthouse
+| | Étape |
+|---|---|
+| ❌ | Publier les 3 démos (Stage 5), sans mot de passe. |
+| ❌ | Mesurer accueil, produit et collection, en mobile et desktop : `npx lighthouse <url> --preset=desktop` puis sans preset (mobile). Faire 3 passes et garder la médiane. |
+| ❌ | Performance ≥ 60 en moyenne : vérifier le LCP de l'image hero (`fetchpriority: high`, pas de lazy), le poids des images de démo et les apps installées. |
+| ✅ | Accessibilité ≥ 90 : déjà 100 en local. À reconfirmer sur les démos, car le contenu marchand (alt, contrastes des images) peut faire baisser le score. |
+
+### Stage 3 : technique
+| | Étape |
+|---|---|
+| ⚠️ | Terminologie Shopify : relire `locales/*.schema.json` et `locales/*.json` (produit, collection, panier, paiement, carte cadeau, client ; pas de « basket », « category » au sens collection, « checkout » traduit « paiement »). |
+| ⚠️ | Contenu obligatoire par template, à confirmer dans les requirements : produit (médias, titre, prix, variantes, quantité, ajout au panier, description), collection (titre, description, filtres, tri, pagination), panier (lignes, sous-total, note, paiement accéléré), recherche, blog/article (commentaires), 404, mot de passe, carte cadeau (solde, code, QR, expiration). |
+| ⚠️ | Theme Check : 1 avertissement restant (preload de police), à corriger ou justifier. |
+| ⚠️ | Comptes clients : confirmer que les templates `customers/*` ne sont plus exigés. |
+
+### Stage 4 : design
+| | Étape |
+|---|---|
+| ✅ | Identité spa distinctive (sections service, typographie, placeholders). |
+| ⚠️ | Revue visuelle des 3 presets sur toutes les pages, mobile et desktop. |
+| ❌ | Feedback humain de l'équipe Theme Store : prévoir du temps pour les retours. |
+
+### Stage 5 : pré-lancement
+| | Étape |
+|---|---|
+| ❌ | Dossier `/listings` : un sous-dossier par preset avec ses templates et groupes de sections propres. Structure exacte à confirmer dans la documentation. |
+| ❌ | 3 démos conformes (Luxury Spa, Organic Retreat, Coastal Escape) : contenu réaliste, images sous licence, sans mot de passe. |
+| ❌ | Tags industries par preset dans le Partner Dashboard (ex. santé et beauté, services). |
+| ⚠️ | URL de documentation et de support définitives (§ 6). |
+
 ## Ordre conseillé
 
-1. Fonctionnalités produit manquantes (§ 1 ❌), car c'est le principal risque de refus.
+1. Tests Stage 1 (abonnements, carte cadeau destinataire).
 2. Vraies URL de documentation et de support.
-3. 3 démos avec contenu réaliste.
+3. 3 démos avec contenu réaliste + dossier `/listings`.
 4. Mesures Lighthouse sur les démos, puis corrections.
-5. Revue visuelle des presets, test du FR et de Judge.me.
+5. Revue terminologie / contenu par template, revue visuelle des presets, test du FR et de Judge.me.

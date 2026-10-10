@@ -161,7 +161,7 @@
     function syncPlan(v) {
       var h = $('[data-selling-plan]', sec); if (!h) return;
       v = v || variants.filter(function (x) { return String(x.id) === $('[data-variant-id]', sec).value; })[0]; if (!v) return;
-      $('[data-plan-label]', sec).forEach(function (l) { var id = l.dataset.planLabel, pr = v.plans && v.plans[id]; l.hidden = !pr; if (pr) $('[data-plan-price]', l).textContent = pr; });
+      $$('[data-plan-label]', sec).forEach(function (l) { var id = l.dataset.planLabel, pr = v.plans && v.plans[id]; l.hidden = !pr; if (pr) $('[data-plan-price]', l).textContent = pr; });
       var c = $('[data-plan-option]:checked', sec); if (c && c.closest('[hidden]')) { c.checked = false; c = null; }
       h.value = c ? c.value : ''; h.disabled = !h.value;
       var one = $('[data-plan-option][value=""]', sec); if (one) $('.selling-plans__price', one.parentNode).textContent = v.price;
@@ -180,16 +180,21 @@
       if (v.media) { var s = $('[data-media-id="' + v.media + '"]', sec); if (s && s.parentNode.scrollTo) s.parentNode.scrollTo({ left: s.offsetLeft - s.parentNode.offsetLeft, behavior: 'smooth' }); }
       live(v.price);
     }
-    sec.addEventListener('change', function (e) { if (e.target.closest('[data-option-index]')) onVariant(); else if (e.target.matches('[data-plan-option]')) syncPlan(); });
+    sec.addEventListener('change', function (e) { if (e.target.closest('[data-option-index]')) onVariant(); else if (e.target.matches('[data-plan-option]')) syncPlan();
+      else if (e.target.matches('[data-recipient-toggle]')) { var rf = $('[data-recipient-fields]', sec), off = $('[data-recipient-offset]', sec); rf.hidden = rf.disabled = !e.target.checked; if (off) off.value = new Date().getTimezoneOffset(); }
+    });
     sec.addEventListener('click', function (e) {
       var b = e.target.closest('[data-qty-product]'); if (!b) return;
       var i = $('[data-qty-input]', sec); i.value = Math.max(1, (parseInt(i.value, 10) || 1) + parseInt(b.dataset.qtyProduct, 10));
     });
     if (form) form.addEventListener('submit', function (e) {
       e.preventDefault(); err.hidden = true; var all = [btn, $('[data-sticky-btn]', sec)];
+      var bad = $$('[data-recipient-fields]:not([disabled]) input, [data-recipient-fields]:not([disabled]) textarea', sec).filter(function (f) { return !f.checkValidity(); })[0];
+      if (bad) { bad.reportValidity(); bad.focus(); return; }
       all.forEach(function (b) { if (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); } });
       var item = { id: parseInt($('[data-variant-id]', sec).value, 10), quantity: parseInt($('[data-qty-input]', sec).value, 10) || 1 }, plan = $('[data-selling-plan]', sec);
       if (plan && !plan.disabled && plan.value) item.selling_plan = parseInt(plan.value, 10);
+      new FormData(form).forEach(function (val, k) { var m = k.match(/^properties\[(.+)\]$/); if (m && val !== '') (item.properties = item.properties || {})[m[1]] = val; }); // carte cadeau : destinataire
       fetchJSON(C.routes.cartAdd, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: [item] }) })
         .then(function () { return refreshCart(); })
         .then(function () { live(S.added); if (C.cartType === 'drawer' && drawer) openCart(btn); else location.href = C.routes.cart; })

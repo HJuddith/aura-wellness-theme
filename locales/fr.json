@@ -68,6 +68,16 @@
     "purchase_options": "Options d'achat",
     "one_time_purchase": "Achat unique",
     "subscription": "Abonnement",
+    "recipient": {
+      "toggle": "Je veux l'offrir à quelqu'un",
+      "legend": "Destinataire de la carte cadeau",
+      "name": "Nom du destinataire",
+      "email": "E-mail du destinataire",
+      "message": "Message",
+      "message_hint": "{{ max }} caractères maximum",
+      "send_on": "Date d'envoi (facultatif)",
+      "send_on_hint": "Jusqu'à 90 jours à l'avance. Laissez vide pour un envoi juste après l'achat."
+    },
     "pickup": {
       "available_at_html": "Retrait disponible à <strong>{{ location }}</strong>",
       "unavailable_at_html": "Retrait actuellement indisponible à <strong>{{ location }}</strong>",
@@ -201,7 +211,8 @@
   "gift_card": {
     "title": "Votre carte cadeau",
     "use": "Utiliser ma carte",
-    "expires": "Expire le {{ date }}"
+    "expires": "Expire le {{ date }}",
+    "message": "Un message pour vous"
   },
   "date_formats": {
     "date": "%d/%m/%Y"

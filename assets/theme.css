@@ -491,3 +491,5 @@ html{scroll-padding-top:calc(var(--header-h) + 1rem);scroll-behavior:smooth}
 .guest-stories__avg{display:inline-flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:.75rem 0 0}
 @media(min-width:1100px){.guest-stories__grid{grid-template-columns:repeat(var(--cols,3),1fr)}}
 .guest-stories__body{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;margin:.5rem 0 0}
+.recipient{margin:1rem 0}.recipient__toggle{display:flex;align-items:center;gap:.75rem;min-height:var(--touch-target);cursor:pointer}.recipient__toggle input{accent-color:var(--color-text);margin:0;width:1.1rem;height:1.1rem}.recipient__fields{border:0;padding:0;margin:.75rem 0 0}.recipient__fields[hidden]{display:none}.recipient__fields .field{margin-bottom:1rem}
+.gift-message{margin:1.5rem auto;max-width:32rem;padding:1rem 1.25rem;border-left:2px solid var(--color-border);text-align:left}.gift-message p{margin:.25rem 0;white-space:pre-line}

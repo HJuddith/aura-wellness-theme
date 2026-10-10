@@ -68,6 +68,16 @@
     "purchase_options": "Purchase options",
     "one_time_purchase": "One-time purchase",
     "subscription": "Subscribe & save",
+    "recipient": {
+      "toggle": "I want to send this as a gift",
+      "legend": "Gift card recipient",
+      "name": "Recipient name",
+      "email": "Recipient email",
+      "message": "Message",
+      "message_hint": "{{ max }} characters max",
+      "send_on": "Send on (optional)",
+      "send_on_hint": "Up to 90 days ahead. Leave empty to send right after purchase."
+    },
     "pickup": {
       "available_at_html": "Pickup available at <strong>{{ location }}</strong>",
       "unavailable_at_html": "Pickup currently unavailable at <strong>{{ location }}</strong>",
@@ -201,7 +211,8 @@
   "gift_card": {
     "title": "Your gift card",
     "use": "Shop now",
-    "expires": "Expires on {{ date }}"
+    "expires": "Expires on {{ date }}",
+    "message": "A message for you"
   },
   "date_formats": {
     "date": "%m/%d/%Y"

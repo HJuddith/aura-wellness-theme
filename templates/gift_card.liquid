@@ -14,6 +14,7 @@
     <h1>{{ 'gift_card.title' | t }}</h1>
     <p class="gift-balance">{{ gift_card.balance | money }}</p>
     {%- if gift_card.expires_on -%}{%- assign exp = gift_card.expires_on | date: format: 'date' -%}<p class="muted">{{ 'gift_card.expires' | t: date: exp }}</p>{%- endif -%}
+    {%- if gift_card.message != blank %}<blockquote class="gift-message"><p class="muted">{{ 'gift_card.message' | t }}</p><p>{{ gift_card.message | escape }}</p></blockquote>{% endif -%}
     <p class="gift-code" id="gift-code">{{ gift_card.code | format_code }}</p>
     {%- if gift_card.qr_identifier != blank -%}
       <div id="gift-card-qr" data-identifier="{{ gift_card.qr_identifier }}" style="display:inline-block;margin:1rem auto"></div>

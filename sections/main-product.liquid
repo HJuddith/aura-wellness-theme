@@ -77,6 +77,8 @@
           </fieldset>
         {%- endif -%}
 
+        {%- if product.gift_card? %}{% render 'gift-card-recipient-form', section_id: section.id %}{% endif -%}
+
         <div class="product-form__row">
           <div class="qty" role="group" aria-label="{{ 'cart.quantity' | t }}">
             <button type="button" class="qty__btn" data-qty-product="-1" aria-label="{{ 'cart.decrease' | t }}">{% render 'icon', name: 'minus', size: 16 %}</button>
