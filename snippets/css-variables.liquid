@@ -97,5 +97,6 @@
   {%- endunless %}
 </style>
 {%- if settings.type_body_font != blank -%}
-<link rel="preload" as="font" type="font/woff2" href="{{ settings.type_body_font | font_url }}" crossorigin>
+{{ settings.type_body_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+{%- if display_font != blank and display_font != settings.type_body_font %}{{ display_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}{% endif %}
 {%- endif -%}

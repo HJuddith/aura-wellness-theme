@@ -57,7 +57,7 @@
     -%}
     <a class="site-logo header__brand" href="{{ routes.root_url }}" style="--logo-w:{{ section.settings.logo_width }}px">
       {%- if show_logo_img -%}
-        {{ logo | image_url: width: 640 | image_tag: width: section.settings.logo_width, widths: '160,240,320,480,640', sizes: logo_sizes, loading: 'eager', fetchpriority: 'high', alt: logo_alt }}
+        {{ logo | image_url: width: 640 | image_tag: width: section.settings.logo_width, widths: '160,240,320,480,640', sizes: logo_sizes, loading: 'eager', alt: logo_alt }}
       {%- endif -%}
       {%- if show_name -%}
         <span class="site-logo__text header__store-name">{{ shop.name }}</span>

@@ -3,7 +3,7 @@
 @media(min-width:990px){.section-pad{--sp:var(--space-section)}}
 .pt-none{--pt:0}.pt-compact{--pt:.5}.pt-airy{--pt:1.5}
 .pb-none{--pb:0}.pb-compact{--pb:.5}.pb-airy{--pb:1.5}
-h1{font-size:calc(clamp(2.5rem,5vw,3.5rem)*var(--heading-scale))}h2{font-size:calc(clamp(1.75rem,3vw,2.75rem)*var(--heading-scale));letter-spacing:max(var(--letter-spacing-heading),-.01em)}h3{font-size:calc(1.125rem*var(--heading-scale))}
+h2{font-size:calc(clamp(1.75rem,3vw,2.75rem)*var(--heading-scale));letter-spacing:max(var(--letter-spacing-heading),-.01em)}h3{font-size:calc(1.125rem*var(--heading-scale))}
 h1 em,h2 em{font-style:italic}
 h1,h2,h3,h4{text-transform:var(--heading-transform);letter-spacing:var(--letter-spacing-heading)}
 .rte>*:first-child{margin-top:0}.rte p{margin:0 0 1em}.rte a{text-decoration:underline}
@@ -114,16 +114,6 @@ body.menu-open .mobile-menu{transform:none}body.menu-open .mobile-menu-backdrop{
 .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
 /* ---- Bannière ---- */
 /* Hero : image plein cadre, dégradé vers la couleur de fond du schéma (texte toujours lisible), titre display */
-.banner{position:relative;isolation:isolate;display:grid;align-items:end;min-height:min(var(--banner-h),880px);overflow:hidden;background:var(--color-bg)}
-.banner__img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.65),rgba(0,0,0,.15));background:linear-gradient(to top,var(--color-bg) 0%,color-mix(in srgb,var(--color-bg) 80%,transparent) 30%,color-mix(in srgb,var(--color-bg) 25%,transparent) 65%,transparent 100%)}
-.banner--left::after{background:linear-gradient(to top,var(--color-bg) 0%,color-mix(in srgb,var(--color-bg) 70%,transparent) 35%,transparent 80%),linear-gradient(to right,color-mix(in srgb,var(--color-bg) 85%,transparent) 0%,color-mix(in srgb,var(--color-bg) 35%,transparent) 55%,transparent 85%)}
-.banner--has-image .banner__img{filter:brightness(calc(1 - var(--overlay)))}
-.banner__content{padding-block:clamp(7rem,16vw,12rem) clamp(3rem,7vw,6rem)}
-.banner__inner{max-width:46rem}.banner--center .banner__inner{margin-inline:auto;text-align:center}.banner--right .banner__inner{margin-left:auto;text-align:right}
-.banner__title{font-family:var(--font-display);font-weight:var(--font-display-weight);font-size:clamp(3rem,5vw,4rem);line-height:1;letter-spacing:-.01em;margin:0 0 1.5rem}
-.banner__text{font-size:1.125rem;max-width:36rem;margin-bottom:2rem}.banner--center .banner__text{margin-inline:auto}.banner--right .banner__text{margin-left:auto}
-.banner .btn{padding-inline:2.25rem}
 /* ---- Scrolling cards ---- */
 .scroll-cards__grid{display:grid;gap:2rem}
 .scroll-cards__list{display:grid;gap:1.5rem}
