@@ -555,6 +555,14 @@
             "4_3": "Photos 4:3, illustration 16:9",
             "placeholder": "Tout en 16:9 (compact)"
           }
+        },
+        "reviews_source": {
+          "label": "Source des avis",
+          "info": "En mode app, ajoutez un bloc d'application dans la section.",
+          "options": {
+            "native": "Avis natifs (sans app)",
+            "app": "App d'avis (Judge.me, Loox…)"
+          }
         }
       }
     },
