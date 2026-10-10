@@ -27,7 +27,7 @@ Les exigences marquées « à confirmer » doivent être relues dans les
 |---|---|---|
 | ❌ | Mesure officielle | Pas encore mesuré. Mesurer sur la boutique démo publiée (pas sur `theme dev`, non représentatif), pages accueil, produit et collection, en mobile et desktop. Lighthouse 13.5 est disponible en local (`npx lighthouse`). |
 | ✅ | Poids JS | Un seul script différé : `theme.js` fait 25 Ko, 7,7 Ko gzippé. |
-| ✅ | Affirmation README | README corrigé : « about 25 KB, 7.7 KB gzipped ». |
+| ✅ | Affirmation README | README corrigé : « about 27 KB, 8 KB gzipped ». |
 
 ## 3. Technique
 

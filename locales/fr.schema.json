@@ -515,6 +515,14 @@
     "product_recommendations": {
       "name": "Recommandations de produits",
       "settings": {
+        "intent": {
+          "label": "Type de recommandation",
+          "info": "Les produits complémentaires se définissent dans l'app Search & Discovery.",
+          "options": {
+            "related": "Produits similaires",
+            "complementary": "Produits complémentaires"
+          }
+        },
         "limit": {
           "label": "Nombre de produits"
         }

@@ -1,5 +1,5 @@
-{%- comment -%} Recommandations produits (API native, rendu via Section Rendering). {%- endcomment -%}
-<section class="recs color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" data-recs data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}">
+{%- comment -%} Recommandations produits (API native, rendu via Section Rendering). intent : related ou complementary (Search & Discovery). {%- endcomment -%}
+<section class="recs color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" data-recs data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent={{ section.settings.intent }}">
   {%- if recommendations.performed and recommendations.products_count > 0 -%}
     <div class="page-width">
       <h2>{{ section.settings.heading }}</h2>
@@ -19,6 +19,23 @@
       "id": "heading",
       "label": "t:sections.all.heading.label",
       "default": "Complete your ritual"
+    },
+    {
+      "type": "select",
+      "id": "intent",
+      "label": "t:sections.product_recommendations.settings.intent.label",
+      "info": "t:sections.product_recommendations.settings.intent.info",
+      "options": [
+        {
+          "value": "related",
+          "label": "t:sections.product_recommendations.settings.intent.options.related"
+        },
+        {
+          "value": "complementary",
+          "label": "t:sections.product_recommendations.settings.intent.options.complementary"
+        }
+      ],
+      "default": "related"
     },
     {
       "type": "range",

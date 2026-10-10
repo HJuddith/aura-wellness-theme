@@ -65,6 +65,9 @@
     "regular_price": "Prix habituel",
     "unit_price": "Prix unitaire",
     "unit_price_separator": "par",
+    "purchase_options": "Options d'achat",
+    "one_time_purchase": "Achat unique",
+    "subscription": "Abonnement",
     "pickup": {
       "available_at_html": "Retrait disponible à <strong>{{ location }}</strong>",
       "unavailable_at_html": "Retrait actuellement indisponible à <strong>{{ location }}</strong>",

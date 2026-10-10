@@ -65,6 +65,9 @@
     "regular_price": "Regular price",
     "unit_price": "Unit price",
     "unit_price_separator": "per",
+    "purchase_options": "Purchase options",
+    "one_time_purchase": "One-time purchase",
+    "subscription": "Subscribe & save",
     "pickup": {
       "available_at_html": "Pickup available at <strong>{{ location }}</strong>",
       "unavailable_at_html": "Pickup currently unavailable at <strong>{{ location }}</strong>",

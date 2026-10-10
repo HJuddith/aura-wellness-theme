@@ -13,6 +13,14 @@
       "type": "main-product",
       "settings": {}
     },
+    "complementary": {
+      "type": "product-recommendations",
+      "settings": {
+        "intent": "complementary",
+        "heading": "Pairs well with",
+        "limit": 4
+      }
+    },
     "recs": {
       "type": "product-recommendations",
       "settings": {}
@@ -20,6 +28,7 @@
   },
   "order": [
     "main",
+    "complementary",
     "recs"
   ]
 }

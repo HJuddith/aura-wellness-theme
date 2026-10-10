@@ -50,6 +50,33 @@
           {%- endfor -%}
         {%- endunless -%}
 
+        {%- if product.selling_plan_groups.size > 0 -%}
+          {%- assign default_plan = '' -%}
+          {%- if current.selected_selling_plan_allocation %}{% assign default_plan = current.selected_selling_plan_allocation.selling_plan.id %}{% elsif product.requires_selling_plan %}{% assign default_plan = product.selling_plan_groups.first.selling_plans.first.id %}{% endif -%}
+          <fieldset class="selling-plans" data-selling-plans>
+            <legend>{{ 'products.purchase_options' | t }}</legend>
+            {%- unless product.requires_selling_plan -%}
+              <label class="selling-plans__option">
+                <input type="radio" name="purchase-option-{{ section.id }}" value="" data-plan-option {% if default_plan == blank %}checked{% endif %}>
+                <span>{{ 'products.one_time_purchase' | t }}</span>
+                <span class="selling-plans__price">{{ current.price | money }}</span>
+              </label>
+            {%- endunless -%}
+            {%- for group in product.selling_plan_groups -%}
+              <p class="selling-plans__group">{{ 'products.subscription' | t }}{% if group.name != blank %} · {{ group.name }}{% endif %}</p>
+              {%- for plan in group.selling_plans -%}
+                {%- assign alloc = current.selling_plan_allocations | where: 'selling_plan_id', plan.id | first -%}
+                <label class="selling-plans__option"{% unless alloc %} hidden{% endunless %} data-plan-label="{{ plan.id }}">
+                  <input type="radio" name="purchase-option-{{ section.id }}" value="{{ plan.id }}" data-plan-option {% if default_plan == plan.id %}checked{% endif %}>
+                  <span>{{ plan.name }}{% if plan.description != blank %}<small class="selling-plans__desc">{{ plan.description }}</small>{% endif %}</span>
+                  <span class="selling-plans__price" data-plan-price="{{ plan.id }}">{{ alloc.price | money }}</span>
+                </label>
+              {%- endfor -%}
+            {%- endfor -%}
+            <input type="hidden" name="selling_plan" value="{{ default_plan }}" data-selling-plan {% if default_plan == blank %}disabled{% endif %}>
+          </fieldset>
+        {%- endif -%}
+
         <div class="product-form__row">
           <div class="qty" role="group" aria-label="{{ 'cart.quantity' | t }}">
             <button type="button" class="qty__btn" data-qty-product="-1" aria-label="{{ 'cart.decrease' | t }}">{% render 'icon', name: 'minus', size: 16 %}</button>
@@ -84,7 +111,7 @@
   {%- endif -%}
 
   <script type="application/json" data-variants>
-    [{%- for v in product.variants -%}{"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available }},"price":{{ v.price | money | json }},"compare":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},"media":{{ v.featured_media.id | default: 0 }},"unit":{% if v.unit_price_measurement %}{% capture u %}{% render 'unit-price', unit_price: v.unit_price, measurement: v.unit_price_measurement %}{% endcapture %}{{ u | strip | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+    [{%- for v in product.variants -%}{"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available }},"price":{{ v.price | money | json }},"compare":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},"media":{{ v.featured_media.id | default: 0 }},"plans":{ {%- for a in v.selling_plan_allocations -%}"{{ a.selling_plan.id }}":{{ a.price | money | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%} },"unit":{% if v.unit_price_measurement %}{% capture u %}{% render 'unit-price', unit_price: v.unit_price, measurement: v.unit_price_measurement %}{% endcapture %}{{ u | strip | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
   </script>
 </section>
 

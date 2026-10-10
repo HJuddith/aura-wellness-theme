@@ -515,6 +515,14 @@
     "product_recommendations": {
       "name": "Product recommendations",
       "settings": {
+        "intent": {
+          "label": "Recommendation type",
+          "info": "Complementary products are set in the Search & Discovery app.",
+          "options": {
+            "related": "Related products",
+            "complementary": "Complementary products"
+          }
+        },
         "limit": {
           "label": "Number of products"
         }

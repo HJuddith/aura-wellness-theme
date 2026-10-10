@@ -92,6 +92,9 @@ body.menu-open .mobile-menu{transform:none}body.menu-open .mobile-menu-backdrop{
 /* ---- Cartes produit & listes ---- */
 .price{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap}.price__compare{color:var(--color-muted)}.price--sale .price__current{color:var(--color-accent);font-weight:700}.price__unit{flex-basis:100%;font-size:.8125rem;color:var(--color-muted)}
 .product__installments{margin-top:1rem;font-size:.875rem}
+.selling-plans{border:0;padding:0;margin:1rem 0;display:grid;gap:.5rem}.selling-plans legend{font-weight:600;margin-bottom:.5rem}.selling-plans__group{margin:.5rem 0 0;font-size:.8125rem;text-transform:uppercase;letter-spacing:.1em;color:var(--color-muted)}
+.selling-plans__option{display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;align-items:center;min-height:var(--touch-target);padding:.6rem 1rem;border:1px solid var(--color-border);border-radius:var(--btn-radius);cursor:pointer}.selling-plans__option[hidden]{display:none}.selling-plans__option:has(input:checked){border-color:var(--color-text)}.selling-plans__option input{accent-color:var(--color-text);margin:0}
+.selling-plans__desc{display:block;color:var(--color-muted);font-size:.8125rem}.selling-plans__price{font-weight:600}
 .pickup{display:flex;gap:.75rem;margin-top:1.25rem;font-size:.9rem}.pickup p{margin:0}.pickup__icon{color:var(--color-accent);flex-shrink:0;padding-top:.15rem}.pickup__icon--off{color:var(--color-muted)}.pickup__time,.pickup__state{color:var(--color-muted);font-size:.85rem}
 .pickup__details summary{cursor:pointer;text-decoration:underline;margin-top:.35rem;min-height:var(--touch-target);display:flex;align-items:center}.pickup__list{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:1rem}.pickup__name{font-weight:600}.pickup__list address{font-style:normal;color:var(--color-muted);font-size:.85rem;margin-top:.25rem}
 .product-list{list-style:none;margin:0;padding:0}
