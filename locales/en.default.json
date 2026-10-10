@@ -144,7 +144,6 @@
     "photo_alt": "Review by {{ author }}",
     "enlarge_photo": "Enlarge photo from {{ author }}",
     "photo_dialog": "Review photo",
-    "reply_visitor": "Reply to this review",
     "manage": "Manage this review",
     "app_block_missing": "Add an app block to enable app mode. Built-in reviews are shown in the meantime."
   },
