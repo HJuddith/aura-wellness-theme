@@ -91,7 +91,7 @@ Toutes les fonctionnalités du § 1 sont présentes. Il reste à tester les abon
 |---|---|
 | ❌ | Publier les 3 démos (Stage 5), sans mot de passe. |
 | ❌ | Mesurer accueil, produit et collection, en mobile et desktop : `npx lighthouse <url> --preset=desktop` puis sans preset (mobile). Faire 3 passes et garder la médiane. |
-| ❌ | Performance ≥ 60 en moyenne : vérifier le LCP de l'image hero (`fetchpriority: high`, pas de lazy), le poids des images de démo et les apps installées. |
+| ❌ | Performance ≥ 60 en moyenne (accueil + produit + collection, mobile et desktop, avec vraies images et vrai contenu) : vérifier le LCP de l'image hero (`fetchpriority: high`, pas de lazy), le poids des images de démo et les apps installées. |
 | ✅ | Accessibilité ≥ 90 : déjà 100 en local. À reconfirmer sur les démos, car le contenu marchand (alt, contrastes des images) peut faire baisser le score. |
 
 ### Stage 3 : technique
@@ -112,9 +112,10 @@ Toutes les fonctionnalités du § 1 sont présentes. Il reste à tester les abon
 ### Stage 5 : pré-lancement
 | | Étape |
 |---|---|
-| ❌ | Dossier `/listings` : un sous-dossier par preset avec ses templates et groupes de sections propres. Structure exacte à confirmer dans la documentation. |
+| ❌ | Preset au nom du thème | Exigence officielle : « One theme preset must take the name of the parent theme ». Aucun des 3 presets ne s'appelle « Aura Wellness » : en renommer un (nom de 1 à 2 mots, moins de 30 caractères). |
+| ❌ | Dossier `/listings` | Structure officielle : `listings/<preset>/templates/*.json` (obligatoire) et `listings/<preset>/sections/*.json` (groupes de sections, facultatif). Un dossier par preset, nommé en minuscules avec tirets d'après l'exemple de la doc. Le contenu des templates doit ressembler à la démo du preset. |
 | ❌ | 3 démos conformes (Luxury Spa, Organic Retreat, Coastal Escape) : contenu réaliste, images sous licence, sans mot de passe. |
-| ❌ | Tags industries par preset dans le Partner Dashboard (ex. santé et beauté, services). |
+| ❌ | Fiche par preset (Partner Dashboard) | 2 industries maximum + 1 taille de catalogue par preset ; la démo doit correspondre à l'industrie principale et à la taille de catalogue. Captures de l'accueil : desktop 1000×1248 ou 2000×2496, mobile 750×1334. |
 | ⚠️ | URL de documentation et de support définitives (§ 6). |
 
 ## Ordre conseillé
