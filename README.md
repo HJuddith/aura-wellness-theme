@@ -243,12 +243,11 @@ The section shows the average rating and the review count. Filters by rating, tr
      - the label **Response from the spa** ("Réponse du spa" in French), followed by the reply date when set;
      - a softly tinted background and an accent left border, so it reads as distinct from the review;
      - text colors that keep a contrast ratio of 8:1 or higher in every preset color scheme.
-- Every review also shows a **Reply to this review** button for visitors. It opens your Contact page (`/pages/contact`), so guest questions arrive by email.
 - Leave `merchant_reply` empty to show no response. Line breaks are preserved, and HTML is displayed as plain text.
 
 ### Threaded replies (conversations under a review)
 
-**A theme alone can't host conversations.** Shopify themes can't save content sent by visitors: there is no storefront API to create a metaobject or a comment. Built-in reviews therefore support exactly **one public response from the spa** per review (`merchant_reply`). The **Reply to this review** button sends the visitor's message to you by email through the Contact page. Nothing is published automatically.
+**A theme alone can't host conversations.** Shopify themes can't save content sent by visitors: there is no storefront API to create a metaobject or a comment. Built-in reviews therefore support exactly **one public response from the spa** per review (`merchant_reply`).
 
 **What review apps offer.** Review apps store replies on their own servers. Before you choose an app, check its live demo for these features:
 
@@ -267,6 +266,23 @@ The section shows the average rating and the review count. Filters by rating, tr
 4. Reply to reviews from the app's dashboard. Replies appear under each review inside the app widget.
 
 The app block is enough: the theme only provides the page width and spacing, and the app styles its own widget. Adjust the app's colors and fonts in its own settings so they match your color scheme.
+
+### Reply buttons on reviews
+
+The **Reviews source** setting of the Reviews section also decides who can reply:
+
+**Built-in reviews (default): no reply button**
+- Reviews show no reply button for guests, so it's always clear who the spa is talking to.
+- Guests who want to get in touch use your Contact page (linked in the footer).
+- You reply publicly through `merchant_reply` (see [Reply to reviews](#reply-to-reviews)). In the theme editor, a **Manage this review** link under each review opens it in the admin. Visitors never see this link.
+- It's the simplest option and needs no external app.
+
+**Reviews app (Judge.me, Loox…)**
+- Install the app and add its block to the Reviews section (see [Reviews with or without an app](#reviews-with-or-without-an-app)).
+- The app shows its own reply buttons and handles comments and moderation.
+- The Judge.me free plan includes unlimited reviews, photo reviews and a Q&A widget.
+
+To choose, open the Reviews section in the theme editor and set **Reviews source**.
 
 ### Translating reviews
 

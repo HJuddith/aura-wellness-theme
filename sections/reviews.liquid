@@ -10,7 +10,7 @@
   CTA "Write a review" : ancre #leave-review (section review-form) par défaut.
   Source (reviews_source) : "native" = avis métaobjets ci-dessous ; "app" = bloc d'application (Judge.me, Loox, Yotpo…)
   qui gère affichage, photos et modération. Mode app sans bloc → repli sur l'affichage natif + message dans l'éditeur.
-  Boutons sous chaque avis : "Répondre" (visiteur → page contact) ; "Gérer" (éditeur de thème → fiche de l'avis dans l'admin).
+  Pas de bouton de réponse visiteur en natif (les réponses publiques passent par une app). "Gérer cet avis" : éditeur de thème uniquement → fiche admin.
 {%- endcomment -%}
 {%- liquid
   assign mtype = section.settings.metaobject_type | default: 'review'
@@ -30,7 +30,6 @@
   if section.settings.reviews_source == 'app' and has_app
     assign use_app = true
   endif
-  assign contact_url = routes.root_url | append: '/pages/contact' | replace: '//', '/'
 -%}
 <section class="reviews color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="rv-{{ section.id }}"
          data-reviews data-per-page="{{ section.settings.per_page }}" data-mode="{{ section.settings.pagination }}"
@@ -141,13 +140,12 @@
                   <div class="rte">{{ r.merchant_reply | escape | newline_to_br }}</div>
                 </div>
               {%- endif -%}
-              {%- comment -%} Visiteur : page contact. Éditeur de thème (marchand) : fiche de l'avis dans l'admin (merchant_reply, modération). {%- endcomment -%}
-              <div class="review__actions">
-                <a class="review__reply-link" href="{{ contact_url }}">{{ 'reviews.reply_visitor' | t }}<span class="visually-hidden"> — {{ r.author }}</span>{% render 'icon', name: 'arrow', size: 16 %}</a>
-                {%- if request.design_mode %}
+              {%- comment -%} Éditeur de thème uniquement (marchand) : fiche de l'avis dans l'admin (merchant_reply, modération). {%- endcomment -%}
+              {%- if request.design_mode -%}
+                <div class="review__actions">
                   <a class="review__admin-reply" href="https://{{ shop.permanent_domain }}/admin/content/metaobjects/entries/{{ r.system.type }}/{{ r.system.id }}" target="_blank" rel="noopener">{{ 'reviews.manage' | t }}<span class="visually-hidden"> — {{ r.author }} ({{ 'general.new_window' | t }})</span>{% render 'icon', name: 'arrow', size: 16 %}</a>
-                {%- endif -%}
-              </div>
+                </div>
+              {%- endif -%}
             </li>
           {%- endfor -%}
         </ul>

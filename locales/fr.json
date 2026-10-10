@@ -144,7 +144,6 @@
     "photo_alt": "Avis de {{ author }}",
     "enlarge_photo": "Agrandir la photo de {{ author }}",
     "photo_dialog": "Photo de l'avis",
-    "reply_visitor": "Répondre à cet avis",
     "manage": "Gérer cet avis",
     "app_block_missing": "Ajoutez un bloc d'application pour activer le mode app. Les avis natifs s'affichent en attendant."
   },
