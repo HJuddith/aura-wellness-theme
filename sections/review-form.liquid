@@ -31,6 +31,9 @@
         {%- if text != blank %}<p class="muted">{{ text }}</p>{% endif -%}
       </div>
 
+      {%- if section.settings.mode == 'app' and has_app == false and request.design_mode -%}
+        <p class="editor-notice" role="note">{{ 'reviews.app_block_missing' | t }}</p>
+      {%- endif -%}
       {%- if section.settings.mode == 'app' and has_app -%}
         {%- for block in section.blocks -%}
           {%- if block.type == '@app' %}<div class="review-form__app">{% render block %}</div>{% endif -%}
@@ -90,7 +93,7 @@
     { "type": "textarea", "id": "text", "label": "t:sections.all.text.label", "info": "t:sections.review_form.settings.heading.info" },
     { "type": "select", "id": "mode", "label": "t:sections.review_form.settings.mode.label", "default": "form",
       "options": [ { "value": "form", "label": "t:sections.review_form.settings.mode.options.form" }, { "value": "link", "label": "t:sections.review_form.settings.mode.options.link" }, { "value": "app", "label": "t:sections.review_form.settings.mode.options.app" } ] },
-    { "type": "url", "id": "external_url", "label": "t:sections.review_form.settings.external_url.label", "info": "t:sections.review_form.settings.external_url.info" },
+    { "type": "url", "id": "external_url", "label": "t:sections.review_form.settings.external_url.label", "visible_if": "{{ section.settings.mode == 'link' }}", "info": "t:sections.review_form.settings.external_url.info" },
     { "type": "collection", "id": "collection", "label": "t:sections.review_form.settings.collection.label", "info": "t:sections.review_form.settings.collection.info" },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" },
     { "type": "header", "content": "t:sections.all.header_spacing.content" },

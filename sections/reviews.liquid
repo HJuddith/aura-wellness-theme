@@ -8,7 +8,9 @@
   sur les 250 avis les plus récents chargés (limite Shopify d'une page de métaobjets).
   Photo : 4/3 (ou 16/9 si photo_style = placeholder), clic → lightbox <dialog> ; sans photo → placeholder spa 16/9 atténué.
   CTA "Write a review" : ancre #leave-review (section review-form) par défaut.
-  Emplacement App Block : Loox, Judge.me, Stamped, Yotpo, Ali Reviews… (blocs d'application).
+  Source (reviews_source) : "native" = avis métaobjets ci-dessous ; "app" = bloc d'application (Judge.me, Loox, Yotpo…)
+  qui gère affichage, photos et modération. Mode app sans bloc → repli sur l'affichage natif + message dans l'éditeur.
+  Boutons sous chaque avis : "Répondre" (visiteur → page contact) ; "Gérer" (éditeur de thème → fiche de l'avis dans l'admin).
 {%- endcomment -%}
 {%- liquid
   assign mtype = section.settings.metaobject_type | default: 'review'
@@ -18,11 +20,33 @@
     assign cta_label = section.settings.cta_label
   endif
   assign cta_link = section.settings.cta_link | default: '#leave-review'
+  assign has_app = false
+  for block in section.blocks
+    if block.type == '@app'
+      assign has_app = true
+    endif
+  endfor
+  assign use_app = false
+  if section.settings.reviews_source == 'app' and has_app
+    assign use_app = true
+  endif
+  assign contact_url = routes.root_url | append: '/pages/contact' | replace: '//', '/'
 -%}
 <section class="reviews color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="rv-{{ section.id }}"
          data-reviews data-per-page="{{ section.settings.per_page }}" data-mode="{{ section.settings.pagination }}"
          data-t-more="{{ 'reviews.load_more' | t }}" data-t-showing="{{ 'reviews.showing' | t: shown: '__S__', total: '__T__' }}">
   <div class="page-width">
+
+    {%- if section.settings.reviews_source == 'app' and has_app == false and request.design_mode -%}
+      <p class="editor-notice" role="note">{{ 'reviews.app_block_missing' | t }}</p>
+    {%- endif -%}
+
+    {%- if use_app -%}
+      <header class="reviews__header"><h1 id="rv-{{ section.id }}">{{ section.settings.heading }}</h1></header>
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' %}<div class="reviews__app">{% render block %}</div>{% endif -%}
+      {%- endfor -%}
+    {%- else -%}
 
     {%- paginate entries.values by 250 -%}
       {%- liquid
@@ -117,12 +141,13 @@
                   <div class="rte">{{ r.merchant_reply | escape | newline_to_br }}</div>
                 </div>
               {%- endif -%}
-              {%- comment -%} Visible seulement dans l'éditeur de thème (le marchand) : ouvre l'avis dans l'admin pour remplir merchant_reply. {%- endcomment -%}
-              {%- if request.design_mode -%}
-                <a class="review__admin-reply link-arrow" href="https://{{ shop.permanent_domain }}/admin/content/metaobjects/entries/{{ r.system.type }}/{{ r.system.id }}" target="_blank" rel="noopener">
-                  {%- if r.merchant_reply.value != blank %}{{ 'reviews.edit_reply' | t }}{% else %}{{ 'reviews.reply' | t }}{% endif -%}
-                </a>
-              {%- endif -%}
+              {%- comment -%} Visiteur : page contact. Éditeur de thème (marchand) : fiche de l'avis dans l'admin (merchant_reply, modération). {%- endcomment -%}
+              <div class="review__actions">
+                <a class="review__reply-link" href="{{ contact_url }}">{{ 'reviews.reply_visitor' | t }}<span class="visually-hidden"> — {{ r.author }}</span>{% render 'icon', name: 'arrow', size: 16 %}</a>
+                {%- if request.design_mode %}
+                  <a class="review__admin-reply" href="https://{{ shop.permanent_domain }}/admin/content/metaobjects/entries/{{ r.system.type }}/{{ r.system.id }}" target="_blank" rel="noopener">{{ 'reviews.manage' | t }}<span class="visually-hidden"> — {{ r.author }} ({{ 'general.new_window' | t }})</span>{% render 'icon', name: 'arrow', size: 16 %}</a>
+                {%- endif -%}
+              </div>
             </li>
           {%- endfor -%}
         </ul>
@@ -137,11 +162,7 @@
       <button type="button" class="lightbox__close" data-lightbox-close aria-label="{{ 'general.close' | t | escape }}">{% render 'icon', name: 'close' %}</button>
       <img class="lightbox__img" src="data:," alt="" width="1600" height="1200">
     </dialog>
-
-    {%- comment -%} Emplacement App Blocks {%- endcomment -%}
-    {%- for block in section.blocks -%}
-      {%- if block.type == '@app' %}<div class="reviews__app">{% render block %}</div>{% endif -%}
-    {%- endfor -%}
+    {%- endif -%}
   </div>
 </section>
 
@@ -157,8 +178,26 @@
       "default": "What our guests say"
     },
     {
+      "type": "select",
+      "id": "reviews_source",
+      "label": "t:sections.reviews.settings.reviews_source.label",
+      "options": [
+        {
+          "value": "native",
+          "label": "t:sections.reviews.settings.reviews_source.options.native"
+        },
+        {
+          "value": "app",
+          "label": "t:sections.reviews.settings.reviews_source.options.app"
+        }
+      ],
+      "default": "native",
+      "info": "t:sections.reviews.settings.reviews_source.info"
+    },
+    {
       "type": "text",
       "id": "metaobject_type",
+      "visible_if": "{{ section.settings.reviews_source == 'native' }}",
       "label": "t:sections.reviews.settings.metaobject_type.label",
       "default": "review",
       "info": "t:sections.reviews.settings.metaobject_type.info"
@@ -166,18 +205,21 @@
     {
       "type": "text",
       "id": "cta_label",
+      "visible_if": "{{ section.settings.reviews_source == 'native' }}",
       "label": "t:sections.all.button_label.label",
       "info": "t:sections.reviews.settings.cta_label.info"
     },
     {
       "type": "url",
       "id": "cta_link",
+      "visible_if": "{{ section.settings.reviews_source == 'native' }}",
       "label": "t:sections.all.button_link.label",
       "info": "t:sections.reviews.settings.cta_link.info"
     },
     {
       "type": "select",
       "id": "photo_style",
+      "visible_if": "{{ section.settings.reviews_source == 'native' }}",
       "label": "t:sections.reviews.settings.photo_style.label",
       "options": [
         {
@@ -200,6 +242,7 @@
     {
       "type": "range",
       "id": "per_page",
+      "visible_if": "{{ section.settings.reviews_source == 'native' }}",
       "min": 4,
       "max": 24,
       "step": 2,
@@ -209,6 +252,7 @@
     {
       "type": "select",
       "id": "pagination",
+      "visible_if": "{{ section.settings.reviews_source == 'native' }}",
       "label": "t:sections.reviews.settings.pagination.label",
       "options": [
         {
@@ -224,23 +268,27 @@
     },
     {
       "type": "header",
-      "content": "t:sections.all.header_filters.content"
+      "content": "t:sections.all.header_filters.content",
+      "visible_if": "{{ section.settings.reviews_source == 'native' }}"
     },
     {
       "type": "checkbox",
       "id": "filter_rating",
+      "visible_if": "{{ section.settings.reviews_source == 'native' }}",
       "label": "t:sections.reviews.settings.filter_rating.label",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "filter_type",
+      "visible_if": "{{ section.settings.reviews_source == 'native' }}",
       "label": "t:sections.reviews.settings.filter_type.label",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "filter_date",
+      "visible_if": "{{ section.settings.reviews_source == 'native' }}",
       "label": "t:sections.reviews.settings.filter_date.label",
       "default": true
     },

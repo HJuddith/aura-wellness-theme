@@ -555,6 +555,14 @@
             "4_3": "Photos 4:3, placeholder 16:9",
             "placeholder": "Everything 16:9 (compact)"
           }
+        },
+        "reviews_source": {
+          "label": "Reviews source",
+          "info": "In app mode, add an app block to this section.",
+          "options": {
+            "native": "Built-in reviews (no app)",
+            "app": "Reviews app (Judge.me, Loox…)"
+          }
         }
       }
     },

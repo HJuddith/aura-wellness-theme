@@ -126,8 +126,6 @@
     "none": "Aucun avis pour le moment.",
     "verified": "Achat vérifié",
     "reply_label": "Réponse du spa",
-    "reply": "Répondre dans l'admin",
-    "edit_reply": "Modifier la réponse dans l'admin",
     "write_review": "Laisser un avis",
     "share_experience": "Partagez votre expérience",
     "share_text": "Vous êtes venu chez Aura Wellness ? Racontez-nous votre visite et aidez les autres clients à choisir leur prochain rituel.",
@@ -145,7 +143,10 @@
     "read_less": "Réduire",
     "photo_alt": "Avis de {{ author }}",
     "enlarge_photo": "Agrandir la photo de {{ author }}",
-    "photo_dialog": "Photo de l'avis"
+    "photo_dialog": "Photo de l'avis",
+    "reply_visitor": "Répondre à cet avis",
+    "manage": "Gérer cet avis",
+    "app_block_missing": "Ajoutez un bloc d'application pour activer le mode app. Les avis natifs s'affichent en attendant."
   },
   "trust": {
     "label": "Nos engagements",

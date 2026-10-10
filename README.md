@@ -183,9 +183,26 @@ Shopify has no native booking system. Aura Wellness connects to the booking tool
 
 In the demo stores, **Reviews is in the main menu by default** (Home, Treatments, Rituals, Reviews, Journal, Contact) and in the footer. To remove it from the header, go to **Online Store > Navigation > Main menu** and delete the Reviews item. The page and the footer link stay.
 
+### Reviews with or without an app
+
+The **Reviews source** setting of the Reviews section switches between the two modes. The theme adapts automatically, and settings that don't apply to the chosen mode are hidden in the editor.
+
+**Native form (no app)**, the default:
+- Guests use a simple contact form (the "Leave a review" section). There is no photo upload.
+- You receive an email and create the review manually as a metaobject (see below).
+- Photos: request them by replying to the confirmation email, then add them to the review's `photo` field.
+
+**Reviews app (Judge.me, Loox, Yotpo…)**:
+1. Install the app from the Shopify App Store.
+2. In the theme editor, open the Reviews page and set **Reviews source** to **Reviews app**.
+3. Click **Add block** in the Reviews section and choose the app block. For the review form, set **Collection method** to **App block** in the "Leave a review" section and add the app block there too.
+4. The app handles photo upload, moderation and display. The metaobject list, filters and pagination are hidden.
+
+If you choose app mode without adding an app block, the built-in reviews keep showing and the editor displays "Add an app block to enable app mode".
+
 ### Display reviews
 
-- **With an app**: in the theme editor, open the Reviews page, then click **Add block** and select your app block (Judge.me, Loox, Yotpo and others).
+- **With an app**: see [Reviews with or without an app](#reviews-with-or-without-an-app).
 - **With metaobjects (no app)**: create a `review` metaobject definition once, then add one entry per review.
 
 #### Create the review metaobject definition
@@ -220,12 +237,13 @@ The section shows the average rating and the review count. Filters by rating, tr
 
 - **With an app**: reply from the app's dashboard. Replies appear inside the app block.
 - **With metaobjects**:
-  1. Open the review in **Content > Metaobjects > Review**.
+  1. Open the review in **Content > Metaobjects > Review**. Shortcut: in the theme editor, each review shows a **Manage this review** button that opens it in the admin.
   2. Write the response in `merchant_reply`. Optionally set `merchant_replied_at`.
   3. Save. The response appears directly under the guest's review with:
      - the label **Response from the spa** ("Réponse du spa" in French), followed by the reply date when set;
      - a softly tinted background and an accent left border, so it reads as distinct from the review;
      - text colors that keep a contrast ratio of 8:1 or higher in every preset color scheme.
+- Every review also shows a **Reply to this review** button for visitors. It opens your Contact page (`/pages/contact`), so guest questions arrive by email.
 - Leave `merchant_reply` empty to show no response. Line breaks are preserved, and HTML is displayed as plain text.
 
 ### Translating reviews
