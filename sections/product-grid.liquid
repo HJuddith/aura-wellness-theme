@@ -162,13 +162,7 @@
               <li>{% render 'product-card', product: product, eager: card_eager %}</li>
             {%- endfor -%}
           </ul>
-          {%- if paginate.pages > 1 -%}
-            <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
-              {%- if paginate.previous %}<a class="btn btn--outline btn--small" href="{{ paginate.previous.url }}" rel="prev">{{ 'general.previous' | t }}</a>{% endif -%}
-              <span>{{ 'general.page_of' | t: current: paginate.current_page, pages: paginate.pages }}</span>
-              {%- if paginate.next %}<a class="btn btn--outline btn--small" href="{{ paginate.next.url }}" rel="next">{{ 'general.next' | t }}</a>{% endif -%}
-            </nav>
-          {%- endif -%}
+          {% render 'pagination', paginate: paginate %}
         {%- elsif collection.all_products_count > 0 -%}
           {%- comment -%} Filtres sans résultat : jamais de cartes fictives. {%- endcomment -%}
           <div class="empty"><p>{{ 'collection.empty' | t }}</p><a class="btn" href="{{ collection.url }}">{{ 'collection.clear_all' | t }}</a></div>

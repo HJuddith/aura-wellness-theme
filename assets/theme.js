@@ -258,12 +258,19 @@
       items.forEach(function (li) { li.hidden = true; });
       m.slice(from, to).forEach(function (li) { li.hidden = false; });
       if (empty) empty.hidden = total > 0;
-      if (status) status.textContent = (sec.dataset.tShowing || '').replace('__S__', Math.min(to, total)).replace('__T__', total);
+      /* Statut : « Showing 9–16 of 30 » en mode classique, « Showing 16 of 30 » en Load more */
+      var shown = Math.min(to, total); if (mode === 'classic' && total) shown = (from + 1) + '–' + shown;
+      if (status) status.textContent = (sec.dataset.tShowing || '').replace('__S__', shown).replace('__T__', total);
       pager.innerHTML = '';
+      /* Mêmes pilules que snippets/pagination.liquid ; le focus suit la navigation (page courante, ou 1er avis chargé) */
+      var ul = document.createElement('ul'); ul.className = 'pagination__list'; ul.setAttribute('role', 'list');
+      var pill = function (label, fn, cls) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'pagination__item' + (cls || ''); b.textContent = label; b.onclick = fn; li.appendChild(b); ul.appendChild(li); return b; };
       if (mode === 'classic' && pages > 1) {
-        for (var i = 1; i <= pages; i++) { (function (n) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--outline btn--small'; b.textContent = n; if (n === page) b.setAttribute('aria-current', 'true'); b.onclick = function () { page = n; render(); }; pager.appendChild(b); })(i); }
+        for (var i = 1; i <= pages; i++) { (function (n) { var b = pill(n, function () { page = n; render(); var c = $('[aria-current]', pager); if (c) c.focus(); }); b.setAttribute('aria-label', (pager.dataset.tPage || '').replace('__N__', n)); if (n === page) b.setAttribute('aria-current', 'page'); })(i); }
+        pager.appendChild(ul);
       } else if (mode !== 'classic' && to < total) {
-        var l = document.createElement('button'); l.type = 'button'; l.className = 'btn btn--outline'; l.textContent = sec.dataset.tMore; l.onclick = function () { page++; render(); }; pager.appendChild(l);
+        pill(sec.dataset.tMore, function () { var first = page * per; page++; render(); var n = matches()[first]; if (n) { n.tabIndex = -1; n.focus(); } }, ' pagination__more');
+        pager.appendChild(ul);
       }
     }
     sec.addEventListener('change', function (e) {

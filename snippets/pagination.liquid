@@ -1,0 +1,28 @@
+{%- comment -%}
+  Pagination unique du thème (pilules 44px) : ‹ Précédent · 1 2 … 9 · Suivant ›
+  À rendre à l'intérieur d'un {% paginate %} : {% render 'pagination', paginate: paginate %}
+  Liens rel="prev"/"next", page courante en aria-current, fonctionne sans JS.
+{%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+    <ul class="pagination__list" role="list">
+      {%- if paginate.previous -%}
+        <li><a class="pagination__item pagination__item--prev" href="{{ paginate.previous.url }}" rel="prev">{% render 'icon', name: 'chevron', size: 16 %}<span class="pagination__label">{{ 'general.previous' | t }}</span></a></li>
+      {%- endif -%}
+      {%- for part in paginate.parts -%}
+        <li>
+          {%- if part.is_link -%}
+            <a class="pagination__item" href="{{ part.url }}" aria-label="{{ 'general.page' | t: page: part.title }}">{{ part.title }}</a>
+          {%- elsif part.title == '&hellip;' -%}
+            <span class="pagination__item pagination__item--gap" aria-hidden="true">&hellip;</span>
+          {%- else -%}
+            <span class="pagination__item" aria-current="page" aria-label="{{ 'general.page' | t: page: part.title }}">{{ part.title }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      {%- if paginate.next -%}
+        <li><a class="pagination__item pagination__item--next" href="{{ paginate.next.url }}" rel="next"><span class="pagination__label">{{ 'general.next' | t }}</span>{% render 'icon', name: 'chevron', size: 16 %}</a></li>
+      {%- endif -%}
+    </ul>
+  </nav>
+{%- endif -%}

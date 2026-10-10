@@ -406,7 +406,12 @@
       "name": "Panier"
     },
     "main_list_collections": {
-      "name": "Liste des collections"
+      "name": "Liste des collections",
+      "settings": {
+        "per_page": {
+          "label": "Collections par page"
+        }
+      }
     },
     "main_page": {
       "name": "Page"

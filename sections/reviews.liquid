@@ -126,7 +126,7 @@
             </li>
           {%- endfor -%}
         </ul>
-        <div class="reviews__pager" data-rv-pager></div>
+        <nav class="pagination reviews__pager" aria-label="{{ 'general.pagination' | t }}" data-rv-pager data-t-page="{{ 'general.page' | t: page: '__N__' }}"></nav>
         <p class="reviews__empty" data-rv-empty hidden>{{ 'reviews.no_match' | t }}</p>
       {%- else -%}
         <p class="muted">{{ 'reviews.none' | t }}</p>
@@ -204,7 +204,7 @@
       "max": 24,
       "step": 2,
       "label": "t:sections.reviews.settings.per_page.label",
-      "default": 8
+      "default": 12
     },
     {
       "type": "select",

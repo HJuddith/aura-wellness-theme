@@ -28,13 +28,7 @@
         {%- endif -%}
       {%- endfor -%}
     </ul>
-    {%- if paginate.pages > 1 -%}
-      <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
-        {%- if paginate.previous %}<a class="btn btn--outline btn--small" href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{% endif -%}
-        <span>{{ 'general.page_of' | t: current: paginate.current_page, pages: paginate.pages }}</span>
-        {%- if paginate.next %}<a class="btn btn--outline btn--small" href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{% endif -%}
-      </nav>
-    {%- endif -%}
+    {% render 'pagination', paginate: paginate %}
   </div>
 </section>
 {%- endpaginate -%}

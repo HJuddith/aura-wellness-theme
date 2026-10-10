@@ -406,7 +406,12 @@
       "name": "Cart"
     },
     "main_list_collections": {
-      "name": "Collections list"
+      "name": "Collections list",
+      "settings": {
+        "per_page": {
+          "label": "Collections per page"
+        }
+      }
     },
     "main_page": {
       "name": "Page"

@@ -1,6 +1,7 @@
 {%- comment -%}
   Liste publique des collections. Les collections système (frontpage = « Home page », all, vendors, types) sont masquées.
 {%- endcomment -%}
+{%- paginate collections by section.settings.per_page -%}
 {%- liquid
   assign system_handles = 'frontpage,all,vendors,types' | split: ','
   assign visible_count = 0
@@ -36,8 +37,10 @@
         <li class="empty empty--full"><p>{{ 'collection.none' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'onboarding.discover_treatments' | t }}</a></li>
       {%- endif -%}
     </ul>
+    {% render 'pagination', paginate: paginate %}
   </div>
 </section>
+{%- endpaginate -%}
 {% schema %}
 {
   "name": "t:sections.main_list_collections.name",
@@ -47,6 +50,15 @@
       "id": "color_scheme",
       "label": "t:sections.all.color_scheme.label",
       "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "min": 12,
+      "max": 48,
+      "step": 6,
+      "label": "t:sections.main_list_collections.settings.per_page.label",
+      "default": 24
     },
     {
       "type": "header",
