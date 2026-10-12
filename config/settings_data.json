@@ -95,12 +95,13 @@
   "presets": {
     "Aura Wellness": {
       "default_scheme": "scheme-1",
-      "type_heading_font": "playfair_display_n4",
-      "type_body_font": "montserrat_n4",
-      "type_body_size": 16,
-      "type_heading_scale": 115,
+      "type_display_font": "cormorant_n5",
+      "type_heading_font": "cormorant_n6",
+      "type_body_font": "dm_sans_n4",
+      "type_body_size": 17,
+      "type_heading_scale": 120,
       "heading_uppercase": false,
-      "heading_letter_spacing": 1,
+      "heading_letter_spacing": 2,
       "page_width": 1400,
       "gutter": 24,
       "section_spacing": 80,
