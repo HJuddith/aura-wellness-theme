@@ -16,12 +16,15 @@
         "button_label": "Book your escape",
         "button_link": "shopify://collections/all",
         "eyebrow": "Seaside thalasso spa",
-        "text": "<p>Warm seawater, ocean air and marine care facing the Atlantic.</p>"
+        "text": "<p>Warm seawater, ocean air and marine care facing the Atlantic.</p>",
+        "color_scheme": "scheme-1"
       }
     },
     "best_sellers": {
       "type": "best-sellers",
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
     },
     "story": {
       "type": "scrolling-cards",
@@ -54,7 +57,8 @@
         "c3"
       ],
       "settings": {
-        "heading": "Why the sea heals"
+        "heading": "Why the sea heals",
+        "color_scheme": "scheme-4"
       }
     },
     "market": {
@@ -81,7 +85,9 @@
         "m1",
         "m2"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
     },
     "trust": {
       "type": "trust-badges",
@@ -124,12 +130,15 @@
         "b4",
         "b5"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
     },
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "heading": "News from the coast"
+        "heading": "News from the coast",
+        "color_scheme": "scheme-3"
       }
     },
     "treatments": {
@@ -171,7 +180,8 @@
       "settings": {
         "eyebrow": "Marine care",
         "heading": "Ocean treatments",
-        "subheading": "The minerals of the sea, for body and mind."
+        "subheading": "The minerals of the sea, for body and mind.",
+        "color_scheme": "scheme-1"
       }
     },
     "practitioners": {
@@ -207,7 +217,9 @@
         "p2",
         "p3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
     },
     "rituals": {
       "type": "rituals",
@@ -243,7 +255,8 @@
         "s3"
       ],
       "settings": {
-        "heading": "The tide ritual"
+        "heading": "The tide ritual",
+        "color_scheme": "scheme-3"
       }
     },
     "packages": {
@@ -286,7 +299,9 @@
         "k2",
         "k3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
     },
     "guest_stories": {
       "type": "guest-stories",
@@ -337,7 +352,8 @@
       "settings": {
         "address": "3 boulevard de la Plage\n64200 Biarritz, France",
         "phone": "+33 5 59 12 34 56",
-        "email": "ocean@aura-wellness-demo.com"
+        "email": "ocean@aura-wellness-demo.com",
+        "color_scheme": "scheme-1"
       }
     },
     "faq": {
@@ -375,13 +391,16 @@
         "q3",
         "q4"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-3"
+      }
     },
     "gift_cards": {
       "type": "gift-cards",
       "settings": {
         "product": "aura-gift-card",
-        "heading": "Give a breath of sea air"
+        "heading": "Give a breath of sea air",
+        "color_scheme": "scheme-4"
       }
     }
   },

@@ -14,12 +14,15 @@
       "settings": {
         "heading": "Your spa ritual",
         "button_label": "Discover",
-        "button_link": "shopify://collections/all"
+        "button_link": "shopify://collections/all",
+        "color_scheme": "scheme-1"
       }
     },
     "best_sellers": {
       "type": "best-sellers",
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
     },
     "story": {
       "type": "scrolling-cards",
@@ -51,7 +54,9 @@
         "c2",
         "c3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-4"
+      }
     },
     "market": {
       "type": "market-content",
@@ -77,7 +82,9 @@
         "m1",
         "m2"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
     },
     "trust": {
       "type": "trust-badges",
@@ -120,11 +127,15 @@
         "b4",
         "b5"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
     },
     "newsletter": {
       "type": "newsletter",
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-3"
+      }
     },
     "treatments": {
       "type": "treatments",
@@ -157,7 +168,9 @@
         "t2",
         "t3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
     },
     "practitioners": {
       "type": "practitioners",
@@ -188,7 +201,9 @@
         "p2",
         "p3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
     },
     "rituals": {
       "type": "rituals",
@@ -219,7 +234,9 @@
         "s2",
         "s3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-3"
+      }
     },
     "packages": {
       "type": "spa-packages",
@@ -256,7 +273,9 @@
         "k2",
         "k3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
     },
     "guest_stories": {
       "type": "guest-stories",
@@ -304,7 +323,8 @@
       "settings": {
         "address": "12 rue des Thermes\n75008 Paris, France",
         "phone": "+33 1 23 45 67 89",
-        "email": "contact@aura-wellness-demo.com"
+        "email": "contact@aura-wellness-demo.com",
+        "color_scheme": "scheme-3"
       }
     },
     "faq": {
@@ -342,12 +362,15 @@
         "q3",
         "q4"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
     },
     "gift_cards": {
       "type": "gift-cards",
       "settings": {
-        "product": "aura-gift-card"
+        "product": "aura-gift-card",
+        "color_scheme": "scheme-4"
       }
     }
   },

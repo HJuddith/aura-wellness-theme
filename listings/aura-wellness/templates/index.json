@@ -16,12 +16,15 @@
         "button_label": "Book a treatment",
         "button_link": "shopify://collections/all",
         "eyebrow": "Hotel spa & wellness",
-        "text": "<p>An urban sanctuary of candlelight, warm stone and expert hands.</p>"
+        "text": "<p>An urban sanctuary of candlelight, warm stone and expert hands.</p>",
+        "color_scheme": "scheme-1"
       }
     },
     "best_sellers": {
       "type": "best-sellers",
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
     },
     "story": {
       "type": "scrolling-cards",
@@ -54,7 +57,8 @@
         "c3"
       ],
       "settings": {
-        "heading": "The Aura promise"
+        "heading": "The Aura promise",
+        "color_scheme": "scheme-1"
       }
     },
     "market": {
@@ -81,7 +85,9 @@
         "m1",
         "m2"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
     },
     "trust": {
       "type": "trust-badges",
@@ -124,12 +130,15 @@
         "b4",
         "b5"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
     },
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "heading": "Join the Aura circle"
+        "heading": "Join the Aura circle",
+        "color_scheme": "scheme-1"
       }
     },
     "treatments": {
@@ -171,7 +180,8 @@
       "settings": {
         "eyebrow": "Signature care",
         "heading": "Our treatments",
-        "subheading": "Unhurried rituals by our master therapists."
+        "subheading": "Unhurried rituals by our master therapists.",
+        "color_scheme": "scheme-2"
       }
     },
     "practitioners": {
@@ -207,7 +217,9 @@
         "p2",
         "p3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-3"
+      }
     },
     "rituals": {
       "type": "rituals",
@@ -243,7 +255,8 @@
         "s3"
       ],
       "settings": {
-        "heading": "The Aura ritual"
+        "heading": "The Aura ritual",
+        "color_scheme": "scheme-2"
       }
     },
     "packages": {
@@ -286,7 +299,9 @@
         "k2",
         "k3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-4"
+      }
     },
     "guest_stories": {
       "type": "guest-stories",
@@ -337,7 +352,8 @@
       "settings": {
         "address": "12 rue des Thermes\n75008 Paris, France",
         "phone": "+33 1 23 45 67 89",
-        "email": "contact@aura-wellness-demo.com"
+        "email": "contact@aura-wellness-demo.com",
+        "color_scheme": "scheme-2"
       }
     },
     "faq": {
@@ -375,13 +391,16 @@
         "q3",
         "q4"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
     },
     "gift_cards": {
       "type": "gift-cards",
       "settings": {
         "product": "aura-gift-card",
-        "heading": "Give the gift of calm"
+        "heading": "Give the gift of calm",
+        "color_scheme": "scheme-4"
       }
     }
   },

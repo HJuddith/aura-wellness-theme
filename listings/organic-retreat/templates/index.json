@@ -16,12 +16,15 @@
         "button_label": "Explore our rituals",
         "button_link": "shopify://collections/all",
         "eyebrow": "Organic day spa",
-        "text": "<p>Certified organic botanicals, slow rituals and the quiet of the countryside.</p>"
+        "text": "<p>Certified organic botanicals, slow rituals and the quiet of the countryside.</p>",
+        "color_scheme": "scheme-1"
       }
     },
     "best_sellers": {
       "type": "best-sellers",
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-3"
+      }
     },
     "story": {
       "type": "scrolling-cards",
@@ -54,7 +57,8 @@
         "c3"
       ],
       "settings": {
-        "heading": "Grown, not made"
+        "heading": "Grown, not made",
+        "color_scheme": "scheme-3"
       }
     },
     "market": {
@@ -81,7 +85,9 @@
         "m1",
         "m2"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
     },
     "trust": {
       "type": "trust-badges",
@@ -124,12 +130,15 @@
         "b4",
         "b5"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
     },
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "heading": "Seasonal notes from the garden"
+        "heading": "Seasonal notes from the garden",
+        "color_scheme": "scheme-4"
       }
     },
     "treatments": {
@@ -171,7 +180,8 @@
       "settings": {
         "eyebrow": "From the garden",
         "heading": "Botanical treatments",
-        "subheading": "Gentle care made with plants we grow and press ourselves."
+        "subheading": "Gentle care made with plants we grow and press ourselves.",
+        "color_scheme": "scheme-1"
       }
     },
     "practitioners": {
@@ -207,7 +217,9 @@
         "p2",
         "p3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-3"
+      }
     },
     "rituals": {
       "type": "rituals",
@@ -243,7 +255,8 @@
         "s3"
       ],
       "settings": {
-        "heading": "The garden ritual"
+        "heading": "The garden ritual",
+        "color_scheme": "scheme-2"
       }
     },
     "packages": {
@@ -286,7 +299,9 @@
         "k2",
         "k3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-4"
+      }
     },
     "guest_stories": {
       "type": "guest-stories",
@@ -337,7 +352,8 @@
       "settings": {
         "address": "8 chemin des Simples\n84220 Gordes, France",
         "phone": "+33 4 90 12 34 56",
-        "email": "hello@aura-wellness-demo.com"
+        "email": "hello@aura-wellness-demo.com",
+        "color_scheme": "scheme-1"
       }
     },
     "faq": {
@@ -375,13 +391,16 @@
         "q3",
         "q4"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
     },
     "gift_cards": {
       "type": "gift-cards",
       "settings": {
         "product": "aura-gift-card",
-        "heading": "Share a moment in nature"
+        "heading": "Share a moment in nature",
+        "color_scheme": "scheme-4"
       }
     }
   },
