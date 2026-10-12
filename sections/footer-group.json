@@ -46,7 +46,8 @@
         "contact"
       ],
       "settings": {
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-4",
+        "show_trust_badges": false
       }
     }
   },
