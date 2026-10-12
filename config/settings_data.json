@@ -120,7 +120,7 @@
             "border": "#CDB898",
             "accent": "#523809",
             "button": "#2B1D14",
-            "button_label": "#E6D5BC",
+            "button_label": "#D4B06A",
             "background_gradient": ""
           }
         },
@@ -144,7 +144,7 @@
             "border": "#AD9273",
             "accent": "#36240A",
             "button": "#1E140D",
-            "button_label": "#C9B092",
+            "button_label": "#D4B06A",
             "background_gradient": ""
           }
         },
@@ -156,7 +156,7 @@
             "border": "#BFA684",
             "accent": "#45300A",
             "button": "#2B1D14",
-            "button_label": "#D8C3A5",
+            "button_label": "#D4B06A",
             "background_gradient": ""
           }
         }
