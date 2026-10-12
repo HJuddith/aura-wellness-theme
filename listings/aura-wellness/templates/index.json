@@ -300,7 +300,7 @@
         "k3"
       ],
       "settings": {
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-3"
       }
     },
     "guest_stories": {
@@ -400,7 +400,7 @@
       "settings": {
         "product": "aura-gift-card",
         "heading": "Give the gift of calm",
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-3"
       }
     }
   },

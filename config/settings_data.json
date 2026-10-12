@@ -149,13 +149,13 @@
         },
         "scheme-4": {
           "settings": {
-            "background": "#3B2F26",
-            "text": "#F7F1E8",
-            "muted": "#E3D7C7",
-            "border": "#5A4A3D",
-            "accent": "#E8CFA3",
-            "button": "#F7F1E8",
-            "button_label": "#3B2F26",
+            "background": "#E8DFD1",
+            "text": "#3B2F26",
+            "muted": "#4F4033",
+            "border": "#D4C7B3",
+            "accent": "#5A3D0F",
+            "button": "#3B2F26",
+            "button_label": "#F5EFE6",
             "background_gradient": ""
           }
         }
