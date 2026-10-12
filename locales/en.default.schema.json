@@ -287,6 +287,13 @@
         "sticky": {
           "label": "Sticky header"
         },
+        "transparent_home": {
+          "label": "Transparent header on home page",
+          "info": "Applies when the first home page section is an image banner. A tint keeps the text readable."
+        },
+        "transparent_scheme": {
+          "label": "Transparent header colors"
+        },
         "show_search": {
           "label": "Show search"
         },

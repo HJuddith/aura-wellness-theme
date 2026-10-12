@@ -346,4 +346,11 @@
     $$('[data-reveal]').forEach(function (el) { ro.observe(el); });
   }
   document.addEventListener('shopify:section:load', function (e) { revealAll(e.target); });
+
+  /* ---------- En-tête transparent : solide dès que le hero passe sous l'en-tête ---------- */
+  var th = document.querySelector('.site-header--transparent');
+  var hero = document.querySelector('#MainContent > .shopify-section:first-child .banner');
+  if (th && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { th.classList.toggle('is-solid', !en[0].isIntersecting); }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
+  }
 })();

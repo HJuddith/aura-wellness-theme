@@ -287,6 +287,13 @@
         "sticky": {
           "label": "En-tête collant"
         },
+        "transparent_home": {
+          "label": "En-tête transparent sur l'accueil",
+          "info": "S'applique quand la première section de l'accueil est une bannière image. Un voile garantit la lisibilité du texte."
+        },
+        "transparent_scheme": {
+          "label": "Couleurs de l'en-tête transparent"
+        },
         "show_search": {
           "label": "Afficher la recherche"
         },

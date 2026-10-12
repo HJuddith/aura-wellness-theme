@@ -24,13 +24,30 @@
   <style>.shopify-section-group-header-group{position:sticky;top:0;z-index:40}</style>
 {%- endif -%}
 
+{%- liquid
+  assign transparent = false
+  if section.settings.transparent_home and template.name == 'index'
+    assign transparent = true
+    assign ts = settings.color_schemes[section.settings.transparent_scheme].settings
+  endif
+-%}
+{%- if transparent -%}
+  <style>
+    {%- unless section.settings.sticky %}.shopify-section-group-header-group{position:relative}{% endunless -%}
+    .site-header--transparent{position:absolute;left:0;right:0;z-index:2;--color-bg:{{ ts.background }};--color-text:{{ ts.text }};--color-muted:{{ ts.muted }};--color-border:{{ ts.border }};--color-accent:{{ ts.accent }};--color-button:{{ ts.button }};--color-button-label:{{ ts.button_label }};background:color-mix(in srgb,{{ ts.background }} 80%,transparent);color:{{ ts.text }};border-bottom-color:transparent;transition:background-color var(--transition) var(--ease),color var(--transition) var(--ease)}
+    .site-header--transparent.is-solid{--color-bg:{{ settings.color_schemes[scheme].settings.background }};--color-text:{{ settings.color_schemes[scheme].settings.text }};--color-muted:{{ settings.color_schemes[scheme].settings.muted }};--color-border:{{ settings.color_schemes[scheme].settings.border }};--color-accent:{{ settings.color_schemes[scheme].settings.accent }};--color-button:{{ settings.color_schemes[scheme].settings.button }};--color-button-label:{{ settings.color_schemes[scheme].settings.button_label }};background:var(--color-bg);color:var(--color-text);border-bottom-color:var(--color-border)}
+    body:not(:has(#MainContent > .shopify-section:first-child .banner)) .site-header--transparent{position:relative}
+    @media (prefers-reduced-motion:reduce){.site-header--transparent{transition:none}}
+  </style>
+{%- endif -%}
+
 {%- if announcement != blank -%}
   <div class="announcement color-{{ section.settings.announcement_scheme }}" role="region" aria-label="{{ 'header.announcement' | t }}">
     <p class="page-width">{{ announcement }}</p>
   </div>
 {%- endif -%}
 
-<header class="site-header color-{{ scheme }}">
+<header class="site-header color-{{ scheme }}{% if transparent %} site-header--transparent{% endif %}">
   <div class="page-width site-header__inner">
 
     {%- liquid
@@ -331,6 +348,19 @@
       "id": "sticky",
       "label": "t:sections.header.settings.sticky.label",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_home",
+      "label": "t:sections.header.settings.transparent_home.label",
+      "info": "t:sections.header.settings.transparent_home.info",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "transparent_scheme",
+      "label": "t:sections.header.settings.transparent_scheme.label",
+      "default": "scheme-2"
     },
     {
       "type": "checkbox",
