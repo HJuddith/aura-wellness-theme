@@ -17,13 +17,13 @@
         "button_link": "shopify://collections/all",
         "eyebrow": "Hotel spa & wellness",
         "text": "<p>An urban sanctuary of candlelight, warm stone and expert hands.</p>",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       }
     },
     "best_sellers": {
       "type": "best-sellers",
       "settings": {
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       }
     },
     "story": {
@@ -58,7 +58,7 @@
       ],
       "settings": {
         "heading": "The Aura promise",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       }
     },
     "market": {
@@ -86,7 +86,7 @@
         "m2"
       ],
       "settings": {
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-1"
       }
     },
     "trust": {
@@ -131,14 +131,14 @@
         "b5"
       ],
       "settings": {
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-1"
       }
     },
     "newsletter": {
       "type": "newsletter",
       "settings": {
         "heading": "Join the Aura circle",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       }
     },
     "treatments": {
@@ -181,7 +181,7 @@
         "eyebrow": "Signature care",
         "heading": "Our treatments",
         "subheading": "Unhurried rituals by our master therapists.",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-1"
       }
     },
     "practitioners": {
@@ -256,7 +256,7 @@
       ],
       "settings": {
         "heading": "The Aura ritual",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-1"
       }
     },
     "packages": {
@@ -314,7 +314,7 @@
         "show_average": true,
         "button_label": "Read all reviews",
         "button_link": "shopify://pages/reviews",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "spacing_top": "normal",
         "spacing_bottom": "normal"
       }
@@ -353,7 +353,7 @@
         "address": "12 rue des Thermes\n75008 Paris, France",
         "phone": "+33 1 23 45 67 89",
         "email": "contact@aura-wellness-demo.com",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-1"
       }
     },
     "faq": {
@@ -392,7 +392,7 @@
         "q4"
       ],
       "settings": {
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-1"
       }
     },
     "gift_cards": {

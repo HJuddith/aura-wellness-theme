@@ -113,18 +113,6 @@
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "background": "#1A1714",
-            "text": "#F3ECE2",
-            "muted": "#CFC4B5",
-            "border": "#3A332C",
-            "accent": "#D4B483",
-            "button": "#D4B483",
-            "button_label": "#1A1714",
-            "background_gradient": ""
-          }
-        },
-        "scheme-2": {
-          "settings": {
             "background": "#F5EFE6",
             "text": "#1A1714",
             "muted": "#463C33",
@@ -132,6 +120,18 @@
             "accent": "#5E4419",
             "button": "#1A1714",
             "button_label": "#F5EFE6",
+            "background_gradient": ""
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#1A1714",
+            "text": "#F3ECE2",
+            "muted": "#CFC4B5",
+            "border": "#3A332C",
+            "accent": "#D4B483",
+            "button": "#D4B483",
+            "button_label": "#1A1714",
             "background_gradient": ""
           }
         },
