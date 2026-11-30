@@ -170,7 +170,8 @@
     "photo_dialog": "Photo de l'avis",
     "manage": "Gérer cet avis",
     "app_block_missing": "Ajoutez un bloc d'application pour activer le mode app. Les avis natifs s'affichent en attendant.",
-    "product_none": "Aucun avis pour ce produit. Les avis s’affichent quand un avis est lié à ce produit."
+    "product_none": "Aucun avis pour ce produit. Les avis s’affichent quand un avis est lié à ce produit.",
+    "product_empty": "Aucun avis pour ce produit pour le moment. Soyez le premier à partager votre expérience."
   },
   "trust": {
     "label": "Nos engagements",

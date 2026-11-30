@@ -14,7 +14,8 @@
 {%- capture cards -%}
   {%- for r in entries.values -%}
     {%- liquid
-      if r.product.value.id != product.id
+      assign rp = r.product.value
+      if rp.id != product.id and rp.handle != product.handle
         continue
       endif
       assign rv = r.rating.value
@@ -51,9 +52,17 @@
       <ul class="reviews__list" role="list">{{ cards }}</ul>
     </div>
   </section>
-{%- elsif request.design_mode -%}
-  <section class="reviews product-reviews color-{{ section.settings.color_scheme }} section-pad pt-compact pb-compact">
-    <div class="page-width"><p class="editor-notice" role="note">{{ 'reviews.product_none' | t }}</p></div>
+{%- else -%}
+  <section class="reviews product-reviews color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="pr-{{ section.id }}">
+    <div class="page-width">
+      <header class="reviews__header">
+        <h2 id="pr-{{ section.id }}">{{ section.settings.heading }}</h2>
+        <p class="muted">{{ 'reviews.product_empty' | t }}</p>
+        {%- assign review_url = pages.reviews.url | default: routes.root_url -%}
+        <a class="btn btn--outline btn--small" href="{{ review_url }}#leave-review">{{ 'reviews.write_review' | t }}</a>
+      </header>
+      {%- if request.design_mode -%}<p class="editor-notice" role="note">{{ 'reviews.product_none' | t }}</p>{%- endif -%}
+    </div>
   </section>
 {%- endif -%}
 

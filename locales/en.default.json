@@ -170,7 +170,8 @@
     "photo_dialog": "Review photo",
     "manage": "Manage this review",
     "app_block_missing": "Add an app block to enable app mode. Built-in reviews are shown in the meantime.",
-    "product_none": "No reviews for this product yet. Reviews appear when a review is linked to this product."
+    "product_none": "No reviews for this product yet. Reviews appear when a review is linked to this product.",
+    "product_empty": "No reviews for this product yet. Be the first to share your experience."
   },
   "trust": {
     "label": "Our commitments",
