@@ -112,6 +112,7 @@
     document.addEventListener('click', function (e) {
       var o = e.target.closest('[data-search-open]'); if (o) openSearch(o);
       if (e.target.closest('[data-search-close]')) closeSearch();
+      if (e.target === overlay) closeSearch();
     });
   }
 

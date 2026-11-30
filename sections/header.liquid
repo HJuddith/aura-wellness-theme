@@ -265,7 +265,7 @@
       <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
         <label class="visually-hidden" for="search-input">{{ 'header.search' | t }}</label>
         <input id="search-input" type="search" name="q" autocomplete="off" placeholder="{{ 'header.search_placeholder' | t }}" data-search-input>
-        <button class="btn" type="submit">{{ 'header.search' | t }}</button>
+        <button class="btn search-form__submit" type="submit">{% render 'icon', name: 'search', size: 18 %}<span>{{ 'header.search' | t }}</span></button>
         <button class="icon-btn" type="button" data-search-close>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
       </form>
       <div class="search-filters" data-search-filters hidden>
