@@ -231,6 +231,7 @@
     list.addEventListener('focusin', pause); list.addEventListener('focusout', function () { resume(800); });
     list.addEventListener('touchstart', pause, { passive: true }); list.addEventListener('touchend', function () { resume(3500); }, { passive: true });
     list.addEventListener('wheel', function () { pause(); resume(3500); }, { passive: true });
+    list._autoHold = function (ms) { pause(); resume(ms); };
     holdSnap(true); raf = requestAnimationFrame(step);
   }
   /* Recommandations produits (chargées à l'approche de l'écran) */
@@ -428,8 +429,8 @@
       if (prev) prev.disabled = list.scrollLeft <= 2;
       if (next) next.disabled = list.scrollLeft >= max;
     };
-    if (prev) prev.addEventListener('click', function () { list.scrollBy({ left: -step() }); });
-    if (next) next.addEventListener('click', function () { list.scrollBy({ left: step() }); });
+    if (prev) prev.addEventListener('click', function () { if (list._autoHold) list._autoHold(4000); list.scrollBy({ left: -step() }); });
+    if (next) next.addEventListener('click', function () { if (list._autoHold) list._autoHold(4000); list.scrollBy({ left: step() }); });
     list.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     list.addEventListener('keydown', function (e) {
@@ -445,5 +446,6 @@
     });
     window.addEventListener('pointerup', function () { if (!down) return; down = false; if (moved) { list.classList.remove('is-dragging'); } });
     update();
+    autoScroll(list);
   });
 })();
