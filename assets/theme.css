@@ -781,3 +781,7 @@ input,textarea,.field-money{font-size:1rem}
 /* ---- Fiche produit : espaces entre sections réduits de 50 % ---- */
 .product.section-pad,.recs.section-pad,.product-reviews.section-pad{--sp:calc(var(--space-section-mobile)*.5)}
 @media(min-width:990px){.product.section-pad,.recs.section-pad,.product-reviews.section-pad{--sp:calc(var(--space-section)*.5)}}
+
+/* ---- Espace au-dessus des titres réduit de 40 % sur toutes les pages (fiche produit déjà réduite) ---- */
+.section-pad{padding-top:calc(var(--sp)*var(--pt)*var(--pt-scale,.6))}
+.product.section-pad,.recs.section-pad,.product-reviews.section-pad{--pt-scale:1}
