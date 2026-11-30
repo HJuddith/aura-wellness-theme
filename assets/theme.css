@@ -718,3 +718,14 @@ input,textarea,.field-money{font-size:1rem}
 .carousel-nav__btn{width:2rem;height:2rem}
 .pg-pill{min-height:2rem}
 }
+
+/* ---- Sélecteurs (tri, langue…) : la flèche a sa propre place, le texte ne passe plus dessous ---- */
+.select-premium{padding-right:2.25rem}
+.select-premium select{flex:1 1 auto;width:100%;margin:0;padding:0;text-overflow:ellipsis}
+.select-premium>.icon{position:absolute;top:50%;right:.8rem;transform:translateY(-50%)}
+.select-premium:has(select:open) .icon{transform:translateY(-50%) rotate(180deg)}
+.select-premium--field{padding-right:2.5rem}
+.select-premium--field>.icon{right:.9rem}
+.header-localization .select-premium{padding-right:1.5rem}
+.header-localization .select-premium>.icon{right:.45rem;width:.75rem;height:.75rem}
+.pg__sort .select-premium{max-width:100%}
