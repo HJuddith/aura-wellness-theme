@@ -28,20 +28,11 @@
             "heading": "Care and ingredients",
             "content": "<p>Treatments use certified organic oils and herbs from our garden.</p>"
           }
-        },
-        "m1": {
-          "type": "details_modal",
-          "settings": {
-            "heading": "Full details",
-            "button_label": "Full details",
-            "content": "<p>Arrive early to enjoy a herbal infusion. Everything is provided.</p><p>Treatments use certified organic oils and herbs from our garden.</p><p>Cancellation is free up to 24 hours before your appointment.</p>"
-          }
         }
       },
       "block_order": [
         "d1",
-        "d2",
-        "m1"
+        "d2"
       ]
     },
     "complementary": {

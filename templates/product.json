@@ -28,20 +28,11 @@
             "heading": "Care and ingredients",
             "content": "<p>Your therapist will adapt pressure, products and pace to you.</p>"
           }
-        },
-        "m1": {
-          "type": "details_modal",
-          "settings": {
-            "heading": "Full details",
-            "button_label": "Full details",
-            "content": "<p>Arrive 10 minutes early so you can settle in. Robes and slippers are provided.</p><p>Your therapist will adapt pressure, products and pace to you.</p><p>Cancellation is free up to 24 hours before your appointment.</p>"
-          }
         }
       },
       "block_order": [
         "d1",
-        "d2",
-        "m1"
+        "d2"
       ]
     },
     "complementary": {

@@ -28,20 +28,11 @@
             "heading": "Care and ingredients",
             "content": "<p>Pressure, products and pace are adapted to you.</p>"
           }
-        },
-        "m1": {
-          "type": "details_modal",
-          "settings": {
-            "heading": "Full details",
-            "button_label": "Full details",
-            "content": "<p>Arrive 10 minutes early. Robes, slippers and a herbal tea are provided.</p><p>Pressure, products and pace are adapted to you.</p><p>Cancellation is free up to 24 hours before your appointment.</p>"
-          }
         }
       },
       "block_order": [
         "d1",
-        "d2",
-        "m1"
+        "d2"
       ]
     },
     "complementary": {
