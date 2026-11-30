@@ -448,4 +448,10 @@
     update();
     autoScroll(list);
   });
+
+  /* ---------- Fiche produit : "Retour" revient à la page précédente si elle vient de la boutique ---------- */
+  var backLink = document.querySelector('[data-back-link]');
+  if (backLink) backLink.addEventListener('click', function (e) {
+    try { if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin) { e.preventDefault(); history.back(); } } catch (err) { /* lien de repli */ }
+  });
 })();

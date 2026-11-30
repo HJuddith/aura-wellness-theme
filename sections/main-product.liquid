@@ -7,6 +7,12 @@
 {%- assign current = product.selected_or_first_available_variant -%}
 {%- assign product_form_id = 'product-form-' | append: section.id -%}
 <section class="product color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" data-product-section data-product-id="{{ product.id }}">
+  <div class="page-width product__back-wrap">
+    <a class="product__back" href="{{ collection.url | default: routes.all_products_collection_url }}" data-back-link>
+      {% render 'icon', name: 'arrow', size: 18 %}<span>{{ 'general.back' | t }}</span>
+    </a>
+  </div>
+
   <div class="page-width product__grid">
 
     <div class="product__media">
