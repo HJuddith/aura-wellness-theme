@@ -377,22 +377,66 @@
         "product": "aura-gift-card",
         "color_scheme": "scheme-4"
       }
+    },
+    "spa_story": {
+      "type": "spa-story",
+      "blocks": {
+        "m1": {
+          "type": "milestone",
+          "settings": {
+            "year": "2012",
+            "heading": "The first room",
+            "text": "One treatment room, two towels and a lot of heart."
+          }
+        },
+        "m2": {
+          "type": "milestone",
+          "settings": {
+            "year": "2016",
+            "heading": "Our signature ritual",
+            "text": "Born from a year of listening to every guest."
+          }
+        },
+        "m3": {
+          "type": "milestone",
+          "settings": {
+            "year": "2021",
+            "heading": "A bigger home",
+            "text": "Private suites, still lit by candles."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "A family sanctuary, born from one quiet morning",
+        "text": "<p>It began in 2012, in a small room above our grandmother’s tea house. Anaïs, our founder, had one simple idea: that caring for yourself should feel like being welcomed home.</p><p>She lit a candle, warmed the stones and listened. Guests came for an hour and stayed for the quiet, and the word travelled from one friend to the next.</p><p>Today the house is bigger, but the promise is the same: time that belongs only to you.</p>",
+        "image_position": "left",
+        "signature_name": "Anaïs Moreau",
+        "signature_role": "Founder",
+        "color_scheme": "scheme-3"
+      }
     }
   },
   "order": [
     "hero",
+    "trust",
     "treatments",
     "story",
+    "spa_story",
     "rituals",
+    "best_sellers",
     "packages",
-    "guest_stories",
     "practitioners",
     "hours",
     "gift_cards",
-    "faq",
-    "best_sellers",
     "market",
-    "trust",
+    "guest_stories",
+    "faq",
     "newsletter"
   ]
 }

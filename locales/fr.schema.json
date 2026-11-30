@@ -1068,6 +1068,47 @@
           "label": "Nombre d’avis"
         }
       }
+    },
+    "spa_story": {
+      "name": "Histoire du spa",
+      "settings": {
+        "eyebrow": {
+          "label": "Sur-titre"
+        },
+        "text": {
+          "label": "Texte de l’histoire"
+        },
+        "image": {
+          "label": "Photo",
+          "info": "Photo en portrait (4:5), idéalement 1200×1500."
+        },
+        "image_position": {
+          "label": "Position de la photo",
+          "options": {
+            "left": "Gauche",
+            "right": "Droite"
+          }
+        },
+        "signature_name": {
+          "label": "Nom de la signature"
+        },
+        "signature_role": {
+          "label": "Rôle de la signature"
+        }
+      },
+      "blocks": {
+        "milestone": {
+          "name": "Étape",
+          "settings": {
+            "year": {
+              "label": "Année"
+            },
+            "text": {
+              "label": "Texte"
+            }
+          }
+        }
+      }
     }
   },
   "settings_schema": {

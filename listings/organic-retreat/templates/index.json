@@ -406,12 +406,56 @@
         "heading": "Share a moment in nature",
         "color_scheme": "scheme-4"
       }
+    },
+    "spa_story": {
+      "type": "spa-story",
+      "blocks": {
+        "m1": {
+          "type": "milestone",
+          "settings": {
+            "year": "2011",
+            "heading": "The first beds",
+            "text": "Lavender, mint and lemon balm."
+          }
+        },
+        "m2": {
+          "type": "milestone",
+          "settings": {
+            "year": "2015",
+            "heading": "Certified organic",
+            "text": "Every ingredient traced, from seed to bottle."
+          }
+        },
+        "m3": {
+          "type": "milestone",
+          "settings": {
+            "year": "2020",
+            "heading": "Zero-waste house",
+            "text": "Refillable bottles and compostable linens."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "It all started with a garden and a grandmother’s recipes",
+        "text": "<p>Camille grew up between rows of lavender and mint, learning from her grandmother which leaf calms and which flower soothes.</p><p>When she opened the retreat she planted the first beds herself. Today the herbs in your oil were picked a few steps from your treatment room.</p><p>Nothing hurried, nothing wasted: care that follows the seasons.</p>",
+        "image_position": "left",
+        "signature_name": "Camille Roche",
+        "signature_role": "Founder",
+        "color_scheme": "scheme-3"
+      }
     }
   },
   "order": [
     "hero",
     "trust",
     "story",
+    "spa_story",
     "treatments",
     "rituals",
     "best_sellers",

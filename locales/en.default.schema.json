@@ -1068,6 +1068,47 @@
           "label": "Number of reviews"
         }
       }
+    },
+    "spa_story": {
+      "name": "Spa story",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "text": {
+          "label": "Story text"
+        },
+        "image": {
+          "label": "Photo",
+          "info": "Portrait photo (4:5), ideally 1200×1500."
+        },
+        "image_position": {
+          "label": "Photo position",
+          "options": {
+            "left": "Left",
+            "right": "Right"
+          }
+        },
+        "signature_name": {
+          "label": "Signature name"
+        },
+        "signature_role": {
+          "label": "Signature role"
+        }
+      },
+      "blocks": {
+        "milestone": {
+          "name": "Milestone",
+          "settings": {
+            "year": {
+              "label": "Year"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
     }
   },
   "settings_schema": {

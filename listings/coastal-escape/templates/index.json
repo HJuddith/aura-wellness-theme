@@ -406,6 +406,49 @@
         "heading": "Give a breath of sea air",
         "color_scheme": "scheme-4"
       }
+    },
+    "spa_story": {
+      "type": "spa-story",
+      "blocks": {
+        "m1": {
+          "type": "milestone",
+          "settings": {
+            "year": "2014",
+            "heading": "A house on the shore",
+            "text": "Three rooms facing the horizon."
+          }
+        },
+        "m2": {
+          "type": "milestone",
+          "settings": {
+            "year": "2018",
+            "heading": "Seawater rituals",
+            "text": "Drawn from our own bay, never from a bottle."
+          }
+        },
+        "m3": {
+          "type": "milestone",
+          "settings": {
+            "year": "2022",
+            "heading": "The sea-view lounge",
+            "text": "A place to stay a little longer."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "We grew up by the sea, and never left",
+        "text": "<p>As children we spent every summer on this shore, salt in our hair and the sound of waves as our only clock. The sea was where everything slowed down.</p><p>Years later we came back to build a place that gives that feeling to others: light, air, seawater and time.</p><p>Each ritual here is a small walk along the water, for those who cannot take it today.</p>",
+        "image_position": "right",
+        "signature_name": "Mathilde Laurent",
+        "signature_role": "Founder",
+        "color_scheme": "scheme-3"
+      }
     }
   },
   "order": [
@@ -414,6 +457,7 @@
     "treatments",
     "packages",
     "story",
+    "spa_story",
     "best_sellers",
     "rituals",
     "hours",
