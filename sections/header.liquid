@@ -173,6 +173,10 @@
         <div class="header-localization">{% render 'localization-form', id: 'header-loc', show_language: true, show_country: true %}</div>
       {%- endif -%}
 
+      {%- if section.settings.show_cta and section.settings.cta_label != blank -%}
+        <a class="btn btn--small header-cta" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{{ section.settings.cta_label }}</a>
+      {%- endif -%}
+
       {%- if section.settings.show_search -%}
         <button class="icon-btn" type="button" aria-expanded="false" aria-controls="search-overlay" data-search-open>
           {% render 'icon', name: 'search' %}<span class="visually-hidden">{{ 'header.search' | t }}</span>
@@ -386,6 +390,23 @@
       "id": "show_localization",
       "label": "t:sections.header.settings.show_localization.label",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "t:sections.header.settings.show_cta.label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:sections.header.settings.cta_label.label",
+      "default": "Book now"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:sections.header.settings.cta_link.label"
     },
     {
       "type": "header",

@@ -303,6 +303,15 @@
         "show_localization": {
           "label": "Sélecteur langue / pays dans l'en-tête"
         },
+        "show_cta": {
+          "label": "Afficher le bouton de réservation (ordinateur)"
+        },
+        "cta_label": {
+          "label": "Texte du bouton de réservation"
+        },
+        "cta_link": {
+          "label": "Lien du bouton de réservation"
+        },
         "header_announcement_bar": {
           "content": "Barre d'annonce"
         },
@@ -442,6 +451,35 @@
       "settings": {
         "sticky_atc": {
           "label": "Bouton d'ajout au panier collant (mobile)"
+        },
+        "fallback_description": {
+          "label": "Description par défaut",
+          "info": "Affichée quand un produit n’a pas de description."
+        }
+      },
+      "blocks": {
+        "all": {
+          "heading": {
+            "label": "Titre"
+          },
+          "content": {
+            "label": "Contenu"
+          },
+          "page": {
+            "label": "Contenu d’une page",
+            "info": "Optionnel : affiche le contenu d’une page (utile pour des détails communs : préparation, conditions)."
+          }
+        },
+        "details": {
+          "name": "Détails dépliables"
+        },
+        "details_modal": {
+          "name": "Détails en fenêtre",
+          "settings": {
+            "button_label": {
+              "label": "Texte du bouton"
+            }
+          }
         }
       }
     },

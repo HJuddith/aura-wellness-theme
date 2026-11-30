@@ -58,7 +58,11 @@
       ],
       "settings": {
         "heading": "Why the sea heals",
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-4",
+        "eyebrow": "Our philosophy",
+        "text": "<p>Salt, light and the sound of the waves: the sea has always known how to slow us down. We built every treatment around that simple idea.</p><p>Seawater, ocean minerals and long, rhythmic gestures, in rooms that open onto the horizon.</p><ul><li>Seawater and marine minerals in every ritual</li><li>Rooms with a view of the sea</li><li>Slow tempo, unhurried time</li></ul>",
+        "button_label": "Discover our treatments",
+        "button_link": "shopify://collections/all"
       }
     },
     "market": {
@@ -406,18 +410,18 @@
   },
   "order": [
     "hero",
+    "trust",
     "treatments",
     "packages",
     "story",
+    "best_sellers",
     "rituals",
     "hours",
-    "guest_stories",
     "practitioners",
     "gift_cards",
-    "faq",
-    "best_sellers",
     "market",
-    "trust",
+    "guest_stories",
+    "faq",
     "newsletter"
   ]
 }

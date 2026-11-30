@@ -6,14 +6,15 @@
 {%- endcomment -%}
 {%- assign loading = 'lazy' -%}
 {%- if eager %}{% assign loading = 'eager' %}{% endif -%}
+{%- assign card_sizes = sizes | default: '(min-width: 990px) 25vw, 50vw' -%}
 {%- assign main_alt = product.featured_media.alt | default: product.title -%}
 <article class="product-card" data-product-card data-available="{{ product.available }}" data-price="{{ product.price }}" data-type="{{ product.type | escape }}">
   <a href="{{ product.url }}" class="product-card__media" tabindex="-1" aria-hidden="true">
     {%- if product.featured_media -%}
-      {{ product.featured_media | image_url: width: 640 | image_tag: loading: loading, widths: '240,360,480,640', sizes: sizes | default: '(min-width: 990px) 25vw, 50vw', alt: main_alt, class: 'product-card__img' }}
+      {{ product.featured_media | image_url: width: 640 | image_tag: loading: loading, widths: '240,360,480,640', sizes: card_sizes, alt: main_alt, class: 'product-card__img' }}
       {%- assign second = product.media[1] -%}
       {%- if second and second.media_type == 'image' -%}
-        {{ second | image_url: width: 640 | image_tag: loading: 'lazy', widths: '240,360,480,640', sizes: sizes | default: '(min-width: 990px) 25vw, 50vw', alt: '', class: 'product-card__img product-card__img--alt' }}
+        {{ second | image_url: width: 640 | image_tag: loading: 'lazy', widths: '240,360,480,640', sizes: card_sizes, alt: '', class: 'product-card__img product-card__img--alt' }}
       {%- endif -%}
     {%- else -%}
       {%- assign ph_index = placeholder_index | default: product.id | default: 1 -%}

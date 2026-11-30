@@ -16,6 +16,7 @@
     "page": "Page {{ page }}",
     "page_of": "Page {{ current }} sur {{ pages }}",
     "tagged": "Étiquette « {{ tags }} »",
+    "back": "Retour",
     "back_to": "Retour à {{ title }}",
     "404_title": "Page introuvable",
     "404_text": "La page que vous cherchez n'existe pas.",

@@ -55,6 +55,11 @@
         "c3"
       ],
       "settings": {
+        "eyebrow": "Our philosophy",
+        "heading": "The Aura promise",
+        "text": "<p>Every visit begins with a conversation: how you feel, what you need, how much time you have. From there, your therapist shapes the treatment around you.</p><p>We work with natural, premium products, warm stone and unhurried hands, in a calm space designed for deep rest.</p><ul><li>Personalised treatments, never one size fits all</li><li>Natural, skin-loving ingredients</li><li>Therapists trained for over 500 hours</li></ul>",
+        "button_label": "Discover our treatments",
+        "button_link": "shopify://collections/all",
         "color_scheme": "scheme-4"
       }
     },
@@ -376,18 +381,18 @@
   },
   "order": [
     "hero",
+    "trust",
     "treatments",
     "story",
     "rituals",
+    "best_sellers",
     "packages",
-    "guest_stories",
     "practitioners",
     "hours",
     "gift_cards",
-    "faq",
-    "best_sellers",
     "market",
-    "trust",
+    "guest_stories",
+    "faq",
     "newsletter"
   ]
 }

@@ -13,7 +13,11 @@
   "sections": {
     "header": {
       "type": "header",
-      "settings": {}
+      "settings": {
+        "show_cta": true,
+        "cta_label": "Book now",
+        "cta_link": "shopify://collections/all"
+      }
     },
     "cart-drawer": {
       "type": "cart-drawer",

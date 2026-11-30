@@ -353,4 +353,71 @@
   if (th && hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { th.classList.toggle('is-solid', !en[0].isIntersecting); }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
   }
+  /* ---------- Menu : le lien actif suit la section visible (accueil) ---------- */
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var links = [].slice.call(document.querySelectorAll('.site-header .nav__link, .mobile-menu a'));
+    var path = function (a) { return a.pathname.replace(/^\/[a-z]{2}(-[a-z]{2})?(?=\/|$)/i, '').replace(/\/$/, '') || '/'; };
+    var KEY = { '/': 'home', '/collections/all': 'treatments', '/collections': 'rituals' };
+    var SEL = { home: '.banner', treatments: '.treatments', rituals: '.ritual', stories: '.guest-stories', location: '.location' };
+    var keyOf = function (a) {
+      if (a.hash && document.querySelector(a.hash)) return a.hash;
+      var p = path(a);
+      if (/\/pages\/reviews/.test(p)) return 'stories';
+      if (/\/pages\/contact/.test(p)) return 'location';
+      return KEY[p];
+    };
+    var map = links.map(function (a) { return { a: a, k: keyOf(a) }; }).filter(function (m) { return m.k; });
+    var home = map.filter(function (m) { return m.k === 'home' && path(m.a) === path(location) && !m.a.hash; })[0];
+    if (!home || path(location) !== '/') return;
+    var set = function (k) {
+      map.forEach(function (m) { if (m.k === k) m.a.setAttribute('aria-current', 'page'); else m.a.removeAttribute('aria-current'); });
+    };
+    var cur = 'home', io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting && x.target._spy !== cur) { var k = x.target._spy; if (map.some(function (m) { return m.k === k; })) { cur = k; set(k); } } });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    var seen = false;
+    Object.keys(SEL).forEach(function (k) { var el = document.querySelector('#MainContent ' + SEL[k]); if (el) { el._spy = k; io.observe(el); seen = true; } });
+    map.forEach(function (m) { if (m.k.charAt(0) === '#') { var el = document.querySelector(m.k); if (el) { el._spy = m.k; io.observe(el); } } });
+    if (seen) set('home');
+  })();
+
+  /* ---------- Fiche produit : fenêtre de détails (<dialog>) ---------- */
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest && e.target.closest('[data-open-dialog]');
+    if (o) { var d = document.getElementById(o.getAttribute('data-open-dialog')); if (d && d.showModal) d.showModal(); return; }
+    var x = e.target.closest && e.target.closest('[data-close-dialog]');
+    if (x) { var p = x.closest('dialog'); if (p) p.close(); return; }
+    if (e.target.matches && e.target.matches('dialog.product__dialog')) e.target.close();
+  });
+
+  /* ---------- Carrousel de produits : flèches + glisser à la souris ---------- */
+  [].forEach.call(document.querySelectorAll('[data-carousel]'), function (list) {
+    var head = list.parentNode.querySelector('[data-carousel-nav]');
+    var prev = head && head.querySelector('[data-carousel-prev]'), next = head && head.querySelector('[data-carousel-next]');
+    var step = function () { return Math.max(list.clientWidth * 0.8, 160); };
+    var update = function () {
+      var max = list.scrollWidth - list.clientWidth - 2;
+      if (head) head.hidden = max <= 0;
+      if (prev) prev.disabled = list.scrollLeft <= 2;
+      if (next) next.disabled = list.scrollLeft >= max;
+    };
+    if (prev) prev.addEventListener('click', function () { list.scrollBy({ left: -step() }); });
+    if (next) next.addEventListener('click', function () { list.scrollBy({ left: step() }); });
+    list.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    list.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { list.scrollBy({ left: step() }); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { list.scrollBy({ left: -step() }); e.preventDefault(); }
+    });
+    var down = false, moved = false, x0 = 0, s0 = 0;
+    list.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = list.scrollLeft; });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return; var dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 5) { moved = true; list.classList.add('is-dragging'); }
+      if (moved) list.scrollLeft = s0 - dx;
+    });
+    window.addEventListener('pointerup', function () { if (!down) return; down = false; if (moved) { list.classList.remove('is-dragging'); } });
+    update();
+  });
 })();

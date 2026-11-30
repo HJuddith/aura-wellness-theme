@@ -58,7 +58,11 @@
       ],
       "settings": {
         "heading": "Grown, not made",
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-3",
+        "eyebrow": "Our philosophy",
+        "text": "<p>Everything we use starts in the soil. Herbs, clays and oils grown with care, then blended by hand in small batches.</p><p>Nothing hurried, nothing wasted: simple, honest care that follows the rhythm of the seasons.</p><ul><li>Certified organic ingredients</li><li>Herbs picked in our own garden</li><li>Refillable, low-waste packaging</li></ul>",
+        "button_label": "Discover our treatments",
+        "button_link": "shopify://collections/all"
       }
     },
     "market": {
@@ -406,18 +410,18 @@
   },
   "order": [
     "hero",
+    "trust",
     "story",
     "treatments",
     "rituals",
+    "best_sellers",
     "packages",
     "practitioners",
-    "guest_stories",
     "gift_cards",
     "hours",
+    "guest_stories",
     "faq",
-    "best_sellers",
     "newsletter",
-    "trust",
     "market"
   ]
 }

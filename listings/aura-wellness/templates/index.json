@@ -58,7 +58,11 @@
       ],
       "settings": {
         "heading": "The Aura promise",
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-3",
+        "eyebrow": "Our philosophy",
+        "text": "<p>Every visit begins with a conversation: how you feel, what you need, how much time you have. From there, your therapist shapes the treatment around you.</p><p>Warm stone, 24-carat gold and unhurried hands, in a calm urban sanctuary designed for deep rest.</p><ul><li>Personalised treatments, never one size fits all</li><li>Precious, skin-loving formulas</li><li>Private suites, booked just for you</li></ul>",
+        "button_label": "Discover our treatments",
+        "button_link": "shopify://collections/all"
       }
     },
     "market": {
@@ -406,18 +410,18 @@
   },
   "order": [
     "hero",
+    "trust",
     "treatments",
     "story",
     "rituals",
+    "best_sellers",
     "packages",
-    "guest_stories",
     "practitioners",
     "hours",
     "gift_cards",
-    "faq",
-    "best_sellers",
     "market",
-    "trust",
+    "guest_stories",
+    "faq",
     "newsletter"
   ]
 }

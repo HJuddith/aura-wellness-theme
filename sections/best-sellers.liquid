@@ -19,8 +19,14 @@
     <div class="section-head">
       <h2 id="bs-{{ section.id }}">{{ section.settings.heading }}</h2>
       {%- if section.settings.show_view_all %}<a class="link-arrow" href="{{ coll.url }}">{{ 'sections.view_all' | t }}</a>{% endif -%}
+      {%- if section.settings.layout == 'carousel' -%}
+        <div class="carousel-nav" data-carousel-nav hidden>
+          <button type="button" class="carousel-nav__btn" data-carousel-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow', size: 18 %}</button>
+          <button type="button" class="carousel-nav__btn" data-carousel-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow', size: 18 %}</button>
+        </div>
+      {%- endif -%}
     </div>
-    <ul class="product-list product-list--{{ section.settings.layout }}" role="list"
+    <ul class="product-list product-list--{{ section.settings.layout }}"{% if section.settings.layout == 'carousel' %} data-carousel tabindex="0" aria-label="{{ section.settings.heading | escape }}"{% endif %} role="list"
         style="--cols:{{ section.settings.columns_desktop }};--cols-m:{{ section.settings.columns_mobile }}">
       {%- for product in coll.products limit: section.settings.products_to_show -%}
         <li>{% render 'product-card',

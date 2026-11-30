@@ -303,6 +303,15 @@
         "show_localization": {
           "label": "Language / country selector in header"
         },
+        "show_cta": {
+          "label": "Show booking button (desktop)"
+        },
+        "cta_label": {
+          "label": "Booking button label"
+        },
+        "cta_link": {
+          "label": "Booking button link"
+        },
         "header_announcement_bar": {
           "content": "Announcement bar"
         },
@@ -442,6 +451,35 @@
       "settings": {
         "sticky_atc": {
           "label": "Sticky add to cart button (mobile)"
+        },
+        "fallback_description": {
+          "label": "Default description",
+          "info": "Shown when a product has no description of its own."
+        }
+      },
+      "blocks": {
+        "all": {
+          "heading": {
+            "label": "Heading"
+          },
+          "content": {
+            "label": "Content"
+          },
+          "page": {
+            "label": "Page content",
+            "info": "Optional: show the content of a page (useful for shared details such as preparation or conditions)."
+          }
+        },
+        "details": {
+          "name": "Collapsible details"
+        },
+        "details_modal": {
+          "name": "Details pop-up",
+          "settings": {
+            "button_label": {
+              "label": "Button label"
+            }
+          }
         }
       }
     },

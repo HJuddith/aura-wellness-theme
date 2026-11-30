@@ -11,7 +11,38 @@
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": {}
+      "settings": {
+        "fallback_description": "<p>Salt, light and slow time.</p>"
+      },
+      "blocks": {
+        "d1": {
+          "type": "details",
+          "settings": {
+            "heading": "What to expect",
+            "content": "<p>Arrive early to enjoy the sea-view lounge. Towels and robes are provided.</p>"
+          }
+        },
+        "d2": {
+          "type": "details",
+          "settings": {
+            "heading": "Care and ingredients",
+            "content": "<p>Rituals use seawater and marine minerals, adapted to your skin.</p>"
+          }
+        },
+        "m1": {
+          "type": "details_modal",
+          "settings": {
+            "heading": "Full details",
+            "button_label": "Full details",
+            "content": "<p>Arrive early to enjoy the sea-view lounge. Towels and robes are provided.</p><p>Rituals use seawater and marine minerals, adapted to your skin.</p><p>Cancellation is free up to 24 hours before your appointment.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2",
+        "m1"
+      ]
     },
     "complementary": {
       "type": "product-recommendations",
