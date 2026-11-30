@@ -621,3 +621,10 @@ h2{font-size:calc(clamp(1.25rem,6vw,1.5rem)*var(--heading-scale))}
 .spa-story__media{max-width:none;margin:0}
 .spa-story__grid--right .spa-story__media{order:2}
 }
+
+/* ---- Rouge : anciens prix barrés et croix de fermeture (s'adapte aux fonds clairs et foncés) ---- */
+:root{--color-danger:#C62828}
+.price__compare,.price s,s.price__compare{color:var(--color-danger);text-decoration:line-through;text-decoration-color:currentColor;text-decoration-thickness:1.5px}
+.icon-btn[data-close-menu],.icon-btn[data-close-filters],.icon-btn[data-close-cart],.icon-btn[data-close-dialog],.icon-btn[data-search-close],.product__dialog-close{color:var(--color-danger)}
+.icon-btn[data-close-menu]:hover,.icon-btn[data-close-filters]:hover,.icon-btn[data-close-cart]:hover,.icon-btn[data-close-dialog]:hover,.icon-btn[data-search-close]:hover,.product__dialog-close:hover{background:color-mix(in srgb,var(--color-danger) 16%,transparent)}
+.lightbox__close{color:#FF8A80}

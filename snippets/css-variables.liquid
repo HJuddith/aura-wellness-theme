@@ -68,6 +68,8 @@
       --color-accent: {{ s.accent }};
       --color-button: {{ s.button }};
       --color-button-label: {{ s.button_label }};
+      {%- assign bri = s.background | color_brightness -%}
+      --color-danger: {% if bri > 200 %}#C62828{% elsif bri > 128 %}#8F1717{% else %}#FFB3AB{% endif %};
       background-color: var(--color-bg);
       color: var(--color-text);
     }
