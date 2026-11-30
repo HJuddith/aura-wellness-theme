@@ -777,3 +777,7 @@ input,textarea,.field-money{font-size:1rem}
 :root{--drawer-opacity:60%;--drawer-blur:14px}
 .mobile-menu,.pg__filters-panel{background:var(--color-bg);background:color-mix(in srgb,var(--color-bg) var(--drawer-opacity),transparent);-webkit-backdrop-filter:blur(var(--drawer-blur));backdrop-filter:blur(var(--drawer-blur))}
 .mobile-menu-backdrop,.pg__overlay{background:rgba(20,14,8,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* ---- Fiche produit : espaces entre sections réduits de 50 % ---- */
+.product.section-pad,.recs.section-pad,.product-reviews.section-pad{--sp:calc(var(--space-section-mobile)*.5)}
+@media(min-width:990px){.product.section-pad,.recs.section-pad,.product-reviews.section-pad{--sp:calc(var(--space-section)*.5)}}
