@@ -769,3 +769,6 @@ input,textarea,.field-money{font-size:1rem}
 .pg__filters-panel{background:var(--color-bg);background:color-mix(in srgb,var(--color-bg) 75%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .pg__overlay{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pg__filters-foot{background:transparent}
+
+/* ---- Recommandations produit : une section sans résultat ne laisse plus de vide ---- */
+.recs:not(:has(.page-width)){display:none}
