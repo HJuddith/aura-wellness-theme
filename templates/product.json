@@ -55,11 +55,19 @@
     "recs": {
       "type": "product-recommendations",
       "settings": {}
+    },
+    "product_reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "heading": "Customer reviews",
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
     "main",
     "complementary",
-    "recs"
+    "recs",
+    "product_reviews"
   ]
 }

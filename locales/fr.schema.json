@@ -1057,6 +1057,17 @@
           "label": "Titre des informations"
         }
       }
+    },
+    "product_reviews": {
+      "name": "Avis du produit",
+      "settings": {
+        "metaobject_type": {
+          "label": "Source des avis (type de métaobjet)"
+        },
+        "count": {
+          "label": "Nombre d’avis"
+        }
+      }
     }
   },
   "settings_schema": {

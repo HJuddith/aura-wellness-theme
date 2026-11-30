@@ -381,18 +381,18 @@
   },
   "order": [
     "hero",
-    "trust",
     "treatments",
     "story",
     "rituals",
-    "best_sellers",
     "packages",
+    "guest_stories",
     "practitioners",
     "hours",
     "gift_cards",
-    "market",
-    "guest_stories",
     "faq",
+    "best_sellers",
+    "market",
+    "trust",
     "newsletter"
   ]
 }

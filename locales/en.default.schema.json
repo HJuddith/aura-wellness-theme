@@ -1057,6 +1057,17 @@
           "label": "Information heading"
         }
       }
+    },
+    "product_reviews": {
+      "name": "Product reviews",
+      "settings": {
+        "metaobject_type": {
+          "label": "Reviews source (metaobject type)"
+        },
+        "count": {
+          "label": "Number of reviews"
+        }
+      }
     }
   },
   "settings_schema": {
