@@ -10,67 +10,67 @@
 {
   "current": {
     "default_scheme": "scheme-1",
-    "type_heading_font": "josefin_sans_n4",
-    "type_body_font": "karla_n4",
+    "type_heading_font": "cormorant_n6",
+    "type_body_font": "dm_sans_n4",
     "type_body_size": 17,
-    "type_heading_scale": 100,
-    "heading_uppercase": true,
-    "heading_letter_spacing": 8,
-    "page_width": 1440,
-    "gutter": 28,
-    "section_spacing": 80,
-    "radius": 4,
-    "button_radius": 4,
+    "type_heading_scale": 120,
+    "heading_uppercase": false,
+    "heading_letter_spacing": 2,
+    "page_width": 1320,
+    "gutter": 24,
+    "section_spacing": 112,
+    "radius": 0,
+    "button_radius": 0,
     "button_uppercase": true,
     "button_weight": "500",
-    "focus_color": "#0284C7",
+    "focus_color": "#3B82F6",
     "focus_width": 3,
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#D4EBFA",
-          "text": "#082640",
-          "muted": "#234660",
-          "border": "#A6D2EE",
-          "accent": "#0062A3",
-          "button": "#0062A3",
-          "button_label": "#FFFFFF",
+          "background": "#E6D5BC",
+          "text": "#2B1D14",
+          "muted": "#4E3A2B",
+          "border": "#CDB898",
+          "accent": "#523809",
+          "button": "#2B1D14",
+          "button_label": "#D4B06A",
           "background_gradient": ""
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#A4D4F0",
-          "text": "#06223A",
-          "muted": "#1C3F58",
-          "border": "#7CB9E0",
-          "accent": "#005391",
-          "button": "#005391",
-          "button_label": "#FFFFFF",
+          "background": "#241810",
+          "text": "#EADBC4",
+          "muted": "#CDB898",
+          "border": "#4A3426",
+          "accent": "#D4B06A",
+          "button": "#D4B06A",
+          "button_label": "#241810",
           "background_gradient": ""
         }
       },
       "scheme-3": {
         "settings": {
-          "background": "#EAF6FD",
-          "text": "#082640",
-          "muted": "#234660",
-          "border": "#BFDFF3",
-          "accent": "#0062A3",
-          "button": "#0062A3",
-          "button_label": "#FFFFFF",
+          "background": "#C9B092",
+          "text": "#1E140D",
+          "muted": "#33241A",
+          "border": "#AD9273",
+          "accent": "#36240A",
+          "button": "#1E140D",
+          "button_label": "#D4B06A",
           "background_gradient": ""
         }
       },
       "scheme-4": {
         "settings": {
-          "background": "#04569B",
-          "text": "#FFFFFF",
-          "muted": "#DCEEFB",
-          "border": "#2A82C4",
-          "accent": "#8BE3FF",
-          "button": "#FFFFFF",
-          "button_label": "#04569B",
+          "background": "#D8C3A5",
+          "text": "#2B1D14",
+          "muted": "#3F2E25",
+          "border": "#BFA684",
+          "accent": "#45300A",
+          "button": "#2B1D14",
+          "button_label": "#D4B06A",
           "background_gradient": ""
         }
       }
@@ -90,7 +90,8 @@
     "social_instagram": "https://instagram.com/aurawellness.spa",
     "social_facebook": "https://facebook.com/AuraWellnessSpa",
     "social_pinterest": "https://pinterest.com/AuraWellnessSpa",
-    "social_tiktok": "https://tiktok.com/@aurawellness.spa"
+    "social_tiktok": "https://tiktok.com/@aurawellness.spa",
+    "type_display_font": "cormorant_n5"
   },
   "presets": {
     "Aura Wellness": {
