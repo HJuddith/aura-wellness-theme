@@ -772,3 +772,8 @@ input,textarea,.field-money{font-size:1rem}
 
 /* ---- Recommandations produit : une section sans résultat ne laisse plus de vide ---- */
 .recs:not(:has(.page-width)){padding:0;margin:0;min-height:1px}
+
+/* ---- Tiroirs (menu mobile + filtres) : fond translucide + flou, réglable ici, valable pour tous les presets ---- */
+:root{--drawer-opacity:62%;--drawer-blur:14px}
+.mobile-menu,.pg__filters-panel{background:var(--color-bg);background:color-mix(in srgb,var(--color-bg) var(--drawer-opacity),transparent);-webkit-backdrop-filter:blur(var(--drawer-blur));backdrop-filter:blur(var(--drawer-blur))}
+.mobile-menu-backdrop,.pg__overlay{background:rgba(20,14,8,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
