@@ -759,3 +759,8 @@ input,textarea,.field-money{font-size:1rem}
 .predictive__item img{width:72px;height:72px}
 .predictive__title{font-size:.875rem}
 }
+
+/* ---- Petits écrans (≤ 480 px) : le sélecteur de langue quitte la barre et vit dans le tiroir du menu ---- */
+@media(max-width:480px){
+.site-header .header-localization{display:none}
+}
