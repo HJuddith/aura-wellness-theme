@@ -208,10 +208,35 @@
     }
   });
 
+  /* Défilement automatique lent d'une liste en carrousel (pause au survol / focus / toucher, désactivé si mouvement réduit) */
+  function autoScroll(list) {
+    if (!list || list._auto || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    list._auto = true;
+    var SPEED = 22, PAUSE_END = 1800, pos = list.scrollLeft, last = 0, paused = false, wait = 0, resumeT, raf;
+    var holdSnap = function (on) { list.style.scrollSnapType = on ? 'none' : ''; list.style.scrollBehavior = on ? 'auto' : ''; };
+    var step = function (t) {
+      raf = requestAnimationFrame(step);
+      var dt = last ? Math.min(t - last, 64) : 0; last = t;
+      if (paused || !list.offsetParent) return;
+      var max = list.scrollWidth - list.clientWidth;
+      if (max <= 2) return;
+      if (wait > 0) { wait -= dt; if (wait <= 0) { pos = 0; list.scrollLeft = 0; } return; }
+      pos += SPEED * dt / 1000;
+      if (pos >= max) { pos = max; list.scrollLeft = max; wait = PAUSE_END; return; }
+      list.scrollLeft = pos;
+    };
+    var pause = function () { paused = true; clearTimeout(resumeT); holdSnap(false); };
+    var resume = function (delay) { clearTimeout(resumeT); resumeT = setTimeout(function () { pos = list.scrollLeft; holdSnap(true); paused = false; }, delay); };
+    list.addEventListener('mouseenter', pause); list.addEventListener('mouseleave', function () { resume(400); });
+    list.addEventListener('focusin', pause); list.addEventListener('focusout', function () { resume(800); });
+    list.addEventListener('touchstart', pause, { passive: true }); list.addEventListener('touchend', function () { resume(3500); }, { passive: true });
+    list.addEventListener('wheel', function () { pause(); resume(3500); }, { passive: true });
+    holdSnap(true); raf = requestAnimationFrame(step);
+  }
   /* Recommandations produits (chargées à l'approche de l'écran) */
   $$('[data-recs]').forEach(function (el) {
     var go = function () {
-      fetch(el.dataset.url).then(function (r) { return r.text(); }).then(function (t) { var n = parse(t).querySelector('[data-recs]'); if (n && n.innerHTML.trim()) el.innerHTML = n.innerHTML; });
+      fetch(el.dataset.url).then(function (r) { return r.text(); }).then(function (t) { var n = parse(t).querySelector('[data-recs]'); if (n && n.innerHTML.trim()) { el.innerHTML = n.innerHTML; autoScroll(el.querySelector('.product-list--carousel')); } });
     };
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '300px' }); io.observe(el); } else go();
   });
