@@ -843,3 +843,6 @@ input,textarea,.field-money{font-size:1rem}
 .is-marquee:hover .trust-badges,.is-marquee:focus-within .trust-badges{animation-play-state:paused}
 @keyframes trust-marquee{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.is-marquee .trust-badges{animation:none}}
+
+/* ---- Mobile : espaces entre sections réduits de 40 % ---- */
+@media(max-width:749px){.section-pad{--sp:calc(var(--space-section-mobile)*.6)}}
