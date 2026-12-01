@@ -462,17 +462,18 @@
     function clear() { clones.forEach(function (c) { c.remove(); }); clones = []; wrap.classList.remove('is-marquee'); }
     function evaluate() {
       clear();
-      if (reduce) return;
       var items = [].slice.call(ul.children);
       if (items.length < 2) return;
       var mobile = matchMedia('(max-width: 749px)').matches;
       var wrapped = items.some(function (li) { return li.offsetTop !== items[0].offsetTop; });
       if (!mobile && !wrapped) return;
       items.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', ''); ul.appendChild(c); clones.push(c); });
-      ul.style.setProperty('--marquee-s', Math.max(items.length * 6, 20) + 's');
+      ul.style.setProperty('--marquee-s', Math.max(items.length * 8, 28) + 's');
       wrap.classList.add('is-marquee');
     }
     evaluate();
     window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(evaluate, 200); });
+    var pt; ul.addEventListener('touchstart', function () { wrap.classList.add('is-paused'); clearTimeout(pt); }, { passive: true });
+    ul.addEventListener('touchend', function () { clearTimeout(pt); pt = setTimeout(function () { wrap.classList.remove('is-paused'); }, 2500); }, { passive: true });
   });
 })();
