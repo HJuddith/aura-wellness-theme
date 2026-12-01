@@ -931,3 +931,6 @@ h3{font-size:1rem}
 /* Sélecteur de langue : anneau intérieur (box-shadow) à la place de la bordure, pour un trait net sans débordement sur les côtés */
 .header-localization .select-premium{border:0;background-clip:border-box;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-text) 38%,transparent);transition:box-shadow .2s var(--ease),background-color .2s var(--ease)}
 .header-localization .select-premium:hover,.header-localization .select-premium:focus-within{border:0;box-shadow:inset 0 0 0 1px var(--color-text)}
+/* Sélecteurs en pilule : tout ce qui est à l'intérieur est rogné par les angles arrondis (rien ne dépasse sur la bordure) */
+.select-premium{overflow:hidden;isolation:isolate}
+.select-premium select{border-radius:inherit;background-color:transparent!important}
