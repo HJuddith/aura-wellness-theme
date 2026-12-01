@@ -996,3 +996,13 @@ h3{font-size:1rem}
 .template-index #MainContent>.shopify-section:nth-child(n+4){content-visibility:auto;contain-intrinsic-size:auto 640px}
 /* ---- Bande de réassurance, mobile : même mise en page avant et après le script (pas de saut au chargement) ---- */
 @media(max-width:749px){.trust .trust-badges{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:0;margin:0;overflow:hidden}.trust .trust-badges>li{flex:none;white-space:nowrap;padding-right:2.5rem}}
+
+/* ---- Quantité : pas de flèches natives (doublon avec − et +) ; indicateur de chargement ---- */
+input.qty__input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input.qty__input[type=number]::-webkit-inner-spin-button,input.qty__input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;appearance:none;display:none;width:0;height:0;margin:0;opacity:0;background:none;-webkit-mask:none;mask:none}
+.qty{position:relative}
+.qty[aria-busy="true"] .qty__input{opacity:.35}
+.qty[aria-busy="true"] .qty__btn{pointer-events:none}
+.qty[aria-busy="true"]::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid color-mix(in srgb,var(--color-text) 22%,transparent);border-top-color:var(--color-text);border-radius:50%;animation:qty-spin .7s linear infinite;pointer-events:none}
+@keyframes qty-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.qty[aria-busy="true"]::after{animation:none}}

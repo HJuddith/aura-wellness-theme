@@ -130,19 +130,24 @@
   }
   function openCart(btn) { if (!drawer) return; cartOpener = btn; drawer.hidden = false; if (btn) btn.setAttribute('aria-expanded', 'true'); lockScroll(true); var f = $('button,a,input', $('#cart-drawer-inner')); if (f) f.focus(); }
   function closeCart() { if (!drawer || drawer.hidden) return; drawer.hidden = true; lockScroll(false); if (cartOpener) { cartOpener.setAttribute('aria-expanded', 'false'); cartOpener.focus(); } }
+  function lineQty(key) { return $$('.qty').filter(function (g) { var i = g.querySelector('.qty__input'); return i && i.dataset.key === key; }); }
   function changeLine(key, qty) {
+    var groups = lineQty(key), finished = false;
+    var done = function () { if (finished) return; finished = true; groups.forEach(function (g) { g.removeAttribute('aria-busy'); }); };
+    groups.forEach(function (g) { g.setAttribute('aria-busy', 'true'); });
+    setTimeout(done, 15000); /* filet de sécurité : l'indicateur ne reste jamais bloqué */
     return fetchJSON(C.routes.cartChange, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ id: key, quantity: qty }) })
-      .then(function () { if ($('[data-cart-page]')) { location.reload(); return; } return refreshCart(); }).catch(function (e) { live(e.description || S.error); });
+      .then(function () { if ($('[data-cart-page]')) { location.reload(); return; } return refreshCart(); }).catch(function (e) { live((e && e.description) || S.error); }).then(done, done);
   }
   document.addEventListener('click', function (e) {
     var l = e.target.closest('[data-cart-link]');
     if (l && C.cartType === 'drawer' && drawer && !$('[data-cart-page]')) { e.preventDefault(); openCart(l); return; }
     if (e.target.closest('[data-close-cart]')) { closeCart(); return; }
     var q = e.target.closest('[data-qty]');
-    if (q) { var inp = $('.qty__input', q.parentNode), n = Math.max(0, (parseInt(inp.value, 10) || 0) + parseInt(q.dataset.qty, 10)); changeLine(q.dataset.key, n); return; }
+    if (q) { if (q.closest('.qty[aria-busy="true"]')) return; var inp = $('.qty__input', q.parentNode), n = Math.max(0, (parseInt(inp.value, 10) || 0) + parseInt(q.dataset.qty, 10)); changeLine(q.dataset.key, n); return; }
     var r = e.target.closest('[data-remove]'); if (r) changeLine(r.dataset.remove, 0);
   });
-  document.addEventListener('change', function (e) { var i = e.target; if (i.matches && i.matches('.qty__input[data-key]')) changeLine(i.dataset.key, Math.max(0, parseInt(i.value, 10) || 0)); });
+  document.addEventListener('change', function (e) { var i = e.target; if (i.matches && i.matches('.qty__input[data-key]') && !i.closest('.qty[aria-busy="true"]')) changeLine(i.dataset.key, Math.max(0, parseInt(i.value, 10) || 0)); });
   /* Piège de focus dans le drawer */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab' || !drawer || drawer.hidden) return;
