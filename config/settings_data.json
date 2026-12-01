@@ -283,10 +283,10 @@
         },
         "scheme-3": {
           "settings": {
-            "background": "#E7F1F9",
+            "background": "#FFFFFF",
             "text": "#074575",
-            "muted": "#33607F",
-            "border": "#B9D3E7",
+            "muted": "#35607F",
+            "border": "#D5E5F1",
             "accent": "#2970A3",
             "button": "#074575",
             "button_label": "#FFFFFF",
