@@ -934,3 +934,5 @@ h3{font-size:1rem}
 /* Sélecteurs en pilule : tout ce qui est à l'intérieur est rogné par les angles arrondis (rien ne dépasse sur la bordure) */
 .select-premium{overflow:hidden;isolation:isolate}
 .select-premium select{border-radius:0;background-color:transparent!important}
+/* Sélecteurs : marge de sécurité autour du texte (polices en gras simulé, comme Nunito Sans du preset vert, dépassent de leur boîte) */
+.select-premium:not(.select-premium--field) select{box-sizing:content-box;padding-inline:4px;margin-inline:-4px;overflow:visible;text-overflow:clip}
