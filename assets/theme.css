@@ -1044,3 +1044,5 @@ input.qty__input[type=number]::-webkit-inner-spin-button,input.qty__input[type=n
 @media(max-width:749px){.site-header .site-header__inner{gap:clamp(1.25rem,calc(1.25rem + (100vw - 320px) * .1),1.75rem)}.site-header .site-logo{min-width:0;overflow:hidden;text-overflow:ellipsis}}
 /* ---- Ordinateur : menu centré entre le logo et les boutons de droite ---- */
 @media(min-width:990px){.site-header .nav{justify-content:center;padding-left:0}}
+/* ---- Ordinateur : boutons de droite plus compacts pour que le menu soit centré sur la page ---- */
+@media(min-width:990px){.site-header__inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}.site-header .main-nav{flex:none;justify-self:center}.site-header .header-actions{justify-self:end;gap:.125rem}.site-header .header-actions .icon-btn,.site-header .header-actions .header-account,.site-header .header-actions shopify-account{min-width:2.25rem;min-height:2.25rem;width:2.25rem;height:2.25rem}.site-header .header-cta{margin-right:.375rem}.site-header .header-localization .select-premium{width:5.75rem}}
