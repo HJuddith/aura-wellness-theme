@@ -1040,3 +1040,7 @@ input.qty__input[type=number]::-webkit-inner-spin-button,input.qty__input[type=n
 @media(max-width:400px){.site-header .header-actions{gap:.375rem}}
 /* ---- Icônes de droite de la barre mobile : l'écart grandit progressivement avec la largeur (0 à 320 px, 8 px dès ~373 px) ---- */
 @media(max-width:749px){.site-header .header-actions{gap:clamp(0px,calc((100vw - 320px) * .15),.5rem);margin-right:clamp(-.375rem,calc(-.375rem + (100vw - 320px) * .15),0px)}.site-header .header-actions .icon-btn,.site-header .header-actions .header-account,.site-header .header-actions shopify-account{min-width:clamp(2rem,calc(2rem + (100vw - 320px) * .1),2.25rem)}}
+/* ---- Barre mobile : espace garanti entre le logo (gauche) et les icônes (droite), qui grandit avec la largeur ---- */
+@media(max-width:749px){.site-header .site-header__inner{gap:clamp(1.25rem,calc(1.25rem + (100vw - 320px) * .1),1.75rem)}.site-header .site-logo{min-width:0;overflow:hidden;text-overflow:ellipsis}}
+/* ---- Ordinateur : menu centré entre le logo et les boutons de droite ---- */
+@media(min-width:990px){.site-header .nav{justify-content:center;padding-left:0}}
