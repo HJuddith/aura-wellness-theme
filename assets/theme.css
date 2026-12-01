@@ -936,3 +936,12 @@ h3{font-size:1rem}
 .select-premium select{border-radius:0;background-color:transparent!important}
 /* Sélecteurs : marge de sécurité autour du texte (polices en gras simulé, comme Nunito Sans du preset vert, dépassent de leur boîte) */
 .select-premium:not(.select-premium--field) select{box-sizing:content-box;padding-inline:4px;margin-inline:-4px;overflow:visible;text-overflow:clip}
+
+/* ---- Sélecteurs en pilule : plus de contour qui déborde. Focus / clic / ouverture = changement de fond, rien ne sort de l'ovale ---- */
+.select-premium,.select-premium:focus,.select-premium:focus-within,.select-premium:active,.select-premium:has(select:focus-visible){outline:none!important}
+.select-premium select,.select-premium select:focus,.select-premium select:focus-visible,.select-premium select:active{outline:none!important;box-shadow:none!important}
+.header-localization .select-premium{border:0;box-shadow:none;background:color-mix(in srgb,var(--color-text) 8%,transparent);transition:background-color .2s var(--ease),box-shadow .2s var(--ease)}
+.header-localization .select-premium:hover,.header-localization .select-premium:focus-within,.header-localization .select-premium:active,.header-localization .select-premium:has(select:open){border:0;background:color-mix(in srgb,var(--color-text) 16%,transparent);box-shadow:none}
+.header-localization .select-premium:has(select:focus-visible){box-shadow:inset 0 0 0 2px var(--color-accent)}
+.select-premium:not(.header-localization .select-premium):focus-within,.select-premium:not(.header-localization .select-premium):active{background:color-mix(in srgb,var(--color-text) 12%,var(--color-bg))}
+.select-premium:not(.header-localization .select-premium):has(select:focus-visible){box-shadow:inset 0 0 0 2px var(--color-accent)}
