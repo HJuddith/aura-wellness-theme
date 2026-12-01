@@ -906,3 +906,17 @@ h3{font-size:1rem}
 #shopify-pc__banner__btn-decline,#shopify-pc__banner__btn-manage-prefs,#shopify-pc__prefs button[id*="decline"],#shopify-pc__prefs button[id*="reject"]{background:transparent!important;color:var(--color-text)!important;border:1px solid var(--color-text)!important}
 #shopify-pc__banner button:hover,#shopify-pc__prefs button:hover{transform:translateY(-1px);filter:brightness(1.06)}
 #shopify-pc__banner button:focus-visible,#shopify-pc__prefs button:focus-visible{outline:2px solid var(--color-accent)!important;outline-offset:3px}
+
+/* ---- Tablette / petit portable (990 – 1199 px) : l'en-tête tient sur une ligne, le titre n'est plus tronqué ---- */
+@media(min-width:990px) and (max-width:1199px){
+.site-header__inner{gap:.75rem}
+.site-header .site-logo{flex:none;min-width:max-content}
+.site-header .site-logo__text{white-space:nowrap;overflow:visible;text-overflow:clip}
+.main-nav{min-width:0}
+.nav{gap:.875rem}
+.nav__link{font-size:.875rem;gap:.25rem}
+.header-actions .icon-btn,.header-actions .header-account,.header-actions shopify-account{min-width:2.25rem}
+.header-cta.cta-book{margin-right:.25rem;padding:.3rem .65rem}
+.header-cta.cta-book span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.header-localization .select-premium{font-size:.75rem;padding-left:.7rem}
+}
