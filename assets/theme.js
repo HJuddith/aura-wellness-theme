@@ -479,11 +479,18 @@
   });
 
   /* ---------- Sélecteurs en pilule : un clic sur la flèche ou les marges ouvre la liste ---------- */
+  var pickWasOpen = false;
+  document.addEventListener('pointerdown', function (e) {
+    var pill = e.target.closest && e.target.closest('.select-premium');
+    var sel = pill && pill.querySelector('select');
+    try { pickWasOpen = !!(sel && sel.matches(':open')); } catch (err) { pickWasOpen = false; }
+  }, true);
   document.addEventListener('click', function (e) {
     var pill = e.target.closest && e.target.closest('.select-premium');
     if (!pill || e.target.closest('select, option')) return;
     var sel = pill.querySelector('select'); if (!sel || sel.disabled) return;
     sel.focus();
-    try { if (sel.showPicker) sel.showPicker(); } catch (err) { /* déjà ouvert ou non pris en charge */ }
+    if (pickWasOpen) return; /* la liste était ouverte : ce clic la ferme */
+    try { if (sel.showPicker) sel.showPicker(); } catch (err) { /* non pris en charge */ }
   });
 })();
