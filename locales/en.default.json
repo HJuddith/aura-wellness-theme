@@ -113,6 +113,8 @@
     "filters": "Filters",
     "apply": "Apply",
     "clear_all": "Clear all",
+    "sort_alpha": "Alphabetical",
+    "sort_alpha_reverse": "Alphabetical, reversed",
     "sort_by": "Sort by",
     "empty": "No products match your selection.",
     "remove_filter": "Remove filter",

@@ -63,7 +63,17 @@
             <select id="sort-{{ section.id }}" name="sort_by" form="pg-form" data-autosubmit>
               {%- for option in collection.sort_options -%}
                 {%- if allowed contains option.value -%}
-                  <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+                  {%- liquid
+                    case option.value
+                      when 'title-ascending'
+                        assign sort_label = 'collection.sort_alpha' | t
+                      when 'title-descending'
+                        assign sort_label = 'collection.sort_alpha_reverse' | t
+                      else
+                        assign sort_label = option.name
+                    endcase
+                  -%}
+                  <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ sort_label }}</option>
                 {%- endif -%}
               {%- endfor -%}
             </select>
