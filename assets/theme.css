@@ -956,3 +956,11 @@ h3{font-size:1rem}
 .treatment-card__body,.product-card__media,.scroll-card,.review,.pkg,.ritual__step{transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
 @media(hover:hover){.treatment-card:hover .treatment-card__body,.product-card:hover .product-card__media,.scroll-card:hover,.review:hover{box-shadow:var(--glow,var(--shadow-2))}}
 .cta-book{background-image:var(--btn-gloss,none),linear-gradient(135deg,var(--color-accent) 0%,color-mix(in srgb,var(--color-accent) 72%,#000) 100%)}
+
+/* ---- Changement de langue : la barre ne bouge plus (nav ancrée à gauche, sélecteur de langue à largeur fixe) ---- */
+@media(min-width:990px){
+.site-header .main-nav{flex:1 1 auto;margin-inline:0}
+.site-header .nav{justify-content:flex-start;padding-left:2.5rem}
+}
+.header-localization .select-premium{width:6.75rem;min-width:0;max-width:none;justify-content:center}
+@media(min-width:990px) and (max-width:1199px){.site-header .nav{padding-left:1.25rem}.header-localization .select-premium{width:6.25rem}}
