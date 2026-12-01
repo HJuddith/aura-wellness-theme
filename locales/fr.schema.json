@@ -99,7 +99,16 @@
       }
     },
     "cart_drawer": {
-      "name": "Tiroir panier"
+      "name": "Tiroir panier",
+      "settings": {
+        "show_note": {
+          "label": "Afficher le champ de note de commande"
+        },
+        "show_view_cart": {
+          "label": "Afficher le lien « Voir le panier »",
+          "info": "Désactivé par défaut : le tiroir contient déjà la note et le bouton de paiement, la page panier complète ferait doublon."
+        }
+      }
     },
     "custom_liquid": {
       "name": "Liquid personnalisé",

@@ -148,6 +148,13 @@
     var r = e.target.closest('[data-remove]'); if (r) changeLine(r.dataset.remove, 0);
   });
   document.addEventListener('change', function (e) { var i = e.target; if (i.matches && i.matches('.qty__input[data-key]') && !i.closest('.qty[aria-busy="true"]')) changeLine(i.dataset.key, Math.max(0, parseInt(i.value, 10) || 0)); });
+  /* Note de commande du tiroir : enregistrée dans le panier à la saisie */
+  var noteT;
+  document.addEventListener('input', function (e) {
+    if (!e.target.matches || !e.target.matches('[data-cart-note]')) return;
+    var v = e.target.value; clearTimeout(noteT);
+    noteT = setTimeout(function () { fetchJSON((C.routes.cart || '/cart') + '/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ note: v }) }).catch(function () { /* la note sera quand même envoyée avec le formulaire */ }); }, 500);
+  });
   /* Piège de focus dans le drawer */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab' || !drawer || drawer.hidden) return;
