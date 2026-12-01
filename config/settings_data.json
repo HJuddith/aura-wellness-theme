@@ -260,47 +260,47 @@
         "scheme-1": {
           "settings": {
             "background": "#FFFFFF",
-            "text": "#06324F",
-            "muted": "#3A6280",
-            "border": "#D3E7F3",
-            "accent": "#0E76A8",
-            "button": "#074575",
+            "text": "#06305A",
+            "muted": "#385F86",
+            "border": "#CFE3F7",
+            "accent": "#0A6CC4",
+            "button": "#0A57A6",
             "button_label": "#FFFFFF",
             "background_gradient": ""
           }
         },
         "scheme-2": {
           "settings": {
-            "background": "#074575",
+            "background": "#0A57A6",
             "text": "#FFFFFF",
-            "muted": "#CFE5F4",
-            "border": "#2A74A8",
-            "accent": "#7ADBEE",
-            "button": "#E9F6FC",
-            "button_label": "#074575",
+            "muted": "#D6E8FA",
+            "border": "#2F78C2",
+            "accent": "#7BE3FF",
+            "button": "#EAF6FF",
+            "button_label": "#0A57A6",
             "background_gradient": ""
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#2970A3",
+            "background": "#1470C8",
             "text": "#FFFFFF",
-            "muted": "#E6F1FA",
-            "border": "#5C93BE",
-            "accent": "#DDF4FB",
+            "muted": "#F0F7FF",
+            "border": "#4D90DA",
+            "accent": "#E8F9FF",
             "button": "#FFFFFF",
-            "button_label": "#074575",
+            "button_label": "#0A57A6",
             "background_gradient": ""
           }
         },
         "scheme-4": {
           "settings": {
             "background": "#F4E8CF",
-            "text": "#06324F",
-            "muted": "#3F5F73",
+            "text": "#06305A",
+            "muted": "#3F5F7F",
             "border": "#E3D1A8",
-            "accent": "#0B6FA4",
-            "button": "#074575",
+            "accent": "#0A63B5",
+            "button": "#0A57A6",
             "button_label": "#FFFFFF",
             "background_gradient": ""
           }
