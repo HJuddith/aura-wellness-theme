@@ -880,3 +880,13 @@ h3{font-size:1rem}
 .select-premium select::picker(select){transition-duration:.1s}
 .is-navigating .pg__results{opacity:.45;pointer-events:none;transition:opacity .15s}
 .is-navigating .pg__sort{cursor:progress}
+
+/* ---- Bouton « Book now » de la navigation : pilule en dégradé, icône calendrier, reflet doux ---- */
+.cta-book{position:relative;gap:.5rem;border:1px solid color-mix(in srgb,var(--color-accent) 60%,#000);border-radius:999px;background:var(--color-accent);background:linear-gradient(135deg,var(--color-accent) 0%,color-mix(in srgb,var(--color-accent) 72%,#000) 100%);color:var(--color-bg);font-weight:700;letter-spacing:.08em;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--color-accent) 80%,#000),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .2s var(--ease),box-shadow .2s var(--ease),filter .2s var(--ease)}
+.cta-book::before{display:none}
+.cta-book .icon{flex:none;opacity:.95}
+@media(hover:hover){.cta-book:not([disabled]):hover{color:var(--color-bg);border-color:color-mix(in srgb,var(--color-accent) 60%,#000);transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--color-accent) 85%,#000),inset 0 1px 0 rgba(255,255,255,.35)}}
+.cta-book:active{transform:translateY(0);filter:brightness(.96)}
+.cta-book:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+@media(min-width:990px){.header-cta.cta-book{padding:.3rem 1rem .3rem .85rem;min-height:2.125rem;font-size:.75rem}}
+.mobile-menu__cta.cta-book{min-height:2.5rem;padding:.5rem 1.25rem;font-size:.8125rem}

@@ -174,7 +174,7 @@
       {%- endif -%}
 
       {%- if section.settings.show_cta and section.settings.cta_label != blank -%}
-        <a class="btn btn--small header-cta" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{{ section.settings.cta_label }}</a>
+        <a class="btn btn--small header-cta cta-book" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{% render 'icon', name: 'calendar', size: 16 %}<span>{{ section.settings.cta_label }}</span></a>
       {%- endif -%}
 
       {%- if section.settings.show_search -%}
@@ -251,7 +251,7 @@
     {%- comment -%} Langue/pays (masqués dans le header < 990px). Le compte reste dans le header à toutes les largeurs. {%- endcomment -%}
     <div class="mobile-menu__footer">
       {%- if section.settings.show_cta and section.settings.cta_label != blank -%}
-        <a class="btn btn--block mobile-menu__cta" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{{ section.settings.cta_label }}</a>
+        <a class="btn btn--block mobile-menu__cta cta-book" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{% render 'icon', name: 'calendar', size: 16 %}<span>{{ section.settings.cta_label }}</span></a>
       {%- endif -%}
       {%- if section.settings.show_localization -%}
         {%- render 'localization-form', id: 'mobile-loc', show_language: true, show_country: true -%}
