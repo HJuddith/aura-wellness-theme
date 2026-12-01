@@ -74,7 +74,7 @@
               </div>
             </div>
           </div>
-          <div class="field"><label for="{{ fid }}-title">{{ 'reviews.form_title' | t }}</label><input id="{{ fid }}-title" type="text" name="contact[Title]" maxlength="120"></div>
+          <div class="field"><label for="{{ fid }}-review-title">{{ 'reviews.form_title' | t }}</label><input id="{{ fid }}-review-title" type="text" name="contact[Title]" maxlength="120"></div>
           <div class="field"><label for="{{ fid }}-body">{{ 'reviews.form_review' | t }} <span aria-hidden="true">*</span></label><textarea id="{{ fid }}-body" name="contact[body]" rows="5" required aria-required="true">{{ form.body }}</textarea></div>
           <p class="muted review-form__note">{{ 'reviews.photos_email' | t }}</p>
           <p class="review-form__actions"><button class="btn" type="submit">{% render 'icon', name: 'pencil', size: 18 %}{{ 'reviews.send_review' | t }}</button></p>
