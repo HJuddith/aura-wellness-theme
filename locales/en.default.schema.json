@@ -107,6 +107,10 @@
         "show_view_cart": {
           "label": "Show the \"View cart\" link",
           "info": "Off by default: the drawer already has the note and the checkout button, so the full cart page is a duplicate step."
+        },
+        "show_free_shipping": {
+          "label": "Show the free shipping bar",
+          "info": "Needs a free shipping threshold above 0 in Theme settings > Trust & shipping. Turn it off for a spa that does not ship anything."
         }
       }
     },
@@ -432,7 +436,13 @@
       "name": "Blog"
     },
     "main_cart": {
-      "name": "Cart"
+      "name": "Cart",
+      "settings": {
+        "show_free_shipping": {
+          "label": "Show the free shipping bar",
+          "info": "Needs a free shipping threshold above 0 in Theme settings > Trust & shipping. Turn it off for a spa that does not ship anything."
+        }
+      }
     },
     "main_list_collections": {
       "name": "Collections list",

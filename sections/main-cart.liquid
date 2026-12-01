@@ -11,7 +11,7 @@
     {%- else -%}
       <form action="{{ routes.cart_url }}" method="post" class="cart-page__grid">
         <div>
-          {% render 'free-shipping-bar' %}
+          {%- if section.settings.show_free_shipping %}{% render 'free-shipping-bar' %}{% endif %}
           {% render 'cart-lines' %}
           <label for="cart-note">{{ 'cart.note' | t }}</label>
           <textarea id="cart-note" name="note" rows="3">{{ cart.note }}</textarea>
@@ -35,6 +35,13 @@
       "id": "color_scheme",
       "label": "t:sections.all.color_scheme.label",
       "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_free_shipping",
+      "label": "t:sections.main_cart.settings.show_free_shipping.label",
+      "info": "t:sections.main_cart.settings.show_free_shipping.info",
+      "default": true
     },
     {
       "type": "checkbox",

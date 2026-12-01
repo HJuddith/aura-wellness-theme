@@ -15,7 +15,7 @@
         assign amount = settings.free_shipping_threshold | times: 100 | money_without_trailing_zeros
         assign title = 'trust.free_shipping_over' | t: amount: amount
       else
-        assign title = 'trust.free_shipping' | t
+        assign hide_badge = true
       endif
     when 'returns'
       assign ic = 'return'
@@ -46,6 +46,7 @@
     assign title = text
   endif
 -%}
+{%- unless hide_badge -%}
 <li class="trust-item">
   <span class="trust-item__icon">{% render 'icon', name: ic, size: 28 %}</span>
   <span class="trust-item__text">{{ title }}</span>
@@ -55,3 +56,4 @@
     </span>
   {%- endif -%}
 </li>
+{%- endunless -%}

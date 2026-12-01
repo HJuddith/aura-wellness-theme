@@ -20,7 +20,7 @@
       </div>
     {%- else -%}
       <div class="cart-drawer__body" aria-live="polite">
-        {% render 'free-shipping-bar' %}
+        {%- if section.settings.show_free_shipping %}{% render 'free-shipping-bar' %}{% endif %}
         {% render 'cart-lines' %}
       </div>
       <form class="cart-drawer__foot" action="{{ routes.cart_url }}" method="post">
@@ -48,6 +48,13 @@
       "id": "color_scheme",
       "label": "t:sections.all.color_scheme.label",
       "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_free_shipping",
+      "label": "t:sections.cart_drawer.settings.show_free_shipping.label",
+      "info": "t:sections.cart_drawer.settings.show_free_shipping.info",
+      "default": true
     },
     {
       "type": "checkbox",

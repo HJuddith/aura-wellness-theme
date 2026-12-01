@@ -107,6 +107,10 @@
         "show_view_cart": {
           "label": "Afficher le lien « Voir le panier »",
           "info": "Désactivé par défaut : le tiroir contient déjà la note et le bouton de paiement, la page panier complète ferait doublon."
+        },
+        "show_free_shipping": {
+          "label": "Afficher la barre de livraison offerte",
+          "info": "Demande un seuil de livraison offerte supérieur à 0 dans Paramètres du thème > Confiance et livraison. À désactiver pour un spa qui ne livre rien."
         }
       }
     },
@@ -432,7 +436,13 @@
       "name": "Blog"
     },
     "main_cart": {
-      "name": "Panier"
+      "name": "Panier",
+      "settings": {
+        "show_free_shipping": {
+          "label": "Afficher la barre de livraison offerte",
+          "info": "Demande un seuil de livraison offerte supérieur à 0 dans Paramètres du thème > Confiance et livraison. À désactiver pour un spa qui ne livre rien."
+        }
+      }
     },
     "main_list_collections": {
       "name": "Liste des collections",
