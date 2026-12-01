@@ -445,8 +445,8 @@ html{scroll-padding-top:calc(var(--header-h) + 1rem);scroll-behavior:smooth}
 /* ==== D4 — Système d'animations : reveal au scroll + survols signature ==== */
 /* Apparition au scroll (theme.js ajoute .is-revealed). Sans JS ou en cas d'échec : visible après 3 s (filet de sécurité). */
 .js [data-reveal]{transition:opacity var(--transition-slow) var(--ease),transform var(--transition-slow) var(--ease);transition-delay:calc(var(--i,0)*90ms)}
-.js [data-reveal]:not(.is-revealed){opacity:0;transform:translateY(24px);animation:reveal-failsafe 0s 3s forwards}
-@keyframes reveal-failsafe{to{opacity:1;transform:none}}
+.js [data-reveal]:not(.is-revealed){opacity:0;transform:translateY(24px);animation:reveal-failsafe .2s 3s forwards}
+@keyframes reveal-failsafe{to{opacity:1}}
 .reduce-motion [data-reveal]{opacity:1!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1!important;transform:none!important}}
 /* Cartes produit et praticiens : zoom léger de l'image */
@@ -991,3 +991,8 @@ h3{font-size:1rem}
 .select-premium:not(.select-premium--field){padding-right:2.25rem}
 .select-premium select[data-clipped]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)}
 @media(max-width:749px){.pg__actions{flex-direction:column;align-items:stretch;gap:.5rem}.pg__actions>.pg-pill,.pg__actions>.pg__sort{flex:none;width:100%;max-width:100%;justify-content:flex-start}.pg__actions>.pg__open{justify-content:center}.pg__sort.select-premium{flex:none}.pg__sort select{flex:1 1 auto}}
+
+/* ---- Performance : les sections de l'accueil hors écran ne sont rendues qu'à l'approche (la taille mesurée est mémorisée, pas de saut) ---- */
+.template-index #MainContent>.shopify-section:nth-child(n+4){content-visibility:auto;contain-intrinsic-size:auto 640px}
+/* ---- Bande de réassurance, mobile : même mise en page avant et après le script (pas de saut au chargement) ---- */
+@media(max-width:749px){.trust .trust-badges{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:0;margin:0;overflow:hidden}.trust .trust-badges>li{flex:none;white-space:nowrap;padding-right:2.5rem}}

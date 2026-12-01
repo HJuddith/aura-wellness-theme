@@ -27,7 +27,7 @@
     {%- unless page_title contains shop.name %} – {{ shop.name }}{% endunless -%}
   </title>
   {%- assign meta_desc = page_description -%}
-  {%- if meta_desc == blank and request.page_type == 'index' %}{% assign meta_desc = shop.description %}{% endif -%}
+  {%- if meta_desc == blank and request.page_type == 'index' -%}{%- if shop.description != blank -%}{% assign meta_desc = shop.description %}{%- else -%}{% assign meta_desc = 'general.meta_description' | t: shop: shop.name %}{%- endif -%}{%- endif -%}
   {%- if meta_desc != blank %}<meta name="description" content="{{ meta_desc | escape }}">{% endif -%}
   {% render 'meta-tags' %}
 

@@ -21,7 +21,8 @@
     "404_title": "Page introuvable",
     "404_text": "La page que vous cherchez n'existe pas.",
     "home": "Retour à l'accueil",
-    "new_window": "s'ouvre dans une nouvelle fenêtre"
+    "new_window": "s'ouvre dans une nouvelle fenêtre",
+    "meta_description": "{{ shop }} : soins, rituels et cartes cadeaux. Réservez votre moment de calme en ligne."
   },
   "navigation": {
     "treatments": "Soins",
