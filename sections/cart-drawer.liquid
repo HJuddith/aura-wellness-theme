@@ -7,7 +7,10 @@
   <div class="cart-drawer__panel color-{{ section.settings.color_scheme }}" id="cart-drawer-inner">
     <div class="cart-drawer__head">
       <h2 id="cart-drawer-title">{{ 'cart.title' | t }} <span class="cart-drawer__count">({{ cart.item_count }})</span></h2>
-      <button class="icon-btn" type="button" data-close-cart>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
+      <div class="cart-drawer__head-actions">
+        {%- if cart.item_count > 0 %}<a class="cart-drawer__view" href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }}</a>{% endif -%}
+        <button class="icon-btn" type="button" data-close-cart>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
+      </div>
     </div>
     {%- if cart.item_count == 0 -%}
       <div class="cart-drawer__empty">
@@ -24,7 +27,6 @@
         <p class="cart-total"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></p>
         <p class="muted small">{{ 'cart.taxes_note' | t }}</p>
         <button class="btn btn--block" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
-        <a class="btn btn--outline btn--block" href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }}</a>
         {% render 'trust-badges', kinds: 'secure,returns' %}
       </form>
     {%- endif -%}

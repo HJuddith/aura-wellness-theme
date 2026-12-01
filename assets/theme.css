@@ -1023,3 +1023,7 @@ input.qty__input[type=number]::-webkit-inner-spin-button,input.qty__input[type=n
 .cart-drawer__head{position:sticky;top:0;z-index:2;background:var(--color-bg)}
 .cart-drawer__body{flex:none;overflow:visible}
 .cart-drawer__foot{flex:none}
+/* ---- Tiroir panier : « Voir le panier » est un lien discret dans l'en-tête, à côté de la croix ---- */
+.cart-drawer__head-actions{display:flex;align-items:center;gap:.25rem}
+.cart-drawer__view{display:inline-flex;align-items:center;min-height:2rem;padding:0 .5rem;font-size:.8125rem;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;border-radius:999px;transition:background-color var(--transition)}
+.cart-drawer__view:hover{background:color-mix(in srgb,var(--color-accent) 14%,transparent)}
