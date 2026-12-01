@@ -894,3 +894,15 @@ h3{font-size:1rem}
 /* ---- Sans bordure : bouton « Book now » de la navigation et badges promo ---- */
 .cta-book,.cta-book:hover,.cta-book:active{border:0}
 .badge--promo{border:0}
+
+/* ---- Fenêtre des cookies (bannière de confidentialité Shopify) : aux couleurs, polices et formes du preset actif ---- */
+#shopify-pc__banner,#shopify-pc__prefs{font-family:var(--font-body)!important;color:var(--color-text)!important;background:color-mix(in srgb,var(--color-bg) 90%,transparent)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--color-border)!important;border-radius:calc(var(--radius) + 10px)!important;box-shadow:var(--shadow-2)!important}
+#shopify-pc__banner *,#shopify-pc__prefs *{font-family:inherit}
+#shopify-pc__banner h2,#shopify-pc__prefs h2,#shopify-pc__banner__body-title{font-family:var(--font-heading)!important;font-weight:var(--font-heading-weight)!important;color:var(--color-text)!important;letter-spacing:0!important;text-transform:none!important}
+#shopify-pc__banner p,#shopify-pc__prefs p,#shopify-pc__banner span,#shopify-pc__prefs label{color:var(--color-muted)!important;font-size:.875rem;line-height:1.55}
+#shopify-pc__banner a,#shopify-pc__prefs a{color:var(--color-accent)!important;text-decoration:underline;text-underline-offset:3px}
+#shopify-pc__banner button,#shopify-pc__prefs button{font-family:var(--font-body)!important;font-size:.75rem!important;font-weight:700!important;letter-spacing:.08em;text-transform:uppercase;min-height:2.25rem;padding:.4rem 1.1rem!important;border-radius:999px!important;cursor:pointer;transition:transform .2s var(--ease),filter .2s var(--ease),background-color .2s var(--ease)}
+#shopify-pc__banner__btn-accept,#shopify-pc__prefs__header-accept,#shopify-pc__prefs__buttons-accept,#shopify-pc__prefs button[id*="accept"]{background:linear-gradient(135deg,var(--color-accent),color-mix(in srgb,var(--color-accent) 72%,#000))!important;color:var(--color-bg)!important;border:0!important;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--color-accent) 80%,#000)}
+#shopify-pc__banner__btn-decline,#shopify-pc__banner__btn-manage-prefs,#shopify-pc__prefs button[id*="decline"],#shopify-pc__prefs button[id*="reject"]{background:transparent!important;color:var(--color-text)!important;border:1px solid var(--color-text)!important}
+#shopify-pc__banner button:hover,#shopify-pc__prefs button:hover{transform:translateY(-1px);filter:brightness(1.06)}
+#shopify-pc__banner button:focus-visible,#shopify-pc__prefs button:focus-visible{outline:2px solid var(--color-accent)!important;outline-offset:3px}

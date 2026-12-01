@@ -17,7 +17,8 @@
         "button_link": "shopify://collections/all",
         "eyebrow": "Seaside thalasso spa",
         "text": "<p>Warm seawater, ocean air and marine care facing the Atlantic.</p>",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "fade_strength": 65
       }
     },
     "best_sellers": {

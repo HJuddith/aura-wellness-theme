@@ -406,6 +406,10 @@
         },
         "color_scheme": {
           "label": "Schéma de couleurs du bloc texte"
+        },
+        "fade_strength": {
+          "label": "Force du dégradé",
+          "info": "100 % = fondu plein vers la couleur de la page. Baissez pour un dégradé plus transparent sur la photo."
         }
       }
     },
