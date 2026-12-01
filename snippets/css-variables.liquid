@@ -75,6 +75,13 @@
       {%- if s.background_gradient != blank %}
       background-image: {{ s.background_gradient }};
       {%- endif %}
+      {%- if s.background_gradient != blank %}
+      --btn-gloss: linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.08) 48%, rgba(255,255,255,0) 52%);
+      --glow: 0 14px 34px -14px color-mix(in srgb, {{ s.accent }} 70%, transparent);
+      {%- else %}
+      --btn-gloss: none;
+      --glow: none;
+      {%- endif %}
       color: var(--color-text);
     }
   {%- endfor -%}

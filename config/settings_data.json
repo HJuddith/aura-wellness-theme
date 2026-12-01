@@ -266,7 +266,7 @@
             "accent": "#0A6F79",
             "button": "#0A6F79",
             "button_label": "#FFFFFF",
-            "background_gradient": ""
+            "background_gradient": "radial-gradient(ellipse at 18% -10%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0) 52%), radial-gradient(ellipse at 100% 110%, rgba(110,225,225,0.38) 0%, rgba(110,225,225,0) 58%), linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 60%)"
           }
         },
         "scheme-2": {
@@ -278,7 +278,7 @@
             "accent": "#075A63",
             "button": "#075A63",
             "button_label": "#FFFFFF",
-            "background_gradient": ""
+            "background_gradient": "linear-gradient(118deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0.30) 52%, rgba(255,255,255,0) 72%), radial-gradient(circle at 92% 108%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 55%)"
           }
         },
         "scheme-3": {
@@ -290,7 +290,7 @@
             "accent": "#0A6F79",
             "button": "#0A6F79",
             "button_label": "#FFFFFF",
-            "background_gradient": ""
+            "background_gradient": "radial-gradient(ellipse at 85% -10%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 50%), radial-gradient(ellipse at 0% 110%, rgba(150,230,230,0.35) 0%, rgba(150,230,230,0) 56%)"
           }
         },
         "scheme-4": {
@@ -302,7 +302,7 @@
             "accent": "#7AF0E6",
             "button": "#7AF0E6",
             "button_label": "#04353B",
-            "background_gradient": ""
+            "background_gradient": "radial-gradient(circle at 10% -8%, rgba(122,240,230,0.16) 0%, rgba(122,240,230,0) 52%), radial-gradient(circle at 100% 108%, rgba(122,240,230,0.14) 0%, rgba(122,240,230,0) 56%), linear-gradient(118deg, rgba(255,255,255,0) 42%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 58%)"
           }
         }
       },

@@ -949,3 +949,10 @@ h3{font-size:1rem}
 /* ---- Sélecteur de langue : au survol / focus / ouverture, fond ombré (dégradé plus foncé vers le bas) + ombre portée douce ---- */
 .header-localization .select-premium:hover,.header-localization .select-premium:focus-within,.header-localization .select-premium:active,.header-localization .select-premium:has(select:open){background:linear-gradient(180deg,color-mix(in srgb,var(--color-text) 12%,transparent) 0%,color-mix(in srgb,var(--color-text) 24%,transparent) 100%);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--color-text) 45%,transparent),0 1px 3px color-mix(in srgb,var(--color-text) 18%,transparent)}
 .header-localization .select-premium:has(select:focus-visible){box-shadow:inset 0 0 0 2px var(--color-accent),0 6px 16px -6px color-mix(in srgb,var(--color-text) 45%,transparent)}
+
+/* ---- Reflets : quand un schéma a un dégradé de fond, boutons vitrifiés, lueur au survol des cartes et des images (preset bleu) ---- */
+.btn:not(.btn--outline):not(.cta-book){background-image:var(--btn-gloss,none);box-shadow:var(--glow,none)}
+.btn--outline{box-shadow:none}
+.treatment-card__body,.product-card__media,.scroll-card,.review,.pkg,.ritual__step{transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+@media(hover:hover){.treatment-card:hover .treatment-card__body,.product-card:hover .product-card__media,.scroll-card:hover,.review:hover{box-shadow:var(--glow,var(--shadow-2))}}
+.cta-book{background-image:var(--btn-gloss,none),linear-gradient(135deg,var(--color-accent) 0%,color-mix(in srgb,var(--color-accent) 72%,#000) 100%)}
