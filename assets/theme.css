@@ -823,3 +823,15 @@ input,textarea,.field-money{font-size:1rem}
 /* ---- Bouton de réservation : dans le tiroir du menu sur mobile, plus petit sur ordinateur ---- */
 .mobile-menu__cta{margin-bottom:.25rem}
 @media(min-width:990px){.header-cta{min-height:2rem;padding:.25rem .9rem;font-size:.75rem;letter-spacing:.05em}}
+
+/* ---- Ajouter au panier et sélecteur de quantité : compacts sur mobile (dès 320 px) ---- */
+@media(max-width:749px){
+.product-form__row{gap:.5rem}
+.product-form__row .btn[data-add-to-cart]{min-height:2.25rem;padding:.35rem 1rem;font-size:.75rem;letter-spacing:.04em}
+.qty{padding:.1rem}
+.qty .qty__btn{min-width:1.875rem;min-height:1.875rem}
+.qty .qty__btn .icon{width:.875rem;height:.875rem}
+.qty .qty__input{width:2.25rem;min-height:1.875rem;font-size:1rem}
+.sticky-atc{padding-block:.4rem;gap:.75rem}
+.sticky-atc .btn{min-height:2.25rem;padding:.35rem 1rem;font-size:.75rem}
+}
