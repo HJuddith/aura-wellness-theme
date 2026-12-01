@@ -1,0 +1,390 @@
+{%- comment -%}
+  Aura Wellness — sections/product-grid.liquid  (page collection)
+  - Filtres natifs Shopify (app Search & Discovery) : pills, booléen, fourchette de prix (curseur double + champs), swatches
+  - Barre d'outils : bouton Filtres (+ nombre actifs), tri en pg-pill, compteur de résultats ; puces de filtres actifs
+  - Desktop : tiroir latéral (défaut) ou sidebar gauche / droite — Mobile : plein écran ou accordéon
+  - Le formulaire est un GET standard (fonctionne sans JS) ; le JS synchronise le curseur et auto-soumet en mode sidebar.
+{%- endcomment -%}
+{%- assign allowed_sorts = '' -%}
+{%- if section.settings.sort_featured %}{% assign allowed_sorts = allowed_sorts | append: 'manual,' %}{% endif -%}
+{%- if section.settings.sort_best_selling %}{% assign allowed_sorts = allowed_sorts | append: 'best-selling,' %}{% endif -%}
+{%- if section.settings.sort_title %}{% assign allowed_sorts = allowed_sorts | append: 'title-ascending,title-descending,' %}{% endif -%}
+{%- if section.settings.sort_price %}{% assign allowed_sorts = allowed_sorts | append: 'price-ascending,price-descending,' %}{% endif -%}
+{%- if section.settings.sort_date %}{% assign allowed_sorts = allowed_sorts | append: 'created-descending,created-ascending,' %}{% endif -%}
+{%- assign allowed = allowed_sorts | split: ',' -%}
+{%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+{%- assign layout = section.settings.filter_layout -%}
+{%- assign show_filters = false -%}
+{%- if collection.filters.size > 0 and section.settings.enable_filtering %}{% assign show_filters = true %}{% endif -%}
+
+{%- comment -%} Puces de filtres actifs (+ leur nombre, affiché sur le bouton Filtres) {%- endcomment -%}
+{%- assign active_count = 0 -%}
+{%- if show_filters -%}
+  {%- capture chips -%}
+    {%- for filter in collection.filters -%}
+      {%- if filter.type == 'price_range' -%}
+        {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+          {%- assign active_count = active_count | plus: 1 -%}
+          <li><a class="chip" href="{{ filter.url_to_remove }}">{{ filter.label }} : {{ filter.min_value.value | default: 0 | money_without_trailing_zeros }} – {{ filter.max_value.value | default: filter.range_max | money_without_trailing_zeros }} {% render 'icon', name: 'close', size: 14 %}<span class="visually-hidden">{{ 'collection.remove_filter' | t }}</span></a></li>
+        {%- endif -%}
+      {%- else -%}
+        {%- for value in filter.active_values -%}
+          {%- assign active_count = active_count | plus: 1 -%}
+          <li><a class="chip" href="{{ value.url_to_remove }}">{{ value.label }} {% render 'icon', name: 'close', size: 14 %}<span class="visually-hidden">{{ 'collection.remove_filter' | t }}</span></a></li>
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
+{%- assign clear_url = collection.url | append: '?sort_by=' | append: sort_by -%}
+
+{%- paginate collection.products by section.settings.products_per_page -%}
+<section class="pg pg--{{ layout }} color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" data-pg data-mobile-filters="{{ section.settings.mobile_filters }}">
+  <div class="page-width">
+    {%- if section.settings.show_header -%}
+      <header class="pg__header">
+        <h1>{{ collection.title }}</h1>
+        {%- if collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% endif -%}
+      </header>
+    {%- endif -%}
+
+    <div class="pg__toolbar">
+      <div class="pg__actions">
+        {%- if show_filters -%}
+          <button class="pg-pill pg__open" type="button" aria-expanded="false" aria-controls="pg-filters" data-open-filters>
+            {% render 'icon', name: 'filter', size: 18 %}
+            <span>{{ 'collection.filters' | t }}</span>
+            {%- if active_count > 0 %}<span class="pg-pill__count">{{ active_count }}</span>{% endif -%}
+          </button>
+        {%- endif -%}
+        {%- if section.settings.enable_sorting and allowed.size > 0 -%}
+          <div class="pg-pill select-premium pg__sort">
+            <label for="sort-{{ section.id }}">{{ 'collection.sort_by' | t }}</label>
+            <select id="sort-{{ section.id }}" name="sort_by" form="pg-form" data-autosubmit>
+              {%- for option in collection.sort_options -%}
+                {%- if allowed contains option.value -%}
+                  {%- liquid
+                    case option.value
+                      when 'title-ascending'
+                        assign sort_label = 'collection.sort_alpha' | t
+                      when 'title-descending'
+                        assign sort_label = 'collection.sort_alpha_reverse' | t
+                      else
+                        assign sort_label = option.name
+                    endcase
+                  -%}
+                  <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ sort_label }}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+            {% render 'icon', name: 'chevron', size: 16 %}
+          </div>
+          {%- comment -%} Sans JS : le tri ne s'envoie pas tout seul → bouton d'application {%- endcomment -%}
+          <noscript><button class="pg-pill" type="submit" form="pg-form">{{ 'collection.apply' | t }}</button></noscript>
+          {%- unless show_filters -%}<form id="pg-form" method="get" action="{{ collection.url }}" hidden></form>{%- endunless -%}
+        {%- endif -%}
+      </div>
+      <p class="pg__count" role="status" aria-live="polite">{{ 'collection.products_count' | t: count: collection.products_count }}</p>
+    </div>
+
+    {%- if active_count > 0 -%}
+      <ul class="chips" role="list">{{ chips }}<li><a class="chip chip--clear" href="{{ clear_url }}">{{ 'collection.clear_all' | t }}</a></li></ul>
+    {%- endif -%}
+
+    <div class="pg__layout">
+      {%- if show_filters -%}
+        <form id="pg-form" class="pg__filters" method="get" action="{{ collection.url }}" data-pg-form>
+          <div id="pg-filters" class="pg__filters-panel color-{{ section.settings.color_scheme }}" role="region" aria-labelledby="pg-filters-title">
+            <div class="pg__filters-head">
+              <h2 id="pg-filters-title">{{ 'collection.filters' | t }}{% if active_count > 0 %} <span class="pg-pill__count">{{ active_count }}</span>{% endif %}</h2>
+              <button class="icon-btn" type="button" data-close-filters>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
+            </div>
+            <div class="pg__filters-body">
+              {%- for filter in collection.filters -%}
+                {%- liquid
+                  assign f_open = false
+                  if forloop.index <= 3 or filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil
+                    assign f_open = true
+                  endif
+                -%}
+                <details class="filter"{% if f_open %} open{% endif %}>
+                  <summary>{{ filter.label }}{% render 'icon', name: 'chevron', size: 16 %}</summary>
+                  {%- case filter.type -%}
+                    {%- when 'price_range' -%}
+                      {%- liquid
+                        assign p_max = filter.range_max | divided_by: 100.0 | ceil | at_least: 1
+                        assign p_lo = filter.min_value.value | default: 0 | divided_by: 100
+                        assign p_hi = filter.max_value.value | default: filter.range_max | divided_by: 100.0 | ceil
+                      -%}
+                      <div class="filter__price" data-price-range>
+                        <div class="range" hidden data-range>
+                          <input type="range" min="0" max="{{ p_max }}" step="1" value="{{ p_lo }}" aria-label="{{ 'collection.price_from' | t }}" data-range-lo>
+                          <input type="range" min="0" max="{{ p_max }}" step="1" value="{{ p_hi }}" aria-label="{{ 'collection.price_to' | t }}" data-range-hi>
+                        </div>
+                        <div class="filter__price-fields">
+                          <label>{{ 'collection.price_from' | t }}<span class="field-money"><span aria-hidden="true">{{ cart.currency.symbol }}</span><input type="number" name="{{ filter.min_value.param_name }}" min="0" max="{{ p_max }}" step="1" value="{% if filter.min_value.value %}{{ p_lo }}{% endif %}" placeholder="0" inputmode="numeric" data-price-lo></span></label>
+                          <label>{{ 'collection.price_to' | t }}<span class="field-money"><span aria-hidden="true">{{ cart.currency.symbol }}</span><input type="number" name="{{ filter.max_value.param_name }}" min="0" max="{{ p_max }}" step="1" value="{% if filter.max_value.value %}{{ p_hi }}{% endif %}" placeholder="{{ p_max }}" inputmode="numeric" data-price-hi></span></label>
+                        </div>
+                      </div>
+                    {%- else -%}
+                      <ul role="list" class="filter__list{% if filter.presentation == 'swatch' %} filter__list--swatch{% else %} filter__list--pills{% endif %}">
+                        {%- for value in filter.values -%}
+                          {%- liquid
+                            assign off = false
+                            if value.count == 0 and value.active == false
+                              assign off = true
+                            endif
+                          -%}
+                          <li>
+                            <label class="filter__item{% if off %} is-disabled{% endif %}">
+                              <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if off %} disabled{% endif %}>
+                              {%- if filter.presentation == 'swatch' and value.swatch -%}
+                                <span class="swatch swatch--lg" style="{% if value.swatch.color %}background:{{ value.swatch.color }}{% elsif value.swatch.image %}background-image:url({{ value.swatch.image | image_url: width: 60 }});background-size:cover{% endif %}"></span>
+                              {%- endif -%}
+                              <span class="filter__label">{{ value.label }} <span class="filter__n">({{ value.count }})</span></span>
+                            </label>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                  {%- endcase -%}
+                </details>
+              {%- endfor -%}
+            </div>
+            <div class="pg__filters-foot">
+              <a class="btn btn--outline" href="{{ clear_url }}">{{ 'collection.clear_all' | t }}</a>
+              <button class="btn" type="submit" data-close-filters>{{ 'collection.apply' | t }}</button>
+            </div>
+          </div>
+          <div class="pg__overlay" data-close-filters></div>
+        </form>
+      {%- endif -%}
+
+      <div class="pg__results">
+        {%- if collection.products.size > 0 -%}
+          <h2 class="visually-hidden">{{ collection.title }}</h2>
+          <ul class="product-list product-list--grid" role="list" style="--cols:{{ section.settings.columns_desktop }};--cols-m:{{ section.settings.columns_mobile }}">
+            {%- for product in collection.products -%}
+              {%- liquid
+                assign card_eager = false
+                if forloop.index <= 4
+                  assign card_eager = true
+                endif
+              -%}
+              <li>{% render 'product-card', product: product, eager: card_eager %}</li>
+            {%- endfor -%}
+          </ul>
+          {% render 'pagination', paginate: paginate %}
+        {%- elsif collection.all_products_count > 0 -%}
+          {%- comment -%} Filtres sans résultat : jamais de cartes fictives. {%- endcomment -%}
+          <div class="empty"><p>{{ 'collection.empty' | t }}</p><a class="btn" href="{{ collection.url }}">{{ 'collection.clear_all' | t }}</a></div>
+        {%- elsif collections.all.products_count == 0 or request.design_mode -%}
+          {%- comment -%} Boutique sans produits (ou éditeur) : cartes d'exemple pour prévisualiser la grille. {%- endcomment -%}
+          {%- if request.design_mode %}<p class="onboarding-note">{{ 'onboarding.collection_note' | t }}</p>{% endif -%}
+          <h2 class="visually-hidden">{{ collection.title }}</h2>
+          <ul class="product-list product-list--grid" role="list" style="--cols:{{ section.settings.columns_desktop }};--cols-m:{{ section.settings.columns_mobile }}">
+            {%- for i in (1..8) -%}
+              <li>{% render 'sample-card', index: i %}</li>
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          <div class="empty"><p>{{ 'collection.empty_collection' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'onboarding.discover_treatments' | t }}</a></div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "t:sections.product_grid.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "t:sections.product_grid.settings.show_header.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "label": "t:sections.product_grid.settings.products_per_page.label",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "t:sections.all.columns_desktop.label",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:sections.all.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.all.columns_mobile.options.1"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.all.columns_mobile.options.2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_filters.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "t:sections.product_grid.settings.enable_filtering.label",
+      "info": "t:sections.product_grid.settings.enable_filtering.info",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "filter_layout",
+      "label": "t:sections.product_grid.settings.filter_layout.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.product_grid.settings.filter_layout.options.left"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.product_grid.settings.filter_layout.options.right"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.product_grid.settings.filter_layout.options.drawer"
+        }
+      ],
+      "default": "drawer"
+    },
+    {
+      "type": "select",
+      "id": "mobile_filters",
+      "label": "t:sections.product_grid.settings.mobile_filters.label",
+      "options": [
+        {
+          "value": "drawer",
+          "label": "t:sections.product_grid.settings.mobile_filters.options.drawer"
+        },
+        {
+          "value": "accordion",
+          "label": "t:sections.product_grid.settings.mobile_filters.options.accordion"
+        }
+      ],
+      "default": "drawer"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.product_grid.settings.header_sorting.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "t:sections.product_grid.settings.enable_sorting.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sort_featured",
+      "label": "t:sections.product_grid.settings.sort_featured.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sort_best_selling",
+      "label": "t:sections.product_grid.settings.sort_best_selling.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sort_title",
+      "label": "t:sections.product_grid.settings.sort_title.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sort_price",
+      "label": "t:sections.product_grid.settings.sort_price.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sort_date",
+      "label": "t:sections.product_grid.settings.sort_date.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ],
+      "default": "normal"
+    }
+  ]
+}
+{% endschema %}

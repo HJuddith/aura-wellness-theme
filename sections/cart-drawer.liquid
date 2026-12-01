@@ -1,0 +1,74 @@
+{%- comment -%}
+  Aura Wellness — Cart drawer (rechargé via Section Rendering API : /?sections=cart-drawer).
+  Région ARIA dynamique : role=dialog + aria-live pour les changements.
+{%- endcomment -%}
+<div id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+  <div class="cart-drawer__overlay" data-close-cart></div>
+  <div class="cart-drawer__panel color-{{ section.settings.color_scheme }}" id="cart-drawer-inner">
+    <div class="cart-drawer__head">
+      <h2 id="cart-drawer-title">{{ 'cart.title' | t }} <span class="cart-drawer__count">({{ cart.item_count }})</span></h2>
+      <div class="cart-drawer__head-actions">
+        {%- if cart.item_count > 0 and section.settings.show_view_cart %}<a class="cart-drawer__view" href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }}</a>{% endif -%}
+        <button class="icon-btn" type="button" data-close-cart>{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
+      </div>
+    </div>
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-drawer__empty">
+        <p class="empty__title h3">{{ 'cart.empty_title' | t }}</p>
+        <p>{{ 'cart.empty_text' | t }}</p>
+        {% render 'empty-actions' %}
+      </div>
+    {%- else -%}
+      <div class="cart-drawer__body" aria-live="polite">
+        {%- if section.settings.show_free_shipping %}{% render 'free-shipping-bar' %}{% endif %}
+        {% render 'cart-lines' %}
+      </div>
+      <form class="cart-drawer__foot" action="{{ routes.cart_url }}" method="post">
+        {%- if section.settings.show_note -%}
+          <div class="cart-drawer__note">
+            <label for="cart-drawer-note">{{ 'cart.note' | t }}</label>
+            <textarea id="cart-drawer-note" name="note" rows="2" data-cart-note>{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
+        <p class="cart-total"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></p>
+        <p class="muted small">{{ 'cart.taxes_note' | t }}</p>
+        <button class="btn btn--block" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+        {% render 'trust-badges', kinds: 'secure,returns' %}
+      </form>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cart_drawer.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_free_shipping",
+      "label": "t:sections.cart_drawer.settings.show_free_shipping.label",
+      "info": "t:sections.cart_drawer.settings.show_free_shipping.info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "t:sections.cart_drawer.settings.show_note.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_cart",
+      "label": "t:sections.cart_drawer.settings.show_view_cart.label",
+      "info": "t:sections.cart_drawer.settings.show_view_cart.info",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

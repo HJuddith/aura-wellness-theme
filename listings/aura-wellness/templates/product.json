@@ -1,0 +1,66 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "fallback_description": "<p>A treatment, shaped around you.</p>"
+      },
+      "blocks": {
+        "d1": {
+          "type": "details",
+          "settings": {
+            "heading": "What to expect",
+            "content": "<p>Arrive 10 minutes early. Robes, slippers and a herbal tea are provided.</p>"
+          }
+        },
+        "d2": {
+          "type": "details",
+          "settings": {
+            "heading": "Care and ingredients",
+            "content": "<p>Pressure, products and pace are adapted to you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2"
+      ]
+    },
+    "complementary": {
+      "type": "product-recommendations",
+      "settings": {
+        "intent": "complementary",
+        "heading": "Complete your ritual",
+        "limit": 4
+      }
+    },
+    "recs": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like"
+      }
+    },
+    "product_reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "heading": "Customer reviews",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "complementary",
+    "recs",
+    "product_reviews"
+  ]
+}

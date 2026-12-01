@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "reviews",
+      "settings": {
+        "heading": "What our guests say",
+        "pagination": "load_more"
+      }
+    },
+    "review_form": {
+      "type": "review-form",
+      "settings": {
+        "mode": "form",
+        "color_scheme": "scheme-2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "review_form"
+  ]
+}

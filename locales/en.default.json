@@ -1,0 +1,296 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "skip_to_footer": "Skip to footer"
+  },
+  "general": {
+    "close": "Close",
+    "loading": "Loading…",
+    "language": "Language",
+    "country": "Country / currency",
+    "update": "Update",
+    "new_tab": "opens in a new tab",
+    "pagination": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{ page }}",
+    "page_of": "Page {{ current }} of {{ pages }}",
+    "tagged": "Tagged “{{ tags }}”",
+    "back": "Back",
+    "back_to": "Back to {{ title }}",
+    "404_title": "Page not found",
+    "404_text": "The page you are looking for does not exist.",
+    "home": "Back to home",
+    "new_window": "opens in a new window",
+    "meta_description": "{{ shop }}: treatments, rituals and gift cards. Book your moment of calm online."
+  },
+  "navigation": {
+    "treatments": "Treatments",
+    "rituals": "Rituals",
+    "reviews": "Reviews",
+    "journal": "Journal",
+    "contact": "Contact",
+    "home": "Home"
+  },
+  "header": {
+    "menu": "Menu",
+    "search": "Search",
+    "search_placeholder": "Search products, collections…",
+    "cart": "Cart",
+    "main_navigation": "Main navigation",
+    "open_submenu": "Open submenu: {{ title }}",
+    "view_all": "View all",
+    "announcement": "Announcement"
+  },
+  "search": {
+    "title": "Search",
+    "all": "All",
+    "recent": "Recent searches",
+    "clear_history": "Clear history",
+    "products": "Products",
+    "collections": "Collections",
+    "filter_category": "Category",
+    "filter_price": "Price",
+    "under": "Under {{ amount }}",
+    "in_stock_only": "In stock only",
+    "no_results_short": "No results",
+    "results_count": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    }
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "sale": "Sale",
+    "from": "From",
+    "regular_price": "Regular price",
+    "unit_price": "Unit price",
+    "unit_price_separator": "per",
+    "purchase_options": "Purchase options",
+    "one_time_purchase": "One-time purchase",
+    "subscription": "Subscribe & save",
+    "recipient": {
+      "toggle": "I want to send this as a gift",
+      "legend": "Gift card recipient",
+      "name": "Recipient name",
+      "email": "Recipient email",
+      "message": "Message",
+      "message_hint": "{{ max }} characters max",
+      "send_on": "Send on (optional)",
+      "send_on_hint": "Up to 90 days ahead. Leave empty to send right after purchase."
+    },
+    "pickup": {
+      "available_at_html": "Pickup available at <strong>{{ location }}</strong>",
+      "unavailable_at_html": "Pickup currently unavailable at <strong>{{ location }}</strong>",
+      "available": "Pickup available",
+      "unavailable": "Pickup currently unavailable",
+      "view_store": "View store information",
+      "check_other": "Check availability at other stores"
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "checkout": "Checkout",
+    "view_cart": "View cart",
+    "subtotal": "Subtotal",
+    "taxes_note": "Taxes and shipping calculated at checkout.",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "remove": "Remove {{ title }}",
+    "note": "Order note",
+    "added": "Added to cart",
+    "error": "Something went wrong. Please try again.",
+    "items_count": "{{ n }} item(s) in your cart",
+    "free_shipping_remaining": "Add {{ amount }} more for free shipping",
+    "free_shipping_reached": "You get free shipping!",
+    "empty_title": "Your moment of calm starts here",
+    "empty_text": "Your cart is empty. Explore our treatments or offer a gift card to someone you love."
+  },
+  "collection": {
+    "filters": "Filters",
+    "apply": "Apply",
+    "clear_all": "Clear all",
+    "sort_alpha": "Alphabetical",
+    "sort_alpha_reverse": "Alphabetical, reversed",
+    "sort_by": "Sort by",
+    "empty": "No products match your selection.",
+    "remove_filter": "Remove filter",
+    "price_from": "From",
+    "price_to": "To",
+    "list_title": "Collections",
+    "products_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "empty_collection": "This collection has no treatments yet.",
+    "none": "No collections yet."
+  },
+  "sections": {
+    "view_all": "View all"
+  },
+  "reviews": {
+    "rating_label": "Rated {{ rating }} out of 5",
+    "count": {
+      "one": "{{ count }} review",
+      "other": "{{ count }} reviews"
+    },
+    "filters": "Review filters",
+    "filter_rating": "Rating",
+    "filter_type": "Product type",
+    "filter_date": "Date",
+    "stars_and_up": "{{ n }} stars & up",
+    "any_time": "Any time",
+    "last_30": "Last 30 days",
+    "last_90": "Last 90 days",
+    "last_year": "Last year",
+    "load_more": "Load more",
+    "showing": "Showing {{ shown }} of {{ total }}",
+    "no_match": "No review matches these filters.",
+    "none": "No reviews yet.",
+    "verified": "Verified purchase",
+    "reply_label": "Response from the spa",
+    "write_review": "Write a review",
+    "share_experience": "Share your experience",
+    "share_text": "Been to Aura Wellness? Tell us about your visit and help other guests choose their next ritual.",
+    "form_name": "Name",
+    "form_email": "Email",
+    "form_rating": "Your rating",
+    "form_treatment": "Treatment",
+    "form_treatment_none": "Select a treatment (optional)",
+    "form_title": "Review title",
+    "form_review": "Your review",
+    "send_review": "Send my review",
+    "thanks_pending": "Thank you! Your review has been sent. It will be published after moderation.",
+    "photos_email": "Reply to our confirmation email to send photos.",
+    "read_more": "Read more",
+    "read_less": "Show less",
+    "photo_alt": "Review by {{ author }}",
+    "enlarge_photo": "Enlarge photo from {{ author }}",
+    "photo_dialog": "Review photo",
+    "manage": "Manage this review",
+    "app_block_missing": "Add an app block to enable app mode. Built-in reviews are shown in the meantime.",
+    "product_none": "No reviews for this product yet. Reviews appear when a review is linked to this product.",
+    "product_empty": "No reviews for this product yet. Be the first to share your experience."
+  },
+  "trust": {
+    "label": "Our commitments",
+    "secure_payment": "Secure payment",
+    "free_shipping": "Free shipping",
+    "free_shipping_over": "Free shipping over {{ amount }}",
+    "returns": "{{ days }}-day returns",
+    "money_back": "Satisfied or refunded",
+    "support": "Customer service 7/7",
+    "therapists": "Certified therapists",
+    "products": "Premium products",
+    "hygiene": "Hygiene guaranteed",
+    "booking": "Flexible booking",
+    "gift_cards": "Gift cards available"
+  },
+  "footer": {
+    "claims_title": "Claims & complaints",
+    "claims_button": "Submit a claim",
+    "payment_methods": "Payment methods",
+    "copyright": "All rights reserved © {{ year }} {{ shop }}",
+    "description": "A sanctuary for slow beauty: massages, facials and spa rituals in the heart of the city.",
+    "follow_us": "Follow us",
+    "legal": "Legal",
+    "legal_terms": "Terms of service",
+    "legal_privacy": "Privacy policy",
+    "legal_refund": "Refund policy",
+    "legal_shipping": "Shipping policy",
+    "legal_notice": "Legal notice",
+    "legal_cookies": "Cookie policy",
+    "contact_phone": "Phone",
+    "contact_email": "Email",
+    "contact_address": "Address",
+    "explore": "Explore"
+  },
+  "password": {
+    "title": "Opening soon",
+    "enter_heading": "Enter using password",
+    "label": "Password",
+    "enter": "Enter",
+    "incorrect": "Incorrect password. Please try again.",
+    "newsletter": "Get notified when we open",
+    "admin_html": "Are you the store owner? <a href=\"{{ link }}\">Log in here</a>"
+  },
+  "newsletter": {
+    "email": "Email address",
+    "subscribe": "Subscribe",
+    "success": "Thanks for subscribing!"
+  },
+  "gift_card": {
+    "title": "Your gift card",
+    "use": "Shop now",
+    "expires": "Expires on {{ date }}",
+    "message": "A message for you"
+  },
+  "date_formats": {
+    "date": "%m/%d/%Y"
+  },
+  "onboarding": {
+    "treatment_0": "Signature massage",
+    "treatment_1": "Facial ritual",
+    "treatment_2": "Body scrub",
+    "treatment_3": "Aromatherapy session",
+    "treatment_4": "Hot stone therapy",
+    "treatment_5": "Anti-aging ritual",
+    "treatment_6": "Half-day escape",
+    "treatment_7": "Couples retreat",
+    "collection_note": "Example treatments. Add your own in Admin > Products: they will replace these cards automatically.",
+    "discover_treatments": "Discover our treatments",
+    "gift_cards": "Gift cards",
+    "popular_treatments": "Popular treatments",
+    "quick_links": "Quick links",
+    "article_title_0": "Your first article",
+    "article_title_1": "How to prepare for your spa visit",
+    "article_title_2": "The ritual of hot stone massage",
+    "article_excerpt": "Share your rituals, advice and news with your guests. This example article disappears as soon as you publish your first post.",
+    "collection_0": "Treatments",
+    "collection_1": "Massages",
+    "collection_2": "Facials",
+    "collection_3": "Packages",
+    "collection_4": "Products",
+    "collection_5": "Gift cards",
+    "link_treatments": "Massages, facials and body care.",
+    "link_rituals": "Our spa journeys and packages.",
+    "link_contact": "Questions, bookings, directions.",
+    "link_home": "Start again from the home page."
+  },
+  "practitioners": {
+    "instagram": "{{ name }} on Instagram",
+    "book_with": "Book with {{ name }}"
+  },
+  "packages": {
+    "save": "Save {{ amount }}"
+  },
+  "hours_location": {
+    "opening_hours": "Opening hours",
+    "get_directions": "Get directions",
+    "call_us": "Call us",
+    "email_us": "Email us",
+    "load_map": "Load interactive map",
+    "map_notice": "Loading the map shares data with Google.",
+    "map_title": "Map showing our location"
+  },
+  "gift_cards": {
+    "amounts": "Available amounts"
+  },
+  "blog": {
+    "empty": "No articles yet. Come back soon."
+  },
+  "contact": {
+    "intro": "A question about a treatment, a booking or a gift card? Write to us and our team will reply within 24 hours.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "send": "Send message",
+    "success": "Thank you. Your message has been sent, we will reply shortly.",
+    "onboarding": "Add your address, phone and email in this section's settings, or in Settings > Store details."
+  }
+}

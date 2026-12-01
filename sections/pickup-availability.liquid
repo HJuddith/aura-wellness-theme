@@ -1,0 +1,11 @@
+{%- comment -%}
+  Retrait en magasin (Section Rendering API) :
+  /variants/{id}/?section_id=pickup-availability — rechargé par theme.js au changement de variante.
+{%- endcomment -%}
+{%- render 'pickup-availability', variant: product.selected_or_first_available_variant -%}
+
+{% schema %}
+{
+  "name": "t:sections.pickup_availability.name"
+}
+{% endschema %}

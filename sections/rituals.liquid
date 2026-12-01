@@ -1,0 +1,195 @@
+{%- comment -%}
+  Aura Wellness — Rituel (signature spa) : étapes numérotées automatiquement (01, 02…), frise horizontale ou verticale.
+  Mobile : toujours vertical. Image d'étape optionnelle (pas de placeholder : la frise reste sobre).
+{%- endcomment -%}
+<section class="ritual ritual--{{ section.settings.layout }} color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="rt-{{ section.id }}">
+  <div class="page-width">
+    <div class="section-intro section-intro--center">
+      <h2 id="rt-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank %}<p class="muted">{{ section.settings.subheading }}</p>{% endif -%}
+    </div>
+    <ol class="ritual__steps" role="list">
+      {%- for block in section.blocks -%}
+        <li class="ritual__step" {{ block.shopify_attributes }} data-reveal style="--i:{{ forloop.index0 }}">
+          <span class="ritual__num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          {%- if block.settings.image != blank -%}
+            <div class="ritual__media">{{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 990px) 25vw, 80vw', alt: block.settings.image.alt | default: block.settings.title }}</div>
+          {%- endif -%}
+          <div class="ritual__body">
+            <h3>{{ block.settings.title }}</h3>
+            {%- if block.settings.duration != blank %}<p class="ritual__duration">{% render 'icon', name: 'clock', size: 18 %}{{ block.settings.duration }}</p>{% endif -%}
+            {%- if block.settings.text != blank %}<p class="muted">{{ block.settings.text | newline_to_br }}</p>{% endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+      <p class="ritual__cta"><a class="btn btn--arrow" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}{% render 'icon', name: 'arrow', size: 18 %}</a></p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rituals.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "The Aura ritual"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "t:sections.rituals.settings.subheading.label",
+      "default": "Three unhurried steps, from arrival to rest."
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.rituals.settings.layout.label",
+      "default": "horizontal",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "t:sections.rituals.settings.layout.options.horizontal"
+        },
+        {
+          "value": "vertical",
+          "label": "t:sections.rituals.settings.layout.options.vertical"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.rituals.settings.button_label.label",
+      "default": "Book your ritual"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.rituals.settings.button_link.label",
+      "default": "/collections/all"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "default": "normal",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "default": "normal",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:sections.rituals.blocks.step.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.rituals.blocks.step.settings.title.label",
+          "default": "Arrive & unwind"
+        },
+        {
+          "type": "text",
+          "id": "duration",
+          "label": "t:sections.rituals.blocks.step.settings.duration.label",
+          "default": "15 min"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "t:sections.rituals.blocks.step.settings.text.label",
+          "default": "Herbal tea and a quiet moment to settle in."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.rituals.blocks.step.settings.image.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rituals.name",
+      "blocks": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Your treatment",
+            "duration": "60 min",
+            "text": "Tailored care from one of our certified therapists."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Tea & rest",
+            "duration": "15 min",
+            "text": "Linger in the relaxation lounge before you leave."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

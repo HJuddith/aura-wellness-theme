@@ -1,0 +1,101 @@
+<section class="search-page color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}">
+  <div class="page-width">
+    <h1>{{ 'search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+      <label class="visually-hidden" for="sp-q">{{ 'header.search' | t }}</label>
+      <input id="sp-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'header.search_placeholder' | t }}">
+      <button class="btn" type="submit">{{ 'header.search' | t }}</button>
+    </form>
+    {%- paginate search.results by 24 -%}
+      {%- if search.performed -%}
+        <p class="muted" role="status">{{ 'search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+        <ul class="product-list product-list--grid" role="list" style="--cols:4;--cols-m:2">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}<li>{% render 'product-card', product: item %}</li>
+            {%- else -%}<li class="search-hit"><h3><a href="{{ item.url }}">{{ item.title }}</a></h3><p class="muted">{{ item.content | strip_html | truncate: 140 }}</p></li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- endif -%}
+    {%- endpaginate -%}
+    {%- if search.performed == false or search.results_count == 0 -%}
+      {%- comment -%} Recherche vide ou sans résultat : soins populaires + liens rapides (seulement vers des pages existantes). {%- endcomment -%}
+      {% render 'suggested-products', heading_key: 'onboarding.popular_treatments' %}
+      <nav class="quick-links" aria-label="{{ 'onboarding.quick_links' | t }}">
+        <h2 class="h3">{{ 'onboarding.quick_links' | t }}</h2>
+        <ul role="list">
+          {%- if pages['faq'] != empty %}<li><a class="link-arrow" href="{{ pages['faq'].url }}">{{ pages['faq'].title }}</a></li>{% endif -%}
+          {%- if pages['booking'] != empty %}<li><a class="link-arrow" href="{{ pages['booking'].url }}">{{ pages['booking'].title }}</a></li>{% endif -%}
+          {%- if collections['gift-cards'] != blank %}<li><a class="link-arrow" href="{{ collections['gift-cards'].url }}">{{ 'onboarding.gift_cards' | t }}</a></li>{% endif -%}
+          {%- if pages['contact'] != empty %}<li><a class="link-arrow" href="{{ pages['contact'].url }}">{{ 'navigation.contact' | t }}</a></li>{% endif -%}
+          <li><a class="link-arrow" href="{{ routes.collections_url }}">{{ 'navigation.rituals' | t }}</a></li>
+        </ul>
+      </nav>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "t:sections.main_search.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ],
+      "default": "normal"
+    }
+  ]
+}
+{% endschema %}

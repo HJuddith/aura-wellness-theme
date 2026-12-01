@@ -1,0 +1,104 @@
+<section class="not-found color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}">
+  {%- liquid
+    assign treatments_url = routes.all_products_collection_url
+    if collections['treatments'] != blank
+      assign treatments_url = collections['treatments'].url
+    endif
+  -%}
+  <div class="page-width">
+    <div class="page--narrow not-found__head">
+      <h1>{{ 'general.404_title' | t }}</h1>
+      <p>{{ 'general.404_text' | t }}</p>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+        <label class="visually-hidden" for="nf-q">{{ 'header.search' | t }}</label>
+        <input id="nf-q" type="search" name="q" placeholder="{{ 'header.search_placeholder' | t }}">
+        <button class="btn" type="submit">{{ 'header.search' | t }}</button>
+      </form>
+    </div>
+    {%- comment -%} Chaque lien pointe vers une cible qui existe (jamais une autre 404). {%- endcomment -%}
+    <ul class="link-cards" role="list">
+      <li class="link-card">
+        <h2 class="h3"><a href="{{ treatments_url }}">{{ 'navigation.treatments' | t }}</a></h2>
+        <p class="muted">{{ 'onboarding.link_treatments' | t }}</p>
+      </li>
+      <li class="link-card">
+        <h2 class="h3"><a href="{{ routes.collections_url }}">{{ 'navigation.rituals' | t }}</a></h2>
+        <p class="muted">{{ 'onboarding.link_rituals' | t }}</p>
+      </li>
+      <li class="link-card">
+        {%- if pages['contact'] != empty -%}
+          <h2 class="h3"><a href="{{ pages['contact'].url }}">{{ 'navigation.contact' | t }}</a></h2>
+          <p class="muted">{{ 'onboarding.link_contact' | t }}</p>
+        {%- else -%}
+          <h2 class="h3"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></h2>
+          <p class="muted">{{ 'onboarding.link_home' | t }}</p>
+        {%- endif -%}
+      </li>
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "t:sections.main_404.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ],
+      "default": "normal"
+    }
+  ]
+}
+{% endschema %}

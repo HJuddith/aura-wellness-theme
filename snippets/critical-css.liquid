@@ -1,0 +1,37 @@
+{%- comment -%}
+  CSS critique inline (above-the-fold) : reset, tokens, header shell, skip links.
+  Le reste du style est dans assets/theme.css (chargé sans bloquer le rendu).
+{%- endcomment -%}
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);font-size:var(--font-body-size);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-heading);font-weight:var(--font-heading-weight);line-height:1.15;margin:0 0 .5em}
+h1,h2{font-family:var(--font-display);font-weight:var(--font-display-weight);line-height:1.05}
+img,svg,video{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.page-width{width:100%;max-width:var(--page-width);margin-inline:auto;padding-inline:var(--gutter)}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip-link{position:absolute;left:8px;top:-100px;z-index:100;padding:.75rem 1rem;background:var(--color-button);color:var(--color-button-label)}
+.skip-link:focus{top:8px}
+.site-header{background:var(--color-bg);color:var(--color-text);border-bottom:1px solid var(--color-border)}
+.site-header__inner{display:flex;align-items:center;gap:1rem;min-height:var(--header-h);justify-content:space-between}
+.site-logo{display:flex;align-items:center;gap:.75rem;min-width:0;min-height:var(--touch-target);text-decoration:none;font-family:var(--font-heading);font-size:clamp(1rem,4.2vw,1.4rem)}
+.site-logo img{flex:none;width:auto;height:auto;max-width:min(var(--logo-w,140px),45vw);max-height:48px}
+.header__store-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:749px){.site-header .site-header__inner{gap:.5rem;padding-inline:min(var(--gutter),16px)}.site-header .header-actions{gap:0}}
+@media(min-width:990px){.site-logo img{max-width:var(--logo-w,140px);max-height:64px}}
+[hidden]{display:none!important}
+/* Hero (élément LCP) : rendu final dès le premier paint, sans attendre theme.css */
+h1{font-size:calc(clamp(2.5rem,5vw,3.5rem)*var(--heading-scale))}
+.banner{position:relative;isolation:isolate;display:grid;align-items:end;min-height:min(var(--banner-h),880px);overflow:hidden;background:var(--color-bg)}
+.banner__img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.65),rgba(0,0,0,.15));background:linear-gradient(to top,color-mix(in srgb,var(--color-bg) calc(100%*var(--fade,1)),transparent) 0%,color-mix(in srgb,var(--color-bg) calc(80%*var(--fade,1)),transparent) 30%,color-mix(in srgb,var(--color-bg) calc(25%*var(--fade,1)),transparent) 65%,transparent 100%)}
+.banner--left::after{background:linear-gradient(to top,color-mix(in srgb,var(--color-bg) calc(100%*var(--fade,1)),transparent) 0%,color-mix(in srgb,var(--color-bg) calc(70%*var(--fade,1)),transparent) 35%,transparent 80%),linear-gradient(to right,color-mix(in srgb,var(--color-bg) calc(85%*var(--fade,1)),transparent) 0%,color-mix(in srgb,var(--color-bg) calc(35%*var(--fade,1)),transparent) 55%,transparent 85%)}
+.banner--has-image .banner__img{filter:brightness(calc(1 - var(--overlay)))}
+.banner__content{padding-block:clamp(7rem,16vw,12rem) clamp(3rem,7vw,6rem)}
+.banner__inner{max-width:46rem}.banner--center .banner__inner{margin-inline:auto;text-align:center}.banner--right .banner__inner{margin-left:auto;text-align:right}
+.banner__title{font-family:var(--font-display);font-weight:var(--font-display-weight);font-size:clamp(3rem,5vw,4rem);line-height:1;letter-spacing:-.01em;margin:0 0 1.5rem}
+.banner__text{font-size:1.125rem;max-width:36rem;margin-bottom:2rem}.banner--center .banner__text{margin-inline:auto}.banner--right .banner__text{margin-left:auto}
+.banner .btn{padding-inline:2.25rem}
+</style>

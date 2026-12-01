@@ -1,0 +1,32 @@
+{%- comment -%} Carte cadeau (template Liquid obligatoire, layout désactivé) {%- endcomment -%}
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ 'gift_card.title' | t }} – {{ shop.name }}</title>
+  {{ content_for_header }}
+  {% render 'css-variables' %}{% render 'critical-css' %}
+  <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+</head>
+<body class="color-{{ settings.default_scheme }}">
+  <main class="page-width page--narrow section-pad" style="text-align:center">
+    <h1>{{ 'gift_card.title' | t }}</h1>
+    <p class="gift-balance">{{ gift_card.balance | money }}</p>
+    {%- if gift_card.expires_on -%}{%- assign exp = gift_card.expires_on | date: format: 'date' -%}<p class="muted">{{ 'gift_card.expires' | t: date: exp }}</p>{%- endif -%}
+    {%- if gift_card.message != blank %}<blockquote class="gift-message"><p class="muted">{{ 'gift_card.message' | t }}</p><p>{{ gift_card.message | escape }}</p></blockquote>{% endif -%}
+    <p class="gift-code" id="gift-code">{{ gift_card.code | format_code }}</p>
+    {%- if gift_card.qr_identifier != blank -%}
+      <div id="gift-card-qr" data-identifier="{{ gift_card.qr_identifier }}" style="display:inline-block;margin:1rem auto"></div>
+      <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var el = document.getElementById('gift-card-qr');
+          new QRCode(el, { text: el.dataset.identifier, width: 160, height: 160, imageAltText: {{ 'gift_card.title' | t | json }} });
+        });
+      </script>
+    {%- endif -%}
+    <a class="btn" href="{{ shop.url }}">{{ 'gift_card.use' | t }}</a>
+  </main>
+</body>
+</html>

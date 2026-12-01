@@ -1,0 +1,1476 @@
+{
+  "sections": {
+    "best_sellers": {
+      "name": "Meilleures ventes",
+      "settings": {
+        "collection": {
+          "label": "Collection",
+          "info": "Triez-la par « Meilleures ventes » dans l'admin."
+        },
+        "products_to_show": {
+          "label": "Produits affichés"
+        },
+        "layout": {
+          "label": "Mise en page",
+          "options": {
+            "grid": "Grille",
+            "carousel": "Carrousel"
+          }
+        },
+        "show_view_all": {
+          "label": "Lien « Tout voir »"
+        },
+        "header_best_seller_badge": {
+          "content": "Badge meilleure vente"
+        },
+        "badge_text": {
+          "label": "Texte"
+        },
+        "badge_bg": {
+          "label": "Fond du badge"
+        },
+        "badge_color": {
+          "label": "Texte du badge"
+        }
+      }
+    },
+    "all": {
+      "heading": {
+        "label": "Titre"
+      },
+      "columns_desktop": {
+        "label": "Colonnes (ordinateur)"
+      },
+      "columns_mobile": {
+        "label": "Colonnes (mobile)",
+        "options": {
+          "1": "1",
+          "2": "2"
+        }
+      },
+      "color_scheme": {
+        "label": "Schéma de couleurs"
+      },
+      "header_spacing": {
+        "content": "Espacement"
+      },
+      "spacing_top": {
+        "label": "Espace au-dessus",
+        "options": {
+          "none": "Aucun",
+          "compact": "Compact",
+          "normal": "Normal",
+          "airy": "Aéré"
+        }
+      },
+      "spacing_bottom": {
+        "label": "Espace en dessous",
+        "options": {
+          "none": "Aucun",
+          "compact": "Compact",
+          "normal": "Normal",
+          "airy": "Aéré"
+        }
+      },
+      "align": {
+        "label": "Alignement",
+        "options": {
+          "left": "Gauche",
+          "center": "Centre"
+        }
+      },
+      "eyebrow": {
+        "label": "Sur-titre"
+      },
+      "text": {
+        "label": "Texte"
+      },
+      "button_label": {
+        "label": "Bouton"
+      },
+      "button_link": {
+        "label": "Lien"
+      },
+      "show_trust": {
+        "label": "Badges de confiance"
+      },
+      "header_filters": {
+        "content": "Filtres"
+      }
+    },
+    "cart_drawer": {
+      "name": "Tiroir panier",
+      "settings": {
+        "show_note": {
+          "label": "Afficher le champ de note de commande"
+        },
+        "show_view_cart": {
+          "label": "Afficher le lien « Voir le panier »",
+          "info": "Désactivé par défaut : le tiroir contient déjà la note et le bouton de paiement, la page panier complète ferait doublon."
+        },
+        "show_free_shipping": {
+          "label": "Afficher la barre de livraison offerte",
+          "info": "Demande un seuil de livraison offerte supérieur à 0 dans Paramètres du thème > Confiance et livraison. À désactiver pour un spa qui ne livre rien."
+        }
+      }
+    },
+    "custom_liquid": {
+      "name": "Liquid personnalisé",
+      "settings": {
+        "custom_liquid": {
+          "label": "Code Liquid"
+        }
+      }
+    },
+    "footer": {
+      "name": "Pied de page",
+      "settings": {
+        "header_localization": {
+          "content": "Localisation"
+        },
+        "show_language": {
+          "label": "Sélecteur de langue"
+        },
+        "show_country": {
+          "label": "Sélecteur pays / devise"
+        },
+        "header_bottom_bar": {
+          "content": "Bas de page"
+        },
+        "show_trust_badges": {
+          "label": "Afficher les badges dans le footer",
+          "info": "Les 5 badges spa (praticiens, produits, hygiène, réservation, cartes cadeaux), affichés au-dessus des liens légaux."
+        },
+        "show_payment_icons": {
+          "label": "Moyens de paiement"
+        },
+        "show_follow_on_shop": {
+          "label": "Bouton Follow on Shop",
+          "info": "Nécessite Shop Pay."
+        },
+        "copyright": {
+          "label": "Copyright",
+          "info": "Variables : {year} {shop}. Vide = « Tous droits réservés © année boutique »."
+        },
+        "color_scheme": {
+          "info": "Le schéma le plus sombre (4) suit chaque style de thème : brun, olive ou marine."
+        },
+        "header_brand": {
+          "content": "Marque"
+        },
+        "logo": {
+          "label": "Logo du pied de page"
+        },
+        "description": {
+          "label": "Description",
+          "info": "Vide = description spa par défaut."
+        },
+        "header_social": {
+          "content": "Réseaux sociaux"
+        },
+        "show_social": {
+          "label": "Afficher les icônes des réseaux sociaux",
+          "info": "Les liens se règlent dans Réglages du thème > Réseaux sociaux."
+        },
+        "show_legal_links": {
+          "label": "Afficher les liens légaux",
+          "info": "Politiques de la boutique (Paramètres > Politiques) et pages aux identifiants « mentions-legales » et « cookies » si elles existent."
+        }
+      },
+      "blocks": {
+        "menu": {
+          "name": "Menu",
+          "settings": {
+            "heading": {
+              "label": "Titre",
+              "info": "Vide = titre traduit automatiquement si aucun menu n'est choisi."
+            },
+            "menu": {
+              "label": "Menu",
+              "info": "Vide = liens par défaut ci-dessous (seulement ceux dont la page existe)."
+            },
+            "default_links": {
+              "label": "Liens par défaut",
+              "options": {
+                "treatments": "Soins",
+                "none": "Aucun",
+                "explore": "Explorer (Journal, Contact, Recherche)"
+              }
+            }
+          }
+        },
+        "contact": {
+          "name": "Contact",
+          "settings": {
+            "heading": {
+              "label": "Titre"
+            },
+            "text": {
+              "label": "Texte"
+            },
+            "email": {
+              "label": "E-mail"
+            },
+            "phone": {
+              "label": "Téléphone"
+            },
+            "address": {
+              "label": "Adresse"
+            }
+          }
+        },
+        "claims": {
+          "name": "Contact réclamations",
+          "settings": {
+            "heading": {
+              "label": "Titre"
+            },
+            "text": {
+              "label": "Texte"
+            },
+            "email": {
+              "label": "E-mail réclamations"
+            },
+            "phone": {
+              "label": "Téléphone"
+            },
+            "form_url": {
+              "label": "Lien vers le formulaire de réclamation"
+            },
+            "button_label": {
+              "label": "Libellé du bouton"
+            }
+          }
+        },
+        "newsletter": {
+          "name": "Newsletter",
+          "settings": {
+            "heading": {
+              "label": "Titre"
+            },
+            "text": {
+              "label": "Texte"
+            }
+          }
+        },
+        "text": {
+          "name": "Texte libre",
+          "settings": {
+            "heading": {
+              "label": "Titre"
+            },
+            "text": {
+              "label": "Texte"
+            }
+          }
+        },
+        "social": {
+          "name": "Réseaux sociaux",
+          "settings": {
+            "heading": {
+              "label": "Titre"
+            }
+          }
+        }
+      }
+    },
+    "header": {
+      "name": "En-tête",
+      "settings": {
+        "header_logo": {
+          "content": "Logo"
+        },
+        "logo": {
+          "label": "Logo (PNG transparent ou SVG)",
+          "info": "Si vide, le logo de Paramètres → Marque est utilisé. Hauteur limitée à 40 px sur mobile."
+        },
+        "logo_width": {
+          "label": "Largeur du logo"
+        },
+        "header_navigation": {
+          "content": "Navigation"
+        },
+        "menu": {
+          "label": "Menu principal",
+          "info": "Si vide : Accueil, Soins, Rituels, Journal, Contact (chaque lien n'apparaît que si la page existe)."
+        },
+        "header_options": {
+          "content": "Options"
+        },
+        "sticky": {
+          "label": "En-tête collant"
+        },
+        "transparent_home": {
+          "label": "En-tête transparent sur l'accueil",
+          "info": "S'applique quand la première section de l'accueil est une bannière image. Un voile garantit la lisibilité du texte."
+        },
+        "transparent_scheme": {
+          "label": "Couleurs de l'en-tête transparent"
+        },
+        "show_search": {
+          "label": "Afficher la recherche"
+        },
+        "show_account": {
+          "label": "Afficher l'icône compte (si comptes clients actifs)"
+        },
+        "show_localization": {
+          "label": "Sélecteur langue / pays dans l'en-tête"
+        },
+        "show_cta": {
+          "label": "Afficher le bouton de réservation (ordinateur)"
+        },
+        "cta_label": {
+          "label": "Texte du bouton de réservation"
+        },
+        "cta_link": {
+          "label": "Lien du bouton de réservation"
+        },
+        "header_announcement_bar": {
+          "content": "Barre d'annonce"
+        },
+        "announcement": {
+          "label": "Texte",
+          "info": "Remplacé par le message du marché si défini dans les réglages du thème."
+        },
+        "announcement_scheme": {
+          "label": "Schéma de couleurs de l'annonce"
+        },
+        "show_logo": {
+          "label": "Afficher le logo"
+        },
+        "show_store_name": {
+          "label": "Afficher le nom de la boutique",
+          "info": "Affiché à côté du logo. Toujours visible si aucun logo n'est défini."
+        },
+        "customer_account_menu": {
+          "label": "Menu du compte",
+          "info": "Liens affichés dans le panneau du compte (commandes, profil…). Par défaut : customer-account-main-menu."
+        }
+      },
+      "blocks": {
+        "mega_menu": {
+          "name": "Méga menu",
+          "settings": {
+            "menu_item": {
+              "label": "Entrée du menu principal (handle)",
+              "info": "Handle du lien de 1er niveau, ex. soins pour « Soins ». Casse et accents sans importance. Vous pouvez aussi coller l'URL du lien (ex. /collections/soins)."
+            },
+            "columns": {
+              "label": "Colonnes de liens",
+              "options": {
+                "2": "2",
+                "3": "3",
+                "4": "4"
+              }
+            },
+            "header_badge": {
+              "content": "Badge"
+            },
+            "badge_text": {
+              "label": "Texte du badge",
+              "info": "Ex. Nouveau, Promo"
+            },
+            "badge_style": {
+              "label": "Style",
+              "options": {
+                "new": "Nouveau",
+                "promo": "Promo"
+              }
+            },
+            "header_promotional_image": {
+              "content": "Image promotionnelle"
+            },
+            "promo_image": {
+              "label": "Image"
+            },
+            "promo_heading": {
+              "label": "Titre"
+            },
+            "promo_link": {
+              "label": "Lien"
+            },
+            "header_featured_product": {
+              "content": "Produit en vedette"
+            },
+            "featured_product": {
+              "label": "Produit"
+            }
+          }
+        }
+      }
+    },
+    "image_banner": {
+      "name": "Bannière image",
+      "settings": {
+        "image": {
+          "label": "Image"
+        },
+        "height": {
+          "label": "Hauteur",
+          "info": "0 = hauteur adaptée au contenu."
+        },
+        "overlay": {
+          "label": "Voile sombre"
+        },
+        "align": {
+          "options": {
+            "right": "Droite"
+          }
+        },
+        "color_scheme": {
+          "label": "Schéma de couleurs du bloc texte"
+        },
+        "fade_strength": {
+          "label": "Force du dégradé",
+          "info": "100 % = fondu plein vers la couleur de la page. Baissez pour un dégradé plus transparent sur la photo."
+        }
+      }
+    },
+    "main_404": {
+      "name": "Page 404"
+    },
+    "main_article": {
+      "name": "Article"
+    },
+    "main_blog": {
+      "name": "Blog"
+    },
+    "main_cart": {
+      "name": "Panier",
+      "settings": {
+        "show_free_shipping": {
+          "label": "Afficher la barre de livraison offerte",
+          "info": "Demande un seuil de livraison offerte supérieur à 0 dans Paramètres du thème > Confiance et livraison. À désactiver pour un spa qui ne livre rien."
+        }
+      }
+    },
+    "main_list_collections": {
+      "name": "Liste des collections",
+      "settings": {
+        "per_page": {
+          "label": "Collections par page"
+        }
+      }
+    },
+    "main_page": {
+      "name": "Page"
+    },
+    "main_password": {
+      "name": "Page mot de passe",
+      "settings": {
+        "logo": {
+          "info": "Par défaut, le logo défini dans Paramètres > Marque."
+        },
+        "heading": {
+          "info": "Laisser vide pour afficher « Ouverture prochaine »."
+        },
+        "show_newsletter": {
+          "label": "Afficher l'inscription à la newsletter"
+        }
+      }
+    },
+    "main_product": {
+      "name": "Produit",
+      "settings": {
+        "sticky_atc": {
+          "label": "Bouton d'ajout au panier collant (mobile)"
+        },
+        "fallback_description": {
+          "label": "Description par défaut",
+          "info": "Affichée quand un produit n’a pas de description."
+        },
+        "gallery_position": {
+          "label": "Position des photos",
+          "options": {
+            "left": "Gauche",
+            "right": "Droite"
+          }
+        },
+        "media_width": {
+          "label": "Largeur des photos",
+          "options": {
+            "narrow": "Étroite",
+            "normal": "Normale",
+            "wide": "Large"
+          }
+        },
+        "sticky_media": {
+          "label": "Garder les photos visibles au défilement (ordinateur)"
+        },
+        "show_back_link": {
+          "label": "Afficher le bouton « Retour » (mobile)"
+        },
+        "show_vendor": {
+          "label": "Afficher la marque / le fournisseur"
+        },
+        "show_description": {
+          "label": "Afficher la description du produit"
+        },
+        "show_subscriptions": {
+          "label": "Afficher les options d’abonnement"
+        },
+        "show_quantity": {
+          "label": "Afficher le sélecteur de quantité"
+        },
+        "show_installments": {
+          "label": "Afficher le message de paiement en plusieurs fois"
+        },
+        "show_pickup": {
+          "label": "Afficher la disponibilité en retrait en boutique"
+        }
+      },
+      "blocks": {
+        "all": {
+          "heading": {
+            "label": "Titre"
+          },
+          "content": {
+            "label": "Contenu"
+          },
+          "page": {
+            "label": "Contenu d’une page",
+            "info": "Optionnel : affiche le contenu d’une page (utile pour des détails communs : préparation, conditions)."
+          }
+        },
+        "details": {
+          "name": "Détails dépliables"
+        },
+        "details_modal": {
+          "name": "Détails en fenêtre",
+          "settings": {
+            "button_label": {
+              "label": "Texte du bouton"
+            }
+          }
+        },
+        "text": {
+          "name": "Texte",
+          "settings": {
+            "size": {
+              "label": "Taille du texte",
+              "options": {
+                "small": "Petite",
+                "normal": "Normale",
+                "large": "Grande"
+              }
+            }
+          }
+        },
+        "button": {
+          "name": "Bouton",
+          "settings": {
+            "label": {
+              "label": "Libellé"
+            },
+            "link": {
+              "label": "Lien"
+            },
+            "style": {
+              "label": "Style",
+              "options": {
+                "solid": "Plein",
+                "outline": "Contour"
+              }
+            },
+            "new_tab": {
+              "label": "Ouvrir dans un nouvel onglet"
+            }
+          }
+        }
+      },
+      "headers": {
+        "layout": "Mise en page",
+        "elements": "Éléments à afficher"
+      }
+    },
+    "main_search": {
+      "name": "Résultats de recherche"
+    },
+    "market_content": {
+      "name": "Contenu par marché",
+      "blocks": {
+        "message": {
+          "name": "Message par marché",
+          "settings": {
+            "countries": {
+              "label": "Pays (codes ISO)"
+            },
+            "heading": {
+              "label": "Titre"
+            },
+            "text": {
+              "label": "Texte"
+            },
+            "link_label": {
+              "label": "Libellé du lien"
+            },
+            "link": {
+              "label": "Lien"
+            }
+          }
+        }
+      }
+    },
+    "newsletter": {
+      "name": "Newsletter"
+    },
+    "predictive_search": {
+      "name": "Recherche prédictive"
+    },
+    "pickup_availability": {
+      "name": "Retrait en magasin"
+    },
+    "product_grid": {
+      "name": "Grille de produits",
+      "settings": {
+        "show_header": {
+          "label": "Afficher le titre et la description"
+        },
+        "products_per_page": {
+          "label": "Produits par page"
+        },
+        "enable_filtering": {
+          "label": "Activer les filtres",
+          "info": "Configurez-les dans l'app Search & Discovery."
+        },
+        "filter_layout": {
+          "label": "Disposition (ordinateur)",
+          "options": {
+            "left": "Barre latérale gauche",
+            "right": "Barre latérale droite",
+            "drawer": "Tiroir"
+          }
+        },
+        "mobile_filters": {
+          "label": "Filtres (mobile)",
+          "options": {
+            "drawer": "Tiroir",
+            "accordion": "Accordéon"
+          }
+        },
+        "header_sorting": {
+          "content": "Tri"
+        },
+        "enable_sorting": {
+          "label": "Activer le tri"
+        },
+        "sort_featured": {
+          "label": "Mis en avant"
+        },
+        "sort_best_selling": {
+          "label": "Meilleures ventes"
+        },
+        "sort_title": {
+          "label": "A–Z / Z–A"
+        },
+        "sort_price": {
+          "label": "Prix croissant / décroissant"
+        },
+        "sort_date": {
+          "label": "Date (récent / ancien)"
+        }
+      }
+    },
+    "product_recommendations": {
+      "name": "Recommandations de produits",
+      "settings": {
+        "intent": {
+          "label": "Type de recommandation",
+          "info": "Les produits complémentaires se définissent dans l'app Search & Discovery.",
+          "options": {
+            "related": "Produits similaires",
+            "complementary": "Produits complémentaires"
+          }
+        },
+        "limit": {
+          "label": "Nombre de produits"
+        }
+      }
+    },
+    "reviews": {
+      "name": "Avis",
+      "settings": {
+        "metaobject_type": {
+          "label": "Type de métaobjet des avis",
+          "info": "Voir le README pour créer la définition « review »."
+        },
+        "per_page": {
+          "label": "Avis par page"
+        },
+        "pagination": {
+          "label": "Pagination",
+          "options": {
+            "load_more": "Bouton « Voir plus »",
+            "classic": "Pagination classique"
+          }
+        },
+        "filter_rating": {
+          "label": "Filtre par note"
+        },
+        "filter_type": {
+          "label": "Filtre par type de produit"
+        },
+        "filter_date": {
+          "label": "Filtre par date"
+        },
+        "cta_label": {
+          "info": "Laisser vide pour utiliser le texte traduit par défaut (« Laisser un avis »)."
+        },
+        "cta_link": {
+          "info": "Par défaut : section « Laisser un avis » de cette page (#leave-review)."
+        },
+        "photo_style": {
+          "label": "Style des photos",
+          "options": {
+            "4_3": "Photos 4:3, illustration 16:9",
+            "placeholder": "Tout en 16:9 (compact)"
+          }
+        },
+        "reviews_source": {
+          "label": "Source des avis",
+          "info": "En mode app, ajoutez un bloc d'application dans la section.",
+          "options": {
+            "native": "Avis natifs (sans app)",
+            "app": "App d'avis (Judge.me, Loox…)"
+          }
+        }
+      }
+    },
+    "review_form": {
+      "name": "Laisser un avis",
+      "settings": {
+        "heading": {
+          "info": "Laisser vide pour utiliser le texte traduit par défaut."
+        },
+        "mode": {
+          "label": "Mode de collecte",
+          "options": {
+            "form": "Formulaire intégré (envoyé à l'e-mail de la boutique)",
+            "link": "Lien externe (app d’avis, formulaire…)",
+            "app": "Bloc d'application (Judge.me, Loox…)"
+          }
+        },
+        "external_url": {
+          "label": "Lien externe",
+          "info": "Utilisé en mode « Lien externe »."
+        },
+        "collection": {
+          "label": "Liste des soins",
+          "info": "Produits proposés dans le champ « Soin ». Par défaut : collection « treatments »."
+        }
+      }
+    },
+    "guest_stories": {
+      "name": "Témoignages clients",
+      "settings": {
+        "subheading": {
+          "label": "Sous-titre"
+        },
+        "count": {
+          "label": "Nombre d'avis"
+        },
+        "min_rating": {
+          "label": "Note minimale"
+        },
+        "verified_only": {
+          "label": "Avis vérifiés uniquement"
+        },
+        "show_average": {
+          "label": "Afficher la note moyenne"
+        },
+        "button_link": {
+          "info": "Par défaut : page des avis (/pages/reviews)."
+        }
+      }
+    },
+    "rich_text": {
+      "name": "Texte enrichi"
+    },
+    "scrolling_cards": {
+      "name": "Cartes défilantes",
+      "settings": {
+        "mode": {
+          "label": "Mode",
+          "options": {
+            "fixed_text": "Texte fixe",
+            "fixed_media": "Média fixe"
+          }
+        },
+        "mobile_layout": {
+          "label": "Mobile",
+          "options": {
+            "stack": "Cartes empilées",
+            "horizontal": "Défilement horizontal"
+          }
+        },
+        "header_fixed_content": {
+          "content": "Contenu fixe"
+        },
+        "text": {
+          "label": "Texte (mode texte fixe)"
+        },
+        "button_label": {
+          "label": "Libellé du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton"
+        },
+        "fixed_image": {
+          "label": "Image fixe (mode média fixe)"
+        },
+        "fixed_video": {
+          "label": "Vidéo fixe (prioritaire sur l'image)"
+        }
+      },
+      "blocks": {
+        "card": {
+          "name": "Carte",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "video": {
+              "label": "Vidéo"
+            },
+            "heading": {
+              "label": "Titre"
+            },
+            "text": {
+              "label": "Texte"
+            },
+            "button_label": {
+              "label": "Libellé du bouton"
+            },
+            "button_link": {
+              "label": "Lien du bouton"
+            }
+          }
+        }
+      }
+    },
+    "trust_badges": {
+      "name": "Badges de confiance",
+      "blocks": {
+        "badge": {
+          "name": "Badge",
+          "settings": {
+            "kind": {
+              "label": "Type",
+              "options": {
+                "therapists": "Praticiens certifiés",
+                "products": "Produits premium",
+                "hygiene": "Hygiène garantie",
+                "booking": "Réservation flexible",
+                "gift_cards": "Cartes cadeaux disponibles",
+                "secure": "Paiement sécurisé",
+                "shipping": "Livraison offerte",
+                "returns": "Retours 30 jours",
+                "refund": "Satisfait ou remboursé",
+                "support": "Service client 7j/7"
+              }
+            },
+            "text": {
+              "label": "Texte personnalisé",
+              "info": "Laisser vide pour utiliser le libellé par défaut."
+            }
+          }
+        }
+      }
+    },
+    "treatments": {
+      "name": "Soins",
+      "settings": {
+        "subheading": {
+          "label": "Sous-titre"
+        },
+        "button_label": {
+          "label": "Libellé du bouton par défaut",
+          "info": "Utilisé quand un soin n'a pas de libellé."
+        },
+        "button_link": {
+          "label": "Lien de réservation par défaut",
+          "info": "Votre page de réservation (Fresha, Mindbody, Calendly…). Utilisé quand un soin n'a pas de lien."
+        }
+      },
+      "blocks": {
+        "treatment": {
+          "name": "Soin",
+          "settings": {
+            "title": {
+              "label": "Nom du soin"
+            },
+            "duration": {
+              "label": "Durée"
+            },
+            "product": {
+              "label": "Produit lié (optionnel)",
+              "info": "Utilise le prix du produit (converti pour chaque marché) et renvoie vers sa fiche."
+            },
+            "price": {
+              "label": "Prix",
+              "info": "Affiché si aucun produit n'est lié."
+            },
+            "image": {
+              "label": "Image"
+            },
+            "description": {
+              "label": "Description courte"
+            },
+            "button_label": {
+              "label": "Libellé du bouton"
+            },
+            "button_link": {
+              "label": "Lien de réservation"
+            }
+          }
+        }
+      }
+    },
+    "practitioners": {
+      "name": "Praticiens",
+      "settings": {
+        "subheading": {
+          "label": "Sous-titre"
+        }
+      },
+      "blocks": {
+        "practitioner": {
+          "name": "Praticien",
+          "settings": {
+            "image": {
+              "label": "Photo"
+            },
+            "name": {
+              "label": "Nom"
+            },
+            "specialty": {
+              "label": "Spécialité"
+            },
+            "bio": {
+              "label": "Bio courte"
+            },
+            "instagram": {
+              "label": "Lien Instagram"
+            },
+            "booking_link": {
+              "label": "Lien de réservation",
+              "info": "Optionnel. Affiche un lien « Réserver avec… »."
+            }
+          }
+        }
+      }
+    },
+    "rituals": {
+      "name": "Rituel",
+      "settings": {
+        "subheading": {
+          "label": "Sous-titre"
+        },
+        "layout": {
+          "label": "Disposition",
+          "options": {
+            "horizontal": "Frise horizontale",
+            "vertical": "Frise verticale"
+          }
+        },
+        "button_label": {
+          "label": "Libellé du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton"
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Étape",
+          "settings": {
+            "title": {
+              "label": "Titre"
+            },
+            "duration": {
+              "label": "Durée"
+            },
+            "text": {
+              "label": "Description"
+            },
+            "image": {
+              "label": "Image (optionnelle)"
+            }
+          }
+        }
+      }
+    },
+    "spa_packages": {
+      "name": "Forfaits spa",
+      "settings": {
+        "subheading": {
+          "label": "Sous-titre"
+        },
+        "button_label": {
+          "label": "Libellé du bouton par défaut"
+        },
+        "button_link": {
+          "label": "Lien de réservation par défaut"
+        }
+      },
+      "blocks": {
+        "package": {
+          "name": "Forfait",
+          "settings": {
+            "title": {
+              "label": "Nom du forfait"
+            },
+            "featured": {
+              "label": "Mettre ce forfait en avant"
+            },
+            "badge": {
+              "label": "Badge de mise en avant"
+            },
+            "included": {
+              "label": "Soins inclus",
+              "info": "Un par ligne."
+            },
+            "duration": {
+              "label": "Durée totale"
+            },
+            "product": {
+              "label": "Produit lié (optionnel)",
+              "info": "Utilise le prix et le prix barré du produit, et affiche l'économie automatiquement."
+            },
+            "price": {
+              "label": "Prix",
+              "info": "Affiché si aucun produit n'est lié."
+            },
+            "compare_price": {
+              "label": "Prix d'origine (optionnel)"
+            },
+            "button_label": {
+              "label": "Libellé du bouton"
+            },
+            "button_link": {
+              "label": "Lien de réservation"
+            }
+          }
+        }
+      }
+    },
+    "hours_location": {
+      "name": "Horaires et adresse",
+      "settings": {
+        "address": {
+          "label": "Adresse",
+          "info": "Laisser vide pour utiliser l'adresse de la boutique."
+        },
+        "phone": {
+          "label": "Téléphone",
+          "info": "Laisser vide pour utiliser le téléphone de la boutique."
+        },
+        "email": {
+          "label": "E-mail",
+          "info": "Laisser vide pour utiliser l'e-mail de la boutique."
+        },
+        "image": {
+          "label": "Image de la carte"
+        },
+        "map_link": {
+          "label": "Lien de la carte",
+          "info": "Laisser vide pour générer un lien Google Maps à partir de l'adresse."
+        },
+        "interactive_map": {
+          "label": "Afficher la carte interactive",
+          "info": "La carte ne se charge qu'au clic du visiteur. Aucun cookie tiers avant."
+        }
+      },
+      "blocks": {
+        "hours": {
+          "name": "Horaires d'ouverture",
+          "settings": {
+            "days": {
+              "label": "Jour(s)"
+            },
+            "hours": {
+              "label": "Horaires"
+            }
+          }
+        }
+      }
+    },
+    "faq": {
+      "name": "FAQ",
+      "settings": {
+        "subheading": {
+          "label": "Sous-titre"
+        },
+        "structured_data": {
+          "label": "Ajouter les données structurées FAQ (SEO)",
+          "info": "Aide les moteurs de recherche à comprendre vos questions. À activer sur une seule section FAQ par page."
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Question",
+          "settings": {
+            "question": {
+              "label": "Question"
+            },
+            "answer": {
+              "label": "Réponse"
+            }
+          }
+        }
+      }
+    },
+    "gift_cards": {
+      "name": "Cartes cadeaux",
+      "settings": {
+        "image": {
+          "label": "Image",
+          "info": "Laisser vide pour utiliser l'image du produit carte cadeau."
+        },
+        "product": {
+          "label": "Produit carte cadeau",
+          "info": "Ses montants sont affichés automatiquement."
+        },
+        "image_position": {
+          "label": "Position de l'image",
+          "options": {
+            "left": "Gauche",
+            "right": "Droite"
+          }
+        },
+        "button_label": {
+          "label": "Libellé du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton",
+          "info": "Utilisé si aucun produit n'est sélectionné."
+        }
+      }
+    },
+    "main_contact": {
+      "name": "Page contact",
+      "settings": {
+        "fallback_title": {
+          "label": "Titre (si la page n'en a pas)"
+        },
+        "info_heading": {
+          "label": "Titre des informations"
+        }
+      }
+    },
+    "product_reviews": {
+      "name": "Avis du produit",
+      "settings": {
+        "metaobject_type": {
+          "label": "Source des avis (type de métaobjet)"
+        },
+        "count": {
+          "label": "Nombre d’avis"
+        }
+      }
+    },
+    "spa_story": {
+      "name": "Histoire du spa",
+      "settings": {
+        "eyebrow": {
+          "label": "Sur-titre"
+        },
+        "text": {
+          "label": "Texte de l’histoire"
+        },
+        "image": {
+          "label": "Photo",
+          "info": "Photo en portrait (4:5), idéalement 1200×1500."
+        },
+        "image_position": {
+          "label": "Position de la photo",
+          "options": {
+            "left": "Gauche",
+            "right": "Droite"
+          }
+        },
+        "signature_name": {
+          "label": "Nom de la signature"
+        },
+        "signature_role": {
+          "label": "Rôle de la signature"
+        }
+      },
+      "blocks": {
+        "milestone": {
+          "name": "Étape",
+          "settings": {
+            "year": {
+              "label": "Année"
+            },
+            "text": {
+              "label": "Texte"
+            }
+          }
+        }
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Couleurs",
+      "settings": {
+        "color_schemes": {
+          "background": {
+            "label": "Fond"
+          },
+          "text": {
+            "label": "Texte"
+          },
+          "muted": {
+            "label": "Texte secondaire"
+          },
+          "border": {
+            "label": "Bordures"
+          },
+          "accent": {
+            "label": "Accent"
+          },
+          "button": {
+            "label": "Bouton"
+          },
+          "button_label": {
+            "label": "Texte du bouton"
+          },
+          "background_gradient": {
+            "label": "Dégradé de fond (optionnel)"
+          }
+        },
+        "default_scheme": {
+          "label": "Schéma par défaut du site"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typographie",
+      "settings": {
+        "type_heading_font": {
+          "label": "Police des titres"
+        },
+        "type_body_font": {
+          "label": "Police du texte"
+        },
+        "type_body_size": {
+          "label": "Taille du texte"
+        },
+        "type_heading_scale": {
+          "label": "Échelle des titres"
+        },
+        "heading_uppercase": {
+          "label": "Titres en majuscules"
+        },
+        "heading_letter_spacing": {
+          "label": "Espacement des lettres (titres)",
+          "info": "En centièmes d'em (ex. 5 = 0,05em)"
+        },
+        "type_display_font": {
+          "label": "Police display",
+          "info": "Grands titres (H1 et H2). La police des titres sert aux titres plus petits."
+        }
+      }
+    },
+    "layout": {
+      "name": "Mise en page",
+      "settings": {
+        "page_width": {
+          "label": "Largeur de page"
+        },
+        "gutter": {
+          "label": "Marges latérales"
+        },
+        "section_spacing": {
+          "label": "Espacement vertical des sections"
+        },
+        "radius": {
+          "label": "Arrondi des cartes et champs"
+        }
+      }
+    },
+    "buttons": {
+      "name": "Boutons",
+      "settings": {
+        "button_radius": {
+          "label": "Arrondi des boutons"
+        },
+        "button_uppercase": {
+          "label": "Texte en majuscules"
+        },
+        "button_weight": {
+          "label": "Graisse",
+          "options": {
+            "400": "Normal",
+            "500": "Moyen",
+            "600": "Semi-gras",
+            "700": "Gras"
+          }
+        }
+      }
+    },
+    "accessibility": {
+      "name": "Accessibilité",
+      "settings": {
+        "paragraph__1": {
+          "content": "Les palettes par défaut respectent le contraste AAA (7:1). Si vous les modifiez, vérifiez vos contrastes."
+        },
+        "focus_color": {
+          "label": "Couleur du contour de focus"
+        },
+        "focus_width": {
+          "label": "Épaisseur du contour de focus"
+        }
+      }
+    },
+    "animations_performance": {
+      "name": "Animations et performance",
+      "settings": {
+        "enable_animations": {
+          "label": "Activer les animations"
+        },
+        "auto_reduce_motion": {
+          "label": "Désactiver automatiquement les animations sur appareils lents",
+          "info": "Détecte : préférence de mouvement réduit, économie de données, réseau 2G/3G, mémoire ≤ 2 Go, ≤ 2 cœurs."
+        },
+        "animation_speed": {
+          "label": "Durée des transitions"
+        },
+        "paragraph__1": {
+          "content": "Budget performance : le JS du thème reste sous 50 Ko. Images en lazy-loading, CSS critique inline."
+        }
+      }
+    },
+    "trust_shipping": {
+      "name": "Confiance et livraison",
+      "settings": {
+        "free_shipping_threshold": {
+          "label": "Seuil de livraison offerte (devise de la boutique)",
+          "info": "0 = livraison toujours offerte"
+        },
+        "return_days": {
+          "label": "Jours de retour"
+        }
+      }
+    },
+    "cart": {
+      "name": "Panier",
+      "settings": {
+        "cart_type": {
+          "label": "Type de panier",
+          "options": {
+            "drawer": "Tiroir latéral",
+            "page": "Page panier"
+          }
+        }
+      }
+    },
+    "social_media": {
+      "name": "Réseaux sociaux",
+      "settings": {
+        "social_instagram": {
+          "label": "Instagram"
+        },
+        "social_facebook": {
+          "label": "Facebook"
+        },
+        "social_tiktok": {
+          "label": "TikTok"
+        },
+        "social_pinterest": {
+          "label": "Pinterest"
+        },
+        "social_youtube": {
+          "label": "YouTube"
+        }
+      }
+    },
+    "markets": {
+      "name": "Marchés",
+      "settings": {
+        "paragraph__1": {
+          "content": "Couleurs, polices et message d'annonce différents selon le pays détecté (Shopify Markets)."
+        },
+        "header_market_1": {
+          "content": "Marché 1"
+        },
+        "market_1_codes": {
+          "label": "Pays (codes ISO)",
+          "info": "Ex. FR,BE — vide = inactif"
+        },
+        "market_1_message": {
+          "label": "Message d'annonce du marché"
+        },
+        "market_1_accent": {
+          "label": "Couleur d'accent du marché"
+        },
+        "market_1_override_fonts": {
+          "label": "Utiliser d'autres polices pour ce marché"
+        },
+        "market_1_heading_font": {
+          "label": "Police des titres"
+        },
+        "market_1_body_font": {
+          "label": "Police du texte"
+        },
+        "header_market_2": {
+          "content": "Marché 2"
+        },
+        "market_2_codes": {
+          "label": "Pays (codes ISO)",
+          "info": "Ex. FR,BE — vide = inactif"
+        },
+        "market_2_message": {
+          "label": "Message d'annonce du marché"
+        },
+        "market_2_accent": {
+          "label": "Couleur d'accent du marché"
+        },
+        "market_2_override_fonts": {
+          "label": "Utiliser d'autres polices pour ce marché"
+        },
+        "market_2_heading_font": {
+          "label": "Police des titres"
+        },
+        "market_2_body_font": {
+          "label": "Police du texte"
+        },
+        "header_market_3": {
+          "content": "Marché 3"
+        },
+        "market_3_codes": {
+          "label": "Pays (codes ISO)",
+          "info": "Ex. FR,BE — vide = inactif"
+        },
+        "market_3_message": {
+          "label": "Message d'annonce du marché"
+        },
+        "market_3_accent": {
+          "label": "Couleur d'accent du marché"
+        },
+        "market_3_override_fonts": {
+          "label": "Utiliser d'autres polices pour ce marché"
+        },
+        "market_3_heading_font": {
+          "label": "Police des titres"
+        },
+        "market_3_body_font": {
+          "label": "Police du texte"
+        }
+      }
+    },
+    "favicon_social_sharing": {
+      "name": "Favicon et partage",
+      "settings": {
+        "favicon": {
+          "label": "Favicon (PNG 32×32)"
+        },
+        "social_share_image": {
+          "label": "Image de partage réseaux sociaux"
+        }
+      }
+    }
+  }
+}

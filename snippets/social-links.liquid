@@ -1,0 +1,10 @@
+{%- comment -%} Icônes de réseaux sociaux (URLs dans Réglages du thème > Réseaux sociaux). {%- endcomment -%}
+<ul class="social" role="list">
+  {%- assign nets = 'instagram,facebook,tiktok,pinterest,youtube' | split: ',' -%}
+  {%- for n in nets -%}
+    {%- assign key = 'social_' | append: n -%}
+    {%- if settings[key] != blank -%}
+      <li><a href="{{ settings[key] }}" target="_blank" rel="noopener noreferrer">{% render 'icon', name: n %}<span class="visually-hidden">{{ n | capitalize }} ({{ 'general.new_tab' | t }})</span></a></li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

@@ -1,0 +1,116 @@
+{%- comment -%}
+  Aura Wellness — sections/spa-story.liquid
+  L'histoire du spa : photo + texte sincère + jalons (blocs) + signature de la fondatrice.
+  Sans photo : illustration de remplacement. 0 JS, mobile d'abord (320 px).
+{%- endcomment -%}
+<section class="spa-story color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="ss-{{ section.id }}">
+  <div class="page-width spa-story__grid spa-story__grid--{{ section.settings.image_position }}">
+
+    <div class="spa-story__media arch">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 900, height: 1125, crop: 'center' | image_tag: loading: 'lazy', widths: '450,675,900', sizes: '(min-width: 990px) 40vw, 90vw', alt: section.settings.image.alt | default: section.settings.heading }}
+      {%- else -%}
+        {% render 'placeholder', type: 'editorial', ratio: '4/5' %}
+      {%- endif -%}
+    </div>
+
+    <div class="spa-story__body" data-reveal>
+      {%- if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{% endif -%}
+      <h2 id="ss-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank %}<div class="rte spa-story__text">{{ section.settings.text }}</div>{% endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ol class="spa-story__timeline" role="list">
+          {%- for block in section.blocks -%}
+            <li class="spa-story__step" {{ block.shopify_attributes }}>
+              {%- if block.settings.year != blank %}<span class="spa-story__year">{{ block.settings.year }}</span>{% endif -%}
+              <div>
+                {%- if block.settings.heading != blank %}<h3>{{ block.settings.heading }}</h3>{% endif -%}
+                {%- if block.settings.text != blank %}<p>{{ block.settings.text }}</p>{% endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+
+      {%- if section.settings.signature_name != blank -%}
+        <p class="spa-story__signature">{{ section.settings.signature_name }}
+          {%- if section.settings.signature_role != blank %}<span>{{ section.settings.signature_role }}</span>{% endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.spa_story.name",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.spa_story.settings.eyebrow.label", "default": "Our story" },
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "A sanctuary born from one quiet morning" },
+    { "type": "richtext", "id": "text", "label": "t:sections.spa_story.settings.text.label", "default": "<p>Every spa has a beginning. Ours started with a simple wish: that caring for yourself should feel like coming home.</p>" },
+    { "type": "image_picker", "id": "image", "label": "t:sections.spa_story.settings.image.label", "info": "t:sections.spa_story.settings.image.info" },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.spa_story.settings.image_position.label",
+      "options": [
+        { "value": "left", "label": "t:sections.spa_story.settings.image_position.options.left" },
+        { "value": "right", "label": "t:sections.spa_story.settings.image_position.options.right" }
+      ],
+      "default": "left"
+    },
+    { "type": "text", "id": "signature_name", "label": "t:sections.spa_story.settings.signature_name.label", "default": "Anaïs Moreau" },
+    { "type": "text", "id": "signature_role", "label": "t:sections.spa_story.settings.signature_role.label", "default": "Founder" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-3" },
+    { "type": "header", "content": "t:sections.all.header_spacing.content" },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        { "value": "none", "label": "t:sections.all.spacing_top.options.none" },
+        { "value": "compact", "label": "t:sections.all.spacing_top.options.compact" },
+        { "value": "normal", "label": "t:sections.all.spacing_top.options.normal" },
+        { "value": "airy", "label": "t:sections.all.spacing_top.options.airy" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        { "value": "none", "label": "t:sections.all.spacing_bottom.options.none" },
+        { "value": "compact", "label": "t:sections.all.spacing_bottom.options.compact" },
+        { "value": "normal", "label": "t:sections.all.spacing_bottom.options.normal" },
+        { "value": "airy", "label": "t:sections.all.spacing_bottom.options.airy" }
+      ],
+      "default": "normal"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "milestone",
+      "name": "t:sections.spa_story.blocks.milestone.name",
+      "limit": 5,
+      "settings": [
+        { "type": "text", "id": "year", "label": "t:sections.spa_story.blocks.milestone.settings.year.label", "default": "2012" },
+        { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "The first room" },
+        { "type": "textarea", "id": "text", "label": "t:sections.spa_story.blocks.milestone.settings.text.label", "default": "A single treatment room, two towels and a lot of heart." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.spa_story.name",
+      "blocks": [
+        { "type": "milestone" },
+        { "type": "milestone", "settings": { "year": "2018", "heading": "Our signature ritual", "text": "Born from a year of listening to our guests." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

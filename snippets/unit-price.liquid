@@ -1,0 +1,6 @@
+{%- comment -%} Prix unitaire (ex. 12,00 €/100 ml). Usage : {% render 'unit-price', unit_price: variant.unit_price, measurement: variant.unit_price_measurement %} {%- endcomment -%}
+<small class="price__unit">
+  <span class="visually-hidden">{{ 'products.unit_price' | t }}</span>
+  {{- unit_price | money }}<span aria-hidden="true">/</span><span class="visually-hidden">&nbsp;{{ 'products.unit_price_separator' | t }}&nbsp;</span>
+  {%- if measurement.reference_value != 1 %}{{ measurement.reference_value }}{% endif %}{{ measurement.reference_unit -}}
+</small>

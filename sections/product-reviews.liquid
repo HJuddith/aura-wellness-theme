@@ -1,0 +1,137 @@
+{%- comment -%}
+  Aura Wellness — sections/product-reviews.liquid
+  Avis clients du produit affiché UNIQUEMENT : métaobjets "review" dont le champ product (référence produit)
+  correspond au produit courant. Mêmes champs que page.reviews : rating, title, body, author, verified.
+  Section masquée s'il n'y a aucun avis pour ce produit (message d'aide dans l'éditeur de thème).
+{%- endcomment -%}
+{%- liquid
+  assign mtype = section.settings.metaobject_type | default: 'review'
+  assign entries = shop.metaobjects[mtype]
+  assign total = 0
+  assign sum = 0
+  assign shown = 0
+-%}
+{%- capture cards -%}
+  {%- for r in entries.values -%}
+    {%- liquid
+      assign rp = r.product.value
+      if rp.id != product.id and rp.handle != product.handle
+        continue
+      endif
+      assign rv = r.rating.value
+      assign rating = rv.value | default: rv | plus: 0
+      assign total = total | plus: 1
+      assign sum = sum | plus: rating
+      if shown >= section.settings.count
+        continue
+      endif
+      assign shown = shown | plus: 1
+    -%}
+    <li class="review">
+      <div class="review__head">{% render 'stars', rating: rating %}
+        {%- if r.verified.value %}<span class="badge">{{ 'reviews.verified' | t }}</span>{% endif -%}</div>
+      {%- if r.title != blank %}<h3>{{ r.title }}</h3>{% endif -%}
+      <p class="guest-stories__body">{{ r.body | escape }}</p>
+      <p class="review__meta"><strong>{{ r.author }}</strong></p>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if total > 0 -%}
+  {%- assign avg = sum | times: 1.0 | divided_by: total | round: 1 -%}
+  <section class="reviews product-reviews color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="pr-{{ section.id }}">
+    <div class="page-width">
+      <header class="reviews__header">
+        <h2 id="pr-{{ section.id }}">{{ section.settings.heading }}</h2>
+        <div class="reviews__summary">
+          <p class="reviews__avg">{{ avg }}<span> / 5</span></p>
+          {% render 'stars', rating: avg %}
+          <p class="muted">{{ 'reviews.count' | t: count: total }}</p>
+        </div>
+      </header>
+      <ul class="reviews__list" role="list">{{ cards }}</ul>
+    </div>
+  </section>
+{%- else -%}
+  <section class="reviews product-reviews color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="pr-{{ section.id }}">
+    <div class="page-width">
+      <header class="reviews__header">
+        <h2 id="pr-{{ section.id }}">{{ section.settings.heading }}</h2>
+        <p class="muted">{{ 'reviews.product_empty' | t }}</p>
+        {%- assign review_url = pages.reviews.url | default: routes.root_url -%}
+        <a class="btn btn--outline btn--small" href="{{ review_url }}#leave-review">{{ 'reviews.write_review' | t }}</a>
+      </header>
+      {%- if request.design_mode -%}<p class="editor-notice" role="note">{{ 'reviews.product_none' | t }}</p>{%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.product_reviews.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "Customer reviews"
+    },
+    {
+      "type": "text",
+      "id": "metaobject_type",
+      "label": "t:sections.product_reviews.settings.metaobject_type.label",
+      "default": "review"
+    },
+    {
+      "type": "range",
+      "id": "count",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "t:sections.product_reviews.settings.count.label",
+      "default": 6
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        { "value": "none", "label": "t:sections.all.spacing_top.options.none" },
+        { "value": "compact", "label": "t:sections.all.spacing_top.options.compact" },
+        { "value": "normal", "label": "t:sections.all.spacing_top.options.normal" },
+        { "value": "airy", "label": "t:sections.all.spacing_top.options.airy" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        { "value": "none", "label": "t:sections.all.spacing_bottom.options.none" },
+        { "value": "compact", "label": "t:sections.all.spacing_bottom.options.compact" },
+        { "value": "normal", "label": "t:sections.all.spacing_bottom.options.normal" },
+        { "value": "airy", "label": "t:sections.all.spacing_bottom.options.airy" }
+      ],
+      "default": "normal"
+    }
+  ],
+  "enabled_on": { "templates": ["product"] },
+  "presets": [
+    {
+      "name": "t:sections.product_reviews.name"
+    }
+  ]
+}
+{% endschema %}

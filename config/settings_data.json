@@ -1,0 +1,315 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "default_scheme": "scheme-1",
+    "type_heading_font": "cormorant_n6",
+    "type_body_font": "dm_sans_n4",
+    "type_body_size": 17,
+    "type_heading_scale": 120,
+    "heading_uppercase": false,
+    "heading_letter_spacing": 2,
+    "page_width": 1320,
+    "gutter": 24,
+    "section_spacing": 112,
+    "radius": 0,
+    "button_radius": 0,
+    "button_uppercase": true,
+    "button_weight": "500",
+    "focus_color": "#3B82F6",
+    "focus_width": 3,
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#E6D5BC",
+          "text": "#2B1D14",
+          "muted": "#4E3A2B",
+          "border": "#CDB898",
+          "accent": "#523809",
+          "button": "#2B1D14",
+          "button_label": "#D4B06A",
+          "background_gradient": ""
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#241810",
+          "text": "#EADBC4",
+          "muted": "#CDB898",
+          "border": "#4A3426",
+          "accent": "#D4B06A",
+          "button": "#D4B06A",
+          "button_label": "#241810",
+          "background_gradient": ""
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#C9B092",
+          "text": "#1E140D",
+          "muted": "#33241A",
+          "border": "#AD9273",
+          "accent": "#36240A",
+          "button": "#1E140D",
+          "button_label": "#D4B06A",
+          "background_gradient": ""
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#D8C3A5",
+          "text": "#2B1D14",
+          "muted": "#3F2E25",
+          "border": "#BFA684",
+          "accent": "#45300A",
+          "button": "#2B1D14",
+          "button_label": "#D4B06A",
+          "background_gradient": ""
+        }
+      }
+    },
+    "enable_animations": true,
+    "auto_reduce_motion": true,
+    "animation_speed": 250,
+    "free_shipping_threshold": 60,
+    "return_days": 30,
+    "cart_type": "drawer",
+    "market_1_codes": "",
+    "market_1_message": "Gift cards available — give the gift of calm",
+    "market_2_codes": "",
+    "market_2_message": "Book your spa ritual today",
+    "market_3_codes": "",
+    "market_3_message": "Gift cards available — give the gift of calm",
+    "social_instagram": "https://instagram.com/aurawellness.spa",
+    "social_facebook": "https://facebook.com/AuraWellnessSpa",
+    "social_pinterest": "https://pinterest.com/AuraWellnessSpa",
+    "social_tiktok": "https://tiktok.com/@aurawellness.spa",
+    "type_display_font": "cormorant_n5"
+  },
+  "presets": {
+    "Aura Wellness": {
+      "default_scheme": "scheme-1",
+      "type_display_font": "cormorant_n5",
+      "type_heading_font": "cormorant_n6",
+      "type_body_font": "dm_sans_n4",
+      "type_body_size": 17,
+      "type_heading_scale": 120,
+      "heading_uppercase": false,
+      "heading_letter_spacing": 2,
+      "page_width": 1320,
+      "gutter": 24,
+      "section_spacing": 112,
+      "radius": 0,
+      "button_radius": 0,
+      "button_uppercase": true,
+      "button_weight": "500",
+      "focus_color": "#3B82F6",
+      "focus_width": 3,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#E6D5BC",
+            "text": "#2B1D14",
+            "muted": "#4E3A2B",
+            "border": "#CDB898",
+            "accent": "#523809",
+            "button": "#2B1D14",
+            "button_label": "#D4B06A",
+            "background_gradient": ""
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#241810",
+            "text": "#EADBC4",
+            "muted": "#CDB898",
+            "border": "#4A3426",
+            "accent": "#D4B06A",
+            "button": "#D4B06A",
+            "button_label": "#241810",
+            "background_gradient": ""
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#C9B092",
+            "text": "#1E140D",
+            "muted": "#33241A",
+            "border": "#AD9273",
+            "accent": "#36240A",
+            "button": "#1E140D",
+            "button_label": "#D4B06A",
+            "background_gradient": ""
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#D8C3A5",
+            "text": "#2B1D14",
+            "muted": "#3F2E25",
+            "border": "#BFA684",
+            "accent": "#45300A",
+            "button": "#2B1D14",
+            "button_label": "#D4B06A",
+            "background_gradient": ""
+          }
+        }
+      },
+      "social_instagram": "https://instagram.com/aurawellness.spa",
+      "social_facebook": "https://facebook.com/AuraWellnessSpa",
+      "social_pinterest": "https://pinterest.com/AuraWellnessSpa",
+      "social_tiktok": "https://tiktok.com/@aurawellness.spa"
+    },
+    "Organic Retreat": {
+      "default_scheme": "scheme-1",
+      "type_heading_font": "lora_n4",
+      "type_body_font": "nunito_sans_n4",
+      "type_body_size": 16,
+      "type_heading_scale": 100,
+      "heading_uppercase": false,
+      "heading_letter_spacing": 0,
+      "page_width": 1320,
+      "gutter": 24,
+      "section_spacing": 64,
+      "radius": 12,
+      "button_radius": 40,
+      "button_uppercase": false,
+      "button_weight": "600",
+      "focus_color": "#3B82F6",
+      "focus_width": 3,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#D8F3E6",
+            "text": "#06281A",
+            "muted": "#1E4B36",
+            "border": "#A8DDC4",
+            "accent": "#0B7A55",
+            "button": "#0B7A55",
+            "button_label": "#FFFFFF",
+            "background_gradient": ""
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#A6E3C6",
+            "text": "#052016",
+            "muted": "#164030",
+            "border": "#7CCBA6",
+            "accent": "#076A47",
+            "button": "#076A47",
+            "button_label": "#FFFFFF",
+            "background_gradient": ""
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#ECFAF3",
+            "text": "#06281A",
+            "muted": "#1E4B36",
+            "border": "#BFE8D3",
+            "accent": "#0B7A55",
+            "button": "#0B7A55",
+            "button_label": "#FFFFFF",
+            "background_gradient": ""
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#0A5C45",
+            "text": "#FFFFFF",
+            "muted": "#D2F5E4",
+            "border": "#1D7D61",
+            "accent": "#5FF0B4",
+            "button": "#5FF0B4",
+            "button_label": "#05301F",
+            "background_gradient": ""
+          }
+        }
+      },
+      "social_instagram": "https://instagram.com/aurawellness.spa",
+      "social_facebook": "https://facebook.com/AuraWellnessSpa",
+      "social_pinterest": "https://pinterest.com/AuraWellnessSpa",
+      "social_tiktok": "https://tiktok.com/@aurawellness.spa"
+    },
+    "Coastal Escape": {
+      "default_scheme": "scheme-1",
+      "type_heading_font": "josefin_sans_n4",
+      "type_body_font": "karla_n4",
+      "type_body_size": 17,
+      "type_heading_scale": 100,
+      "heading_uppercase": true,
+      "heading_letter_spacing": 8,
+      "page_width": 1440,
+      "gutter": 28,
+      "section_spacing": 96,
+      "radius": 4,
+      "button_radius": 4,
+      "button_uppercase": true,
+      "button_weight": "500",
+      "focus_color": "#0284C7",
+      "focus_width": 3,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#D3F1F0",
+            "text": "#062B33",
+            "muted": "#1C4B55",
+            "border": "#A3DEDC",
+            "accent": "#0A6F79",
+            "button": "#0A6F79",
+            "button_label": "#FFFFFF",
+            "background_gradient": "radial-gradient(ellipse at 18% -10%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0) 52%), radial-gradient(ellipse at 100% 110%, rgba(110,225,225,0.38) 0%, rgba(110,225,225,0) 58%), linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 60%)"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#9ADDDA",
+            "text": "#04262D",
+            "muted": "#134550",
+            "border": "#6FC5C2",
+            "accent": "#075A63",
+            "button": "#075A63",
+            "button_label": "#FFFFFF",
+            "background_gradient": "linear-gradient(118deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0.30) 52%, rgba(255,255,255,0) 72%), radial-gradient(circle at 92% 108%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 55%)"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#E9FAF9",
+            "text": "#062B33",
+            "muted": "#1C4B55",
+            "border": "#BDE6E4",
+            "accent": "#0A6F79",
+            "button": "#0A6F79",
+            "button_label": "#FFFFFF",
+            "background_gradient": "radial-gradient(ellipse at 85% -10%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 50%), radial-gradient(ellipse at 0% 110%, rgba(150,230,230,0.35) 0%, rgba(150,230,230,0) 56%)"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#0B6B73",
+            "text": "#FFFFFF",
+            "muted": "#D3F4F2",
+            "border": "#25878F",
+            "accent": "#7AF0E6",
+            "button": "#7AF0E6",
+            "button_label": "#04353B",
+            "background_gradient": "radial-gradient(circle at 10% -8%, rgba(122,240,230,0.16) 0%, rgba(122,240,230,0) 52%), radial-gradient(circle at 100% 108%, rgba(122,240,230,0.14) 0%, rgba(122,240,230,0) 56%), linear-gradient(118deg, rgba(255,255,255,0) 42%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 58%)"
+          }
+        }
+      },
+      "social_instagram": "https://instagram.com/aurawellness.spa",
+      "social_facebook": "https://facebook.com/AuraWellnessSpa",
+      "social_pinterest": "https://pinterest.com/AuraWellnessSpa",
+      "social_tiktok": "https://tiktok.com/@aurawellness.spa"
+    }
+  }
+}

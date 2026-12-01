@@ -1,0 +1,128 @@
+{%- comment -%}
+  Aura Wellness — Badges de confiance natifs. Plaçable partout (accueil, produit, panier…).
+  Valeurs (seuil livraison offerte, jours de retour) : Réglages du thème > Confiance & livraison.
+{%- endcomment -%}
+<section class="trust color-{{ section.settings.color_scheme }}" aria-label="{{ 'trust.label' | t }}">
+  <div class="page-width">
+    <ul class="trust-badges" role="list">
+      {%- for block in section.blocks -%}
+        {% render 'trust-badge', kind: block.settings.kind, text: block.settings.text %}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.trust_badges.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "t:sections.trust_badges.blocks.badge.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "kind",
+          "label": "t:sections.trust_badges.blocks.badge.settings.kind.label",
+          "options": [
+            {
+              "value": "therapists",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.therapists"
+            },
+            {
+              "value": "products",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.products"
+            },
+            {
+              "value": "hygiene",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.hygiene"
+            },
+            {
+              "value": "booking",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.booking"
+            },
+            {
+              "value": "gift_cards",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.gift_cards"
+            },
+            {
+              "value": "secure",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.secure"
+            },
+            {
+              "value": "shipping",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.shipping"
+            },
+            {
+              "value": "returns",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.returns"
+            },
+            {
+              "value": "refund",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.refund"
+            },
+            {
+              "value": "support",
+              "label": "t:sections.trust_badges.blocks.badge.settings.kind.options.support"
+            }
+          ],
+          "default": "therapists"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.trust_badges.blocks.badge.settings.text.label",
+          "info": "t:sections.trust_badges.blocks.badge.settings.text.info"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "t:sections.trust_badges.name",
+      "blocks": [
+        {
+          "type": "badge",
+          "settings": {
+            "kind": "therapists"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "kind": "products"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "kind": "hygiene"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "kind": "booking"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "kind": "gift_cards"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

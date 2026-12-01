@@ -1,0 +1,40 @@
+{%- comment -%}
+  Retrait en magasin. Usage : {% render 'pickup-availability', variant: variant %}
+  Rien n'est rendu si aucun point de retrait n'est activé pour la variante.
+{%- endcomment -%}
+{%- assign pickups = variant.store_availabilities | where: 'pick_up_enabled', true -%}
+{%- if pickups.size > 0 -%}
+  {%- assign first = pickups.first -%}
+  <div class="pickup">
+    <span class="pickup__icon{% unless first.available %} pickup__icon--off{% endunless %}">{% if first.available %}{% render 'icon', name: 'check', size: 18 %}{% else %}{% render 'icon', name: 'close', size: 18 %}{% endif %}</span>
+    <div>
+      <p class="pickup__status">
+        {%- if first.available -%}
+          {{ 'products.pickup.available_at_html' | t: location: first.location.name }}
+        {%- else -%}
+          {{ 'products.pickup.unavailable_at_html' | t: location: first.location.name }}
+        {%- endif -%}
+      </p>
+      {%- if first.available and first.pick_up_time != blank %}<p class="pickup__time">{{ first.pick_up_time }}</p>{% endif -%}
+      <details class="pickup__details">
+        <summary>{% if pickups.size > 1 %}{{ 'products.pickup.check_other' | t }}{% else %}{{ 'products.pickup.view_store' | t }}{% endif %}</summary>
+        <ul class="pickup__list" role="list">
+          {%- for a in pickups -%}
+            <li>
+              <p class="pickup__name">{{ a.location.name }}</p>
+              <p class="pickup__state">
+                {%- if a.available -%}
+                  {{ 'products.pickup.available' | t }}{% if a.pick_up_time != blank %} · {{ a.pick_up_time }}{% endif %}
+                {%- else -%}
+                  {{ 'products.pickup.unavailable' | t }}
+                {%- endif -%}
+              </p>
+              <address>{{ a.location.address | format_address }}</address>
+              {%- if a.location.address.phone != blank %}<p><a href="tel:{{ a.location.address.phone | remove: ' ' }}">{{ a.location.address.phone }}</a></p>{% endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </details>
+    </div>
+  </div>
+{%- endif -%}

@@ -1,0 +1,120 @@
+{%- comment -%}
+  DESIGN TOKENS — toutes les variables CSS du thème.
+  Inclut : couleurs (schémas), typographies, espacements, focus AAA,
+  surcharges par marché.
+{%- endcomment -%}
+{%- assign country = localization.country.iso_code -%}
+{%- assign display_font = settings.type_display_font | default: settings.type_heading_font -%}
+<style>
+  {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+  {{ settings.type_body_font | font_face: font_display: 'swap' }}
+  {%- if settings.type_display_font != blank %}{{ display_font | font_face: font_display: 'swap' }}{% endif %}
+  {%- assign display_italic = display_font | font_modify: 'style', 'italic' -%}
+  {%- if display_italic %}{{ display_italic | font_face: font_display: 'swap' }}{% endif %}
+  {%- for i in (1..3) -%}
+    {%- assign ck = 'market_' | append: i | append: '_codes' -%}
+    {%- assign codes = settings[ck] | upcase | remove: ' ' | split: ',' -%}
+    {%- if codes contains country -%}
+      {%- assign ok = 'market_' | append: i | append: '_override_fonts' -%}
+      {%- assign hk = 'market_' | append: i | append: '_heading_font' -%}
+      {%- assign bk = 'market_' | append: i | append: '_body_font' -%}
+      {%- if settings[ok] %}{{ settings[hk] | font_face: font_display: 'swap' }}{{ settings[bk] | font_face: font_display: 'swap' }}{% endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  :root {
+    --font-heading: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    --font-heading-weight: {{ settings.type_heading_font.weight }};
+    --font-display: {{ display_font.family }}, {{ display_font.fallback_families }};
+    --font-display-weight: {{ display_font.weight }};
+    --font-body: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    --font-body-size: {{ settings.type_body_size }}px;
+    --heading-scale: {{ settings.type_heading_scale | divided_by: 100.0 }};
+    --heading-transform: {% if settings.heading_uppercase %}uppercase{% else %}none{% endif %};
+    --letter-spacing-heading: {{ settings.heading_letter_spacing | divided_by: 100.0 }}em;
+
+    --page-width: {{ settings.page_width }}px;
+    --gutter: {{ settings.gutter }}px;
+    --space-section: {{ settings.section_spacing }}px;
+    --space-section-mobile: {{ settings.section_spacing | times: 0.6 | round }}px;
+    --radius: {{ settings.radius }}px;
+    --btn-radius: {{ settings.button_radius }}px;
+    --btn-transform: {% if settings.button_uppercase %}uppercase{% else %}none{% endif %};
+    --btn-weight: {{ settings.button_weight }};
+    --header-h: 72px;
+
+    --focus-color: {{ settings.focus_color }};
+    --focus-width: {{ settings.focus_width }}px;
+    --touch-target: 44px;
+    {%- comment -%} Système d'animations : 3 durées (150/300/500 ms avec la vitesse par défaut) + 1 easing {%- endcomment -%}
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: {{ settings.animation_speed | times: 0.5 | round }}ms;
+    --transition: {{ settings.animation_speed }}ms;
+    --transition-slow: {{ settings.animation_speed | times: 5 | divided_by: 3 }}ms;
+
+    --space-1: 8px; --space-2: 16px; --space-3: 32px; --space-4: 64px; --space-5: 96px; --space-6: 128px;
+    --shadow-1: 0 1px 2px rgba(0,0,0,.06), 0 6px 16px -8px rgba(0,0,0,.18);
+    --shadow-2: 0 2px 6px rgba(0,0,0,.08), 0 22px 44px -18px rgba(0,0,0,.35);
+  }
+
+  {%- comment -%} Un bloc de variables par schéma de couleurs (classe .color-scheme-N) {%- endcomment -%}
+  {%- assign danger_list = '#C62828,#9B1C1C,#6F0E0E,#FFB3AB,#FFD6D2' | split: ',' -%}
+  {%- assign promo_list = '#0F7A3D,#0B6030,#064A22,#86E3A8,#C8F5D8' | split: ',' -%}
+  {%- for scheme in settings.color_schemes -%}
+    {%- assign s = scheme.settings -%}
+    .color-{{ scheme.id }}{
+      --color-bg: {{ s.background }};
+      --color-text: {{ s.text }};
+      --color-muted: {{ s.muted }};
+      --color-border: {{ s.border }};
+      --color-accent: {{ s.accent }};
+      --color-button: {{ s.button }};
+      --color-button-label: {{ s.button_label }};
+      {%- assign danger = '#FFD6D2' -%}
+      {%- for cand in danger_list -%}{%- assign ct = s.background | color_contrast: cand -%}{%- if ct >= 4.6 -%}{%- assign danger = cand -%}{%- break -%}{%- endif -%}{%- endfor -%}
+      {%- assign promo = '#C8F5D8' -%}
+      {%- for cand in promo_list -%}{%- assign ct = s.background | color_contrast: cand -%}{%- if ct >= 4.6 -%}{%- assign promo = cand -%}{%- break -%}{%- endif -%}{%- endfor -%}
+      --color-danger: {{ danger }};
+      --color-promo: {{ promo }};
+      background-color: var(--color-bg);
+      {%- if s.background_gradient != blank %}
+      background-image: {{ s.background_gradient }};
+      {%- endif %}
+      {%- if s.background_gradient != blank %}
+      --btn-gloss: linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.08) 48%, rgba(255,255,255,0) 52%);
+      --glow: 0 14px 34px -14px color-mix(in srgb, {{ s.accent }} 70%, transparent);
+      {%- else %}
+      --btn-gloss: none;
+      --glow: none;
+      {%- endif %}
+      color: var(--color-text);
+    }
+  {%- endfor -%}
+
+  {%- comment -%} Surcharges par marché (couleur d'accent + polices) {%- endcomment -%}
+  {%- for i in (1..3) -%}
+    {%- assign ck = 'market_' | append: i | append: '_codes' -%}
+    {%- assign codes = settings[ck] | upcase | remove: ' ' | split: ',' -%}
+    {%- if codes contains country -%}
+      {%- assign ak = 'market_' | append: i | append: '_accent' -%}
+      {%- assign ok = 'market_' | append: i | append: '_override_fonts' -%}
+      {%- assign hk = 'market_' | append: i | append: '_heading_font' -%}
+      {%- assign bk = 'market_' | append: i | append: '_body_font' -%}
+      :root,[class*="color-scheme-"]{
+        {%- if settings[ak] != blank %}--color-accent: {{ settings[ak] }};{% endif -%}
+        {%- if settings[ok] %}--font-heading: {{ settings[hk].family }}, {{ settings[hk].fallback_families }};{% endif -%}
+        {%- if settings[ok] %}--font-body: {{ settings[bk].family }}, {{ settings[bk].fallback_families }};{% endif -%}
+      }
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- unless settings.enable_animations %}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  [data-reveal]{opacity:1!important;transform:none!important}
+  {%- endunless %}
+</style>
+{%- if settings.type_body_font != blank -%}
+{{ settings.type_body_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+{%- if display_font != blank and display_font != settings.type_body_font %}{{ display_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}{% endif %}
+{%- endif -%}

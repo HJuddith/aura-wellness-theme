@@ -1,0 +1,14 @@
+{%- comment -%}
+  Boutons des états vides (panier, compte) : "Découvrir les soins" + "Cartes cadeaux" (si la collection gift-cards existe).
+  Soins : collection "treatments", sinon tous les produits.
+{%- endcomment -%}
+{%- liquid
+  assign treatments_url = routes.all_products_collection_url
+  if collections['treatments'] != blank
+    assign treatments_url = collections['treatments'].url
+  endif
+-%}
+<div class="empty__actions">
+  <a class="btn" href="{{ treatments_url }}">{{ 'onboarding.discover_treatments' | t }}</a>
+  {%- if collections['gift-cards'] != blank %}<a class="btn btn--outline" href="{{ collections['gift-cards'].url }}">{{ 'onboarding.gift_cards' | t }}</a>{% endif -%}
+</div>

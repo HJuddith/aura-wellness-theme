@@ -1,0 +1,205 @@
+{%- comment -%}
+  Aura Wellness — Horaires et adresse. Adresse / téléphone / e-mail : réglages de la section, sinon ceux de la boutique.
+  Carte : image + lien Google Maps. Carte interactive optionnelle, chargée seulement au clic (aucune requête Google avant).
+{%- endcomment -%}
+{%- liquid
+  assign address = section.settings.address
+  if address == blank and shop.address.address1 != blank
+    assign address = shop.address.address1 | append: ', ' | append: shop.address.zip | append: ' ' | append: shop.address.city | append: ', ' | append: shop.address.country
+  endif
+  assign phone = section.settings.phone | default: shop.phone
+  assign email = section.settings.email | default: shop.email
+  assign map_query = address | strip_newlines | url_encode
+  assign map_link = section.settings.map_link
+  if map_link == blank and address != blank
+    assign map_link = 'https://www.google.com/maps/search/?api=1&query=' | append: map_query
+  endif
+-%}
+<section class="location color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" aria-labelledby="hl-{{ section.id }}">
+  <div class="page-width location__grid">
+    <div class="location__info">
+      <h2 id="hl-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- if address != blank %}<address class="location__address">{{ address | escape | newline_to_br }}</address>{% endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <h3 class="location__subtitle">{{ 'hours_location.opening_hours' | t }}</h3>
+        <dl class="location__hours">
+          {%- for block in section.blocks -%}
+            <div {{ block.shopify_attributes }}><dt>{{ block.settings.days }}</dt><dd>{{ block.settings.hours }}</dd></div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+      <ul class="location__links" role="list">
+        {%- if map_link != blank %}<li><a class="link-arrow" href="{{ map_link }}" target="_blank" rel="noopener">{{ 'hours_location.get_directions' | t }}</a></li>{% endif -%}
+        {%- if phone != blank %}<li><a class="link-arrow" href="tel:{{ phone | remove: ' ' | remove: '.' }}">{{ 'hours_location.call_us' | t }}</a></li>{% endif -%}
+        {%- if email != blank %}<li><a class="link-arrow" href="mailto:{{ email }}">{{ 'hours_location.email_us' | t }}</a></li>{% endif -%}
+      </ul>
+    </div>
+    <div class="location__map" data-map>
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '550,800,1100', sizes: '(min-width: 990px) 50vw, 100vw', alt: section.settings.image.alt | default: section.settings.heading }}
+      {%- else -%}
+        {% render 'placeholder', type: 'editorial', ratio: '4/3' %}
+      {%- endif -%}
+      {%- if section.settings.interactive_map and address != blank -%}
+        <div class="location__map-overlay">
+          <a class="btn" href="{{ map_link }}" target="_blank" rel="noopener" data-map-load="https://maps.google.com/maps?q={{ map_query }}&output=embed" data-map-title="{{ 'hours_location.map_title' | t | escape }}">{{ 'hours_location.load_map' | t }}</a>
+          <p class="small">{{ 'hours_location.map_notice' | t }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.hours_location.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "Visit us"
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "label": "t:sections.hours_location.settings.address.label",
+      "info": "t:sections.hours_location.settings.address.info"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "t:sections.hours_location.settings.phone.label",
+      "info": "t:sections.hours_location.settings.phone.info"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "t:sections.hours_location.settings.email.label",
+      "info": "t:sections.hours_location.settings.email.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.hours_location.settings.image.label"
+    },
+    {
+      "type": "url",
+      "id": "map_link",
+      "label": "t:sections.hours_location.settings.map_link.label",
+      "info": "t:sections.hours_location.settings.map_link.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "interactive_map",
+      "label": "t:sections.hours_location.settings.interactive_map.label",
+      "info": "t:sections.hours_location.settings.interactive_map.info",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "default": "normal",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "default": "normal",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "blocks": [
+    {
+      "type": "hours",
+      "name": "t:sections.hours_location.blocks.hours.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "days",
+          "label": "t:sections.hours_location.blocks.hours.settings.days.label",
+          "default": "Monday – Friday"
+        },
+        {
+          "type": "text",
+          "id": "hours",
+          "label": "t:sections.hours_location.blocks.hours.settings.hours.label",
+          "default": "9:00 – 20:00"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.hours_location.name",
+      "blocks": [
+        {
+          "type": "hours"
+        },
+        {
+          "type": "hours",
+          "settings": {
+            "days": "Saturday",
+            "hours": "10:00 – 19:00"
+          }
+        },
+        {
+          "type": "hours",
+          "settings": {
+            "days": "Sunday",
+            "hours": "10:00 – 17:00"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

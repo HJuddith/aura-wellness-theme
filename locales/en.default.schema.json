@@ -1,0 +1,1476 @@
+{
+  "sections": {
+    "best_sellers": {
+      "name": "Best sellers",
+      "settings": {
+        "collection": {
+          "label": "Collection",
+          "info": "Sort it by “Best selling” in your admin."
+        },
+        "products_to_show": {
+          "label": "Products to show"
+        },
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "grid": "Grid",
+            "carousel": "Carousel"
+          }
+        },
+        "show_view_all": {
+          "label": "“View all” link"
+        },
+        "header_best_seller_badge": {
+          "content": "Best seller badge"
+        },
+        "badge_text": {
+          "label": "Text"
+        },
+        "badge_bg": {
+          "label": "Badge background"
+        },
+        "badge_color": {
+          "label": "Badge text"
+        }
+      }
+    },
+    "all": {
+      "heading": {
+        "label": "Heading"
+      },
+      "columns_desktop": {
+        "label": "Columns (desktop)"
+      },
+      "columns_mobile": {
+        "label": "Columns (mobile)",
+        "options": {
+          "1": "1",
+          "2": "2"
+        }
+      },
+      "color_scheme": {
+        "label": "Color scheme"
+      },
+      "header_spacing": {
+        "content": "Spacing"
+      },
+      "spacing_top": {
+        "label": "Space above",
+        "options": {
+          "none": "None",
+          "compact": "Compact",
+          "normal": "Normal",
+          "airy": "Airy"
+        }
+      },
+      "spacing_bottom": {
+        "label": "Space below",
+        "options": {
+          "none": "None",
+          "compact": "Compact",
+          "normal": "Normal",
+          "airy": "Airy"
+        }
+      },
+      "align": {
+        "label": "Alignment",
+        "options": {
+          "left": "Left",
+          "center": "Center"
+        }
+      },
+      "eyebrow": {
+        "label": "Eyebrow text"
+      },
+      "text": {
+        "label": "Text"
+      },
+      "button_label": {
+        "label": "Button"
+      },
+      "button_link": {
+        "label": "Link"
+      },
+      "show_trust": {
+        "label": "Trust badges"
+      },
+      "header_filters": {
+        "content": "Filters"
+      }
+    },
+    "cart_drawer": {
+      "name": "Cart drawer",
+      "settings": {
+        "show_note": {
+          "label": "Show the order note field"
+        },
+        "show_view_cart": {
+          "label": "Show the \"View cart\" link",
+          "info": "Off by default: the drawer already has the note and the checkout button, so the full cart page is a duplicate step."
+        },
+        "show_free_shipping": {
+          "label": "Show the free shipping bar",
+          "info": "Needs a free shipping threshold above 0 in Theme settings > Trust & shipping. Turn it off for a spa that does not ship anything."
+        }
+      }
+    },
+    "custom_liquid": {
+      "name": "Custom Liquid",
+      "settings": {
+        "custom_liquid": {
+          "label": "Liquid code"
+        }
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "settings": {
+        "header_localization": {
+          "content": "Localization"
+        },
+        "show_language": {
+          "label": "Language selector"
+        },
+        "show_country": {
+          "label": "Country / currency selector"
+        },
+        "header_bottom_bar": {
+          "content": "Bottom bar"
+        },
+        "show_trust_badges": {
+          "label": "Show trust badges in the footer",
+          "info": "The 5 spa badges (therapists, products, hygiene, booking, gift cards), shown above the legal links."
+        },
+        "show_payment_icons": {
+          "label": "Payment methods"
+        },
+        "show_follow_on_shop": {
+          "label": "Follow on Shop button",
+          "info": "Requires Shop Pay."
+        },
+        "copyright": {
+          "label": "Copyright",
+          "info": "Variables: {year} {shop}. Empty = “All rights reserved © year store”."
+        },
+        "color_scheme": {
+          "info": "The darkest scheme (4) follows each theme style: brown, olive or navy."
+        },
+        "header_brand": {
+          "content": "Brand"
+        },
+        "logo": {
+          "label": "Footer logo"
+        },
+        "description": {
+          "label": "Description",
+          "info": "Empty = default spa description."
+        },
+        "header_social": {
+          "content": "Social media"
+        },
+        "show_social": {
+          "label": "Show social media icons",
+          "info": "Links are set in Theme settings > Social media."
+        },
+        "show_legal_links": {
+          "label": "Show legal links",
+          "info": "Store policies (Settings > Policies) and the pages with handles \"mentions-legales\" and \"cookies\" when they exist."
+        }
+      },
+      "blocks": {
+        "menu": {
+          "name": "Menu",
+          "settings": {
+            "heading": {
+              "label": "Heading",
+              "info": "Empty = automatic translated heading when no menu is selected."
+            },
+            "menu": {
+              "label": "Menu",
+              "info": "Empty = default links below (only links whose page exists)."
+            },
+            "default_links": {
+              "label": "Default links",
+              "options": {
+                "treatments": "Treatments",
+                "none": "None",
+                "explore": "Explore (Journal, Contact, Search)"
+              }
+            }
+          }
+        },
+        "contact": {
+          "name": "Contact",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "email": {
+              "label": "Email"
+            },
+            "phone": {
+              "label": "Phone"
+            },
+            "address": {
+              "label": "Address"
+            }
+          }
+        },
+        "claims": {
+          "name": "Complaints contact",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "email": {
+              "label": "Complaints email"
+            },
+            "phone": {
+              "label": "Phone"
+            },
+            "form_url": {
+              "label": "Link to the complaints form"
+            },
+            "button_label": {
+              "label": "Button label"
+            }
+          }
+        },
+        "newsletter": {
+          "name": "Newsletter",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "text": {
+          "name": "Free text",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "social": {
+          "name": "Social media",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            }
+          }
+        }
+      }
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "header_logo": {
+          "content": "Logo"
+        },
+        "logo": {
+          "label": "Logo (transparent PNG or SVG)",
+          "info": "If empty, the logo from Settings → Brand is used. Height capped at 40px on mobile."
+        },
+        "logo_width": {
+          "label": "Logo width"
+        },
+        "header_navigation": {
+          "content": "Navigation"
+        },
+        "menu": {
+          "label": "Main menu",
+          "info": "If empty: Home, Treatments, Rituals, Journal, Contact (links only appear when the page exists)."
+        },
+        "header_options": {
+          "content": "Options"
+        },
+        "sticky": {
+          "label": "Sticky header"
+        },
+        "transparent_home": {
+          "label": "Transparent header on home page",
+          "info": "Applies when the first home page section is an image banner. A tint keeps the text readable."
+        },
+        "transparent_scheme": {
+          "label": "Transparent header colors"
+        },
+        "show_search": {
+          "label": "Show search"
+        },
+        "show_account": {
+          "label": "Show account icon (when customer accounts are enabled)"
+        },
+        "show_localization": {
+          "label": "Language / country selector in header"
+        },
+        "show_cta": {
+          "label": "Show booking button (desktop)"
+        },
+        "cta_label": {
+          "label": "Booking button label"
+        },
+        "cta_link": {
+          "label": "Booking button link"
+        },
+        "header_announcement_bar": {
+          "content": "Announcement bar"
+        },
+        "announcement": {
+          "label": "Text",
+          "info": "Replaced by the market message when one is set in theme settings."
+        },
+        "announcement_scheme": {
+          "label": "Announcement color scheme"
+        },
+        "show_logo": {
+          "label": "Show logo"
+        },
+        "show_store_name": {
+          "label": "Show store name",
+          "info": "Displayed next to the logo. Always shown when no logo is set."
+        },
+        "customer_account_menu": {
+          "label": "Account menu",
+          "info": "Links shown in the account panel (orders, profile…). Default: customer-account-main-menu."
+        }
+      },
+      "blocks": {
+        "mega_menu": {
+          "name": "Mega menu",
+          "settings": {
+            "menu_item": {
+              "label": "Main menu item (handle)",
+              "info": "Handle of the top-level menu link, e.g. treatments for “Treatments”. Case and accents don't matter. You can also paste the link URL (e.g. /collections/treatments)."
+            },
+            "columns": {
+              "label": "Link columns",
+              "options": {
+                "2": "2",
+                "3": "3",
+                "4": "4"
+              }
+            },
+            "header_badge": {
+              "content": "Badge"
+            },
+            "badge_text": {
+              "label": "Badge text",
+              "info": "E.g. New, Sale"
+            },
+            "badge_style": {
+              "label": "Style",
+              "options": {
+                "new": "New",
+                "promo": "Sale"
+              }
+            },
+            "header_promotional_image": {
+              "content": "Promotional image"
+            },
+            "promo_image": {
+              "label": "Image"
+            },
+            "promo_heading": {
+              "label": "Heading"
+            },
+            "promo_link": {
+              "label": "Link"
+            },
+            "header_featured_product": {
+              "content": "Featured product"
+            },
+            "featured_product": {
+              "label": "Product"
+            }
+          }
+        }
+      }
+    },
+    "image_banner": {
+      "name": "Image banner",
+      "settings": {
+        "image": {
+          "label": "Image"
+        },
+        "height": {
+          "label": "Height",
+          "info": "0 = height adapts to the content."
+        },
+        "overlay": {
+          "label": "Dark overlay"
+        },
+        "align": {
+          "options": {
+            "right": "Right"
+          }
+        },
+        "color_scheme": {
+          "label": "Text block color scheme"
+        },
+        "fade_strength": {
+          "label": "Gradient strength",
+          "info": "100 % = solid fade into the page colour. Lower it for a more transparent gradient over the photo."
+        }
+      }
+    },
+    "main_404": {
+      "name": "404 page"
+    },
+    "main_article": {
+      "name": "Article"
+    },
+    "main_blog": {
+      "name": "Blog"
+    },
+    "main_cart": {
+      "name": "Cart",
+      "settings": {
+        "show_free_shipping": {
+          "label": "Show the free shipping bar",
+          "info": "Needs a free shipping threshold above 0 in Theme settings > Trust & shipping. Turn it off for a spa that does not ship anything."
+        }
+      }
+    },
+    "main_list_collections": {
+      "name": "Collections list",
+      "settings": {
+        "per_page": {
+          "label": "Collections per page"
+        }
+      }
+    },
+    "main_page": {
+      "name": "Page"
+    },
+    "main_password": {
+      "name": "Password page",
+      "settings": {
+        "logo": {
+          "info": "Defaults to the brand logo set in Settings > Brand."
+        },
+        "heading": {
+          "info": "Leave empty to show \"Opening soon\"."
+        },
+        "show_newsletter": {
+          "label": "Show newsletter signup"
+        }
+      }
+    },
+    "main_product": {
+      "name": "Product",
+      "settings": {
+        "sticky_atc": {
+          "label": "Sticky add to cart button (mobile)"
+        },
+        "fallback_description": {
+          "label": "Default description",
+          "info": "Shown when a product has no description of its own."
+        },
+        "gallery_position": {
+          "label": "Photos position",
+          "options": {
+            "left": "Left",
+            "right": "Right"
+          }
+        },
+        "media_width": {
+          "label": "Photos width",
+          "options": {
+            "narrow": "Narrow",
+            "normal": "Normal",
+            "wide": "Wide"
+          }
+        },
+        "sticky_media": {
+          "label": "Keep photos in view while scrolling (desktop)"
+        },
+        "show_back_link": {
+          "label": "Show the \"Back\" button (mobile)"
+        },
+        "show_vendor": {
+          "label": "Show the brand / vendor"
+        },
+        "show_description": {
+          "label": "Show the product description"
+        },
+        "show_subscriptions": {
+          "label": "Show subscription options"
+        },
+        "show_quantity": {
+          "label": "Show the quantity selector"
+        },
+        "show_installments": {
+          "label": "Show the pay-in-installments message"
+        },
+        "show_pickup": {
+          "label": "Show in-store pickup availability"
+        }
+      },
+      "blocks": {
+        "all": {
+          "heading": {
+            "label": "Heading"
+          },
+          "content": {
+            "label": "Content"
+          },
+          "page": {
+            "label": "Page content",
+            "info": "Optional: show the content of a page (useful for shared details such as preparation or conditions)."
+          }
+        },
+        "details": {
+          "name": "Collapsible details"
+        },
+        "details_modal": {
+          "name": "Details pop-up",
+          "settings": {
+            "button_label": {
+              "label": "Button label"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "size": {
+              "label": "Text size",
+              "options": {
+                "small": "Small",
+                "normal": "Normal",
+                "large": "Large"
+              }
+            }
+          }
+        },
+        "button": {
+          "name": "Button",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "style": {
+              "label": "Style",
+              "options": {
+                "solid": "Solid",
+                "outline": "Outline"
+              }
+            },
+            "new_tab": {
+              "label": "Open in a new tab"
+            }
+          }
+        }
+      },
+      "headers": {
+        "layout": "Layout",
+        "elements": "Elements to show"
+      }
+    },
+    "main_search": {
+      "name": "Search results"
+    },
+    "market_content": {
+      "name": "Market content",
+      "blocks": {
+        "message": {
+          "name": "Market message",
+          "settings": {
+            "countries": {
+              "label": "Countries (ISO codes)"
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link_label": {
+              "label": "Link label"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      }
+    },
+    "newsletter": {
+      "name": "Newsletter"
+    },
+    "predictive_search": {
+      "name": "Predictive search"
+    },
+    "pickup_availability": {
+      "name": "Pickup availability"
+    },
+    "product_grid": {
+      "name": "Product grid",
+      "settings": {
+        "show_header": {
+          "label": "Show title and description"
+        },
+        "products_per_page": {
+          "label": "Products per page"
+        },
+        "enable_filtering": {
+          "label": "Enable filtering",
+          "info": "Set them up in the Search & Discovery app."
+        },
+        "filter_layout": {
+          "label": "Layout (desktop)",
+          "options": {
+            "left": "Left sidebar",
+            "right": "Right sidebar",
+            "drawer": "Drawer"
+          }
+        },
+        "mobile_filters": {
+          "label": "Filters (mobile)",
+          "options": {
+            "drawer": "Drawer",
+            "accordion": "Accordion"
+          }
+        },
+        "header_sorting": {
+          "content": "Sorting"
+        },
+        "enable_sorting": {
+          "label": "Enable sorting"
+        },
+        "sort_featured": {
+          "label": "Featured"
+        },
+        "sort_best_selling": {
+          "label": "Best selling"
+        },
+        "sort_title": {
+          "label": "A–Z / Z–A"
+        },
+        "sort_price": {
+          "label": "Price (low / high)"
+        },
+        "sort_date": {
+          "label": "Date (newest / oldest)"
+        }
+      }
+    },
+    "product_recommendations": {
+      "name": "Product recommendations",
+      "settings": {
+        "intent": {
+          "label": "Recommendation type",
+          "info": "Complementary products are set in the Search & Discovery app.",
+          "options": {
+            "related": "Related products",
+            "complementary": "Complementary products"
+          }
+        },
+        "limit": {
+          "label": "Number of products"
+        }
+      }
+    },
+    "reviews": {
+      "name": "Reviews",
+      "settings": {
+        "metaobject_type": {
+          "label": "Reviews metaobject type",
+          "info": "See the README to create the “review” definition."
+        },
+        "per_page": {
+          "label": "Reviews per page"
+        },
+        "pagination": {
+          "label": "Pagination",
+          "options": {
+            "load_more": "“Load more” button",
+            "classic": "Numbered pages"
+          }
+        },
+        "filter_rating": {
+          "label": "Filter by rating"
+        },
+        "filter_type": {
+          "label": "Filter by product type"
+        },
+        "filter_date": {
+          "label": "Filter by date"
+        },
+        "cta_label": {
+          "info": "Leave blank to use the translated default (“Write a review”)."
+        },
+        "cta_link": {
+          "info": "Defaults to the “Leave a review” section on this page (#leave-review)."
+        },
+        "photo_style": {
+          "label": "Photo style",
+          "options": {
+            "4_3": "Photos 4:3, placeholder 16:9",
+            "placeholder": "Everything 16:9 (compact)"
+          }
+        },
+        "reviews_source": {
+          "label": "Reviews source",
+          "info": "In app mode, add an app block to this section.",
+          "options": {
+            "native": "Built-in reviews (no app)",
+            "app": "Reviews app (Judge.me, Loox…)"
+          }
+        }
+      }
+    },
+    "review_form": {
+      "name": "Leave a review",
+      "settings": {
+        "heading": {
+          "info": "Leave blank to use the translated default."
+        },
+        "mode": {
+          "label": "Collection method",
+          "options": {
+            "form": "Built-in form (sent to the store email)",
+            "link": "External link (review app, form…)",
+            "app": "App block (Judge.me, Loox…)"
+          }
+        },
+        "external_url": {
+          "label": "External link",
+          "info": "Used in “External link” mode."
+        },
+        "collection": {
+          "label": "Treatments list",
+          "info": "Products offered in the “Treatment” field. Defaults to the “treatments” collection."
+        }
+      }
+    },
+    "guest_stories": {
+      "name": "Guest stories",
+      "settings": {
+        "subheading": {
+          "label": "Subheading"
+        },
+        "count": {
+          "label": "Number of reviews"
+        },
+        "min_rating": {
+          "label": "Minimum rating"
+        },
+        "verified_only": {
+          "label": "Verified reviews only"
+        },
+        "show_average": {
+          "label": "Show average rating"
+        },
+        "button_link": {
+          "info": "Defaults to the reviews page (/pages/reviews)."
+        }
+      }
+    },
+    "rich_text": {
+      "name": "Rich text"
+    },
+    "scrolling_cards": {
+      "name": "Scrolling cards",
+      "settings": {
+        "mode": {
+          "label": "Mode",
+          "options": {
+            "fixed_text": "Fixed text",
+            "fixed_media": "Fixed media"
+          }
+        },
+        "mobile_layout": {
+          "label": "Mobile",
+          "options": {
+            "stack": "Stacked cards",
+            "horizontal": "Horizontal scroll"
+          }
+        },
+        "header_fixed_content": {
+          "content": "Fixed content"
+        },
+        "text": {
+          "label": "Text (fixed text mode)"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "fixed_image": {
+          "label": "Fixed image (fixed media mode)"
+        },
+        "fixed_video": {
+          "label": "Fixed video (overrides image)"
+        }
+      },
+      "blocks": {
+        "card": {
+          "name": "Card",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "video": {
+              "label": "Video"
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "button_label": {
+              "label": "Button label"
+            },
+            "button_link": {
+              "label": "Button link"
+            }
+          }
+        }
+      }
+    },
+    "trust_badges": {
+      "name": "Trust badges",
+      "blocks": {
+        "badge": {
+          "name": "Badge",
+          "settings": {
+            "kind": {
+              "label": "Type",
+              "options": {
+                "therapists": "Certified therapists",
+                "products": "Premium products",
+                "hygiene": "Hygiene guaranteed",
+                "booking": "Flexible booking",
+                "gift_cards": "Gift cards available",
+                "secure": "Secure checkout",
+                "shipping": "Free shipping",
+                "returns": "30-day returns",
+                "refund": "Money-back guarantee",
+                "support": "Customer service 7 days a week"
+              }
+            },
+            "text": {
+              "label": "Custom text",
+              "info": "Leave empty to use the default label."
+            }
+          }
+        }
+      }
+    },
+    "treatments": {
+      "name": "Treatments",
+      "settings": {
+        "subheading": {
+          "label": "Subheading"
+        },
+        "button_label": {
+          "label": "Default button label",
+          "info": "Used when a treatment has no button label."
+        },
+        "button_link": {
+          "label": "Default booking link",
+          "info": "Your booking page (Fresha, Mindbody, Calendly…). Used when a treatment has no link."
+        }
+      },
+      "blocks": {
+        "treatment": {
+          "name": "Treatment",
+          "settings": {
+            "title": {
+              "label": "Treatment name"
+            },
+            "duration": {
+              "label": "Duration"
+            },
+            "product": {
+              "label": "Linked product (optional)",
+              "info": "Uses the product price (converted for each market) and links to it."
+            },
+            "price": {
+              "label": "Price",
+              "info": "Shown when no product is linked."
+            },
+            "image": {
+              "label": "Image"
+            },
+            "description": {
+              "label": "Short description"
+            },
+            "button_label": {
+              "label": "Button label"
+            },
+            "button_link": {
+              "label": "Booking link"
+            }
+          }
+        }
+      }
+    },
+    "practitioners": {
+      "name": "Practitioners",
+      "settings": {
+        "subheading": {
+          "label": "Subheading"
+        }
+      },
+      "blocks": {
+        "practitioner": {
+          "name": "Practitioner",
+          "settings": {
+            "image": {
+              "label": "Photo"
+            },
+            "name": {
+              "label": "Name"
+            },
+            "specialty": {
+              "label": "Specialty"
+            },
+            "bio": {
+              "label": "Short bio"
+            },
+            "instagram": {
+              "label": "Instagram link"
+            },
+            "booking_link": {
+              "label": "Booking link",
+              "info": "Optional. Shows a “Book with…” link."
+            }
+          }
+        }
+      }
+    },
+    "rituals": {
+      "name": "Ritual",
+      "settings": {
+        "subheading": {
+          "label": "Subheading"
+        },
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "horizontal": "Horizontal timeline",
+            "vertical": "Vertical timeline"
+          }
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Step",
+          "settings": {
+            "title": {
+              "label": "Title"
+            },
+            "duration": {
+              "label": "Duration"
+            },
+            "text": {
+              "label": "Description"
+            },
+            "image": {
+              "label": "Image (optional)"
+            }
+          }
+        }
+      }
+    },
+    "spa_packages": {
+      "name": "Spa packages",
+      "settings": {
+        "subheading": {
+          "label": "Subheading"
+        },
+        "button_label": {
+          "label": "Default button label"
+        },
+        "button_link": {
+          "label": "Default booking link"
+        }
+      },
+      "blocks": {
+        "package": {
+          "name": "Package",
+          "settings": {
+            "title": {
+              "label": "Package name"
+            },
+            "featured": {
+              "label": "Highlight this package"
+            },
+            "badge": {
+              "label": "Highlight badge"
+            },
+            "included": {
+              "label": "Included treatments",
+              "info": "One per line."
+            },
+            "duration": {
+              "label": "Total duration"
+            },
+            "product": {
+              "label": "Linked product (optional)",
+              "info": "Uses the product price and compare-at price, and shows the savings automatically."
+            },
+            "price": {
+              "label": "Price",
+              "info": "Shown when no product is linked."
+            },
+            "compare_price": {
+              "label": "Original price (optional)"
+            },
+            "button_label": {
+              "label": "Button label"
+            },
+            "button_link": {
+              "label": "Booking link"
+            }
+          }
+        }
+      }
+    },
+    "hours_location": {
+      "name": "Hours & location",
+      "settings": {
+        "address": {
+          "label": "Address",
+          "info": "Leave empty to use your store address."
+        },
+        "phone": {
+          "label": "Phone",
+          "info": "Leave empty to use your store phone."
+        },
+        "email": {
+          "label": "Email",
+          "info": "Leave empty to use your store email."
+        },
+        "image": {
+          "label": "Map image"
+        },
+        "map_link": {
+          "label": "Map link",
+          "info": "Leave empty to generate a Google Maps link from the address."
+        },
+        "interactive_map": {
+          "label": "Show interactive map",
+          "info": "The map loads only when a visitor clicks it. No third-party cookies before that."
+        }
+      },
+      "blocks": {
+        "hours": {
+          "name": "Opening hours",
+          "settings": {
+            "days": {
+              "label": "Day(s)"
+            },
+            "hours": {
+              "label": "Hours"
+            }
+          }
+        }
+      }
+    },
+    "faq": {
+      "name": "FAQ",
+      "settings": {
+        "subheading": {
+          "label": "Subheading"
+        },
+        "structured_data": {
+          "label": "Add FAQ structured data (SEO)",
+          "info": "Helps search engines understand your questions. Enable it on only one FAQ section per page."
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Question",
+          "settings": {
+            "question": {
+              "label": "Question"
+            },
+            "answer": {
+              "label": "Answer"
+            }
+          }
+        }
+      }
+    },
+    "gift_cards": {
+      "name": "Gift cards",
+      "settings": {
+        "image": {
+          "label": "Image",
+          "info": "Leave empty to use the gift card product image."
+        },
+        "product": {
+          "label": "Gift card product",
+          "info": "Its amounts are listed automatically."
+        },
+        "image_position": {
+          "label": "Image position",
+          "options": {
+            "left": "Left",
+            "right": "Right"
+          }
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link",
+          "info": "Used when no product is selected."
+        }
+      }
+    },
+    "main_contact": {
+      "name": "Contact page",
+      "settings": {
+        "fallback_title": {
+          "label": "Title (if the page has none)"
+        },
+        "info_heading": {
+          "label": "Information heading"
+        }
+      }
+    },
+    "product_reviews": {
+      "name": "Product reviews",
+      "settings": {
+        "metaobject_type": {
+          "label": "Reviews source (metaobject type)"
+        },
+        "count": {
+          "label": "Number of reviews"
+        }
+      }
+    },
+    "spa_story": {
+      "name": "Spa story",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "text": {
+          "label": "Story text"
+        },
+        "image": {
+          "label": "Photo",
+          "info": "Portrait photo (4:5), ideally 1200×1500."
+        },
+        "image_position": {
+          "label": "Photo position",
+          "options": {
+            "left": "Left",
+            "right": "Right"
+          }
+        },
+        "signature_name": {
+          "label": "Signature name"
+        },
+        "signature_role": {
+          "label": "Signature role"
+        }
+      },
+      "blocks": {
+        "milestone": {
+          "name": "Milestone",
+          "settings": {
+            "year": {
+              "label": "Year"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Colors",
+      "settings": {
+        "color_schemes": {
+          "background": {
+            "label": "Background"
+          },
+          "text": {
+            "label": "Text"
+          },
+          "muted": {
+            "label": "Secondary text"
+          },
+          "border": {
+            "label": "Borders"
+          },
+          "accent": {
+            "label": "Accent"
+          },
+          "button": {
+            "label": "Button"
+          },
+          "button_label": {
+            "label": "Button text"
+          },
+          "background_gradient": {
+            "label": "Background gradient (optional)"
+          }
+        },
+        "default_scheme": {
+          "label": "Default site color scheme"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typography",
+      "settings": {
+        "type_heading_font": {
+          "label": "Heading font"
+        },
+        "type_body_font": {
+          "label": "Body font"
+        },
+        "type_body_size": {
+          "label": "Body text size"
+        },
+        "type_heading_scale": {
+          "label": "Heading scale"
+        },
+        "heading_uppercase": {
+          "label": "Uppercase headings"
+        },
+        "heading_letter_spacing": {
+          "label": "Letter spacing (headings)",
+          "info": "In hundredths of an em (e.g. 5 = 0.05em)"
+        },
+        "type_display_font": {
+          "label": "Display font",
+          "info": "Large titles (H1 and H2). The heading font is used for smaller headings."
+        }
+      }
+    },
+    "layout": {
+      "name": "Layout",
+      "settings": {
+        "page_width": {
+          "label": "Page width"
+        },
+        "gutter": {
+          "label": "Side margins"
+        },
+        "section_spacing": {
+          "label": "Vertical spacing between sections"
+        },
+        "radius": {
+          "label": "Card and field corner radius"
+        }
+      }
+    },
+    "buttons": {
+      "name": "Buttons",
+      "settings": {
+        "button_radius": {
+          "label": "Button corner radius"
+        },
+        "button_uppercase": {
+          "label": "Uppercase text"
+        },
+        "button_weight": {
+          "label": "Font weight",
+          "options": {
+            "400": "Normal",
+            "500": "Medium",
+            "600": "Semibold",
+            "700": "Bold"
+          }
+        }
+      }
+    },
+    "accessibility": {
+      "name": "Accessibility",
+      "settings": {
+        "paragraph__1": {
+          "content": "Default palettes meet AAA contrast (7:1). If you change them, check your contrast."
+        },
+        "focus_color": {
+          "label": "Focus outline color"
+        },
+        "focus_width": {
+          "label": "Focus outline width"
+        }
+      }
+    },
+    "animations_performance": {
+      "name": "Animations & performance",
+      "settings": {
+        "enable_animations": {
+          "label": "Enable animations"
+        },
+        "auto_reduce_motion": {
+          "label": "Automatically turn off animations on slow devices",
+          "info": "Detects reduced-motion preference, data saver, 2G/3G networks, ≤ 2 GB memory and ≤ 2 CPU cores."
+        },
+        "animation_speed": {
+          "label": "Transition duration"
+        },
+        "paragraph__1": {
+          "content": "Performance budget: theme JavaScript stays under 50 KB. Images are lazy-loaded and critical CSS is inlined."
+        }
+      }
+    },
+    "trust_shipping": {
+      "name": "Trust & shipping",
+      "settings": {
+        "free_shipping_threshold": {
+          "label": "Free shipping threshold (store currency)",
+          "info": "0 = shipping always free"
+        },
+        "return_days": {
+          "label": "Return window (days)"
+        }
+      }
+    },
+    "cart": {
+      "name": "Cart",
+      "settings": {
+        "cart_type": {
+          "label": "Cart type",
+          "options": {
+            "drawer": "Side drawer",
+            "page": "Cart page"
+          }
+        }
+      }
+    },
+    "social_media": {
+      "name": "Social media",
+      "settings": {
+        "social_instagram": {
+          "label": "Instagram"
+        },
+        "social_facebook": {
+          "label": "Facebook"
+        },
+        "social_tiktok": {
+          "label": "TikTok"
+        },
+        "social_pinterest": {
+          "label": "Pinterest"
+        },
+        "social_youtube": {
+          "label": "YouTube"
+        }
+      }
+    },
+    "markets": {
+      "name": "Markets",
+      "settings": {
+        "paragraph__1": {
+          "content": "Different colors, fonts and announcement message based on the visitor's country (Shopify Markets)."
+        },
+        "header_market_1": {
+          "content": "Market 1"
+        },
+        "market_1_codes": {
+          "label": "Countries (ISO codes)",
+          "info": "E.g. US,CA — leave empty to disable"
+        },
+        "market_1_message": {
+          "label": "Market announcement message"
+        },
+        "market_1_accent": {
+          "label": "Market accent color"
+        },
+        "market_1_override_fonts": {
+          "label": "Use different fonts for this market"
+        },
+        "market_1_heading_font": {
+          "label": "Heading font"
+        },
+        "market_1_body_font": {
+          "label": "Body font"
+        },
+        "header_market_2": {
+          "content": "Market 2"
+        },
+        "market_2_codes": {
+          "label": "Countries (ISO codes)",
+          "info": "E.g. US,CA — leave empty to disable"
+        },
+        "market_2_message": {
+          "label": "Market announcement message"
+        },
+        "market_2_accent": {
+          "label": "Market accent color"
+        },
+        "market_2_override_fonts": {
+          "label": "Use different fonts for this market"
+        },
+        "market_2_heading_font": {
+          "label": "Heading font"
+        },
+        "market_2_body_font": {
+          "label": "Body font"
+        },
+        "header_market_3": {
+          "content": "Market 3"
+        },
+        "market_3_codes": {
+          "label": "Countries (ISO codes)",
+          "info": "E.g. US,CA — leave empty to disable"
+        },
+        "market_3_message": {
+          "label": "Market announcement message"
+        },
+        "market_3_accent": {
+          "label": "Market accent color"
+        },
+        "market_3_override_fonts": {
+          "label": "Use different fonts for this market"
+        },
+        "market_3_heading_font": {
+          "label": "Heading font"
+        },
+        "market_3_body_font": {
+          "label": "Body font"
+        }
+      }
+    },
+    "favicon_social_sharing": {
+      "name": "Favicon & social sharing",
+      "settings": {
+        "favicon": {
+          "label": "Favicon (PNG 32×32)"
+        },
+        "social_share_image": {
+          "label": "Social sharing image"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+# ─── Fichiers OS ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── VS Code ───────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+
+scripts/
+dist/
+
+# ─── CLI Shopify ───────────────────────────────────────────
+.shopify/
+*.shopify-cli.log
+shopify.theme.toml
+*.theme.toml
+
+# ─── Archives ──────────────────────────────────────────────
+*.zip
+*.bak
+_archive-*/
+
+# ─── Node ──────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# ─── Variables d'environnement ─────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─── Divers ────────────────────────────────────────────────
+*.log
+.tmp/

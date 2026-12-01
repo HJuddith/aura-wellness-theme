@@ -1,0 +1,143 @@
+{%- comment -%}
+  Contenu promotionnel PAR MARCHÉ : chaque bloc n'est visible que pour les pays listés
+  (codes ISO séparés par des virgules, ex. FR,BE). Laisser vide = tous les marchés.
+{%- endcomment -%}
+{%- liquid
+  assign country = localization.country.iso_code
+  assign visible_count = 0
+  for block in section.blocks
+    assign codes = block.settings.countries | upcase | remove: ' ' | split: ','
+    if block.settings.countries == blank or codes contains country or request.design_mode
+      assign visible_count = visible_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if visible_count > 0 or request.design_mode -%}
+<section class="market-content color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}">
+  <div class="page-width market-content__grid">
+    {%- for block in section.blocks -%}
+      {%- assign codes = block.settings.countries | upcase | remove: ' ' | split: ',' -%}
+      {%- if block.settings.countries == blank or codes contains country or request.design_mode -%}
+        <div class="market-block" {{ block.shopify_attributes }}>
+          {%- if request.design_mode %}<p class="muted small">{{ block.settings.countries | default: 'ALL' }}</p>{% endif -%}
+          {%- if block.settings.heading != blank %}<h3>{{ block.settings.heading }}</h3>{% endif -%}
+          <div class="rte">{{ block.settings.text }}</div>
+          {%- if block.settings.link != blank %}<a class="link-arrow" href="{{ block.settings.link }}">{{ block.settings.link_label }}</a>{% endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:sections.market_content.name",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ],
+      "default": "compact"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ],
+      "default": "compact"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "t:sections.market_content.blocks.message.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "countries",
+          "label": "t:sections.market_content.blocks.message.settings.countries.label",
+          "default": "FR,BE"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.market_content.blocks.message.settings.heading.label",
+          "default": "Gift cards available"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.market_content.blocks.message.settings.text.label",
+          "default": "<p>Offer a treatment or a full spa day, sent by email and ready to print.</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.market_content.blocks.message.settings.link_label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.market_content.blocks.message.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.market_content.name",
+      "blocks": [
+        {
+          "type": "message"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

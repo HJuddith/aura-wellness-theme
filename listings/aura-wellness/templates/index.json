@@ -1,0 +1,471 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "image-banner",
+      "settings": {
+        "heading": "The art of slow luxury",
+        "button_label": "Book a treatment",
+        "button_link": "shopify://collections/all",
+        "eyebrow": "Hotel spa & wellness",
+        "text": "<p>An urban sanctuary of candlelight, warm stone and expert hands.</p>",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "best_sellers": {
+      "type": "best-sellers",
+      "settings": {
+        "color_scheme": "scheme-4"
+      }
+    },
+    "story": {
+      "type": "scrolling-cards",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "heading": "Master therapists",
+            "text": "<p>Every therapist trained in our signature techniques for over 500 hours.</p>"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "heading": "Precious formulas",
+            "text": "<p>Oils, balms and masks blended exclusively for our spa.</p>"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "heading": "Private suites",
+            "text": "<p>Each treatment takes place in a quiet, candlelit private suite.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "heading": "The Aura promise",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Our philosophy",
+        "text": "<p>Every visit begins with a conversation: how you feel, what you need, how much time you have. From there, your therapist shapes the treatment around you.</p><p>Warm stone, 24-carat gold and unhurried hands, in a calm urban sanctuary designed for deep rest.</p><ul><li>Personalised treatments, never one size fits all</li><li>Precious, skin-loving formulas</li><li>Private suites, booked just for you</li></ul>",
+        "button_label": "Discover our treatments",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "market": {
+      "type": "market-content",
+      "blocks": {
+        "m1": {
+          "type": "message",
+          "settings": {
+            "countries": "FR",
+            "heading": "Gift cards available",
+            "text": "<p>Offer a treatment or a full spa day, sent by email and ready to print.</p>"
+          }
+        },
+        "m2": {
+          "type": "message",
+          "settings": {
+            "countries": "BE,NL,DE,ES,IT",
+            "heading": "Gift cards across Europe",
+            "text": "<p>Delivered instantly by email, valid on every treatment and package.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3"
+      }
+    },
+    "trust": {
+      "type": "trust-badges",
+      "blocks": {
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "kind": "therapists"
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "kind": "products"
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "kind": "hygiene"
+          }
+        },
+        "b4": {
+          "type": "badge",
+          "settings": {
+            "kind": "booking"
+          }
+        },
+        "b5": {
+          "type": "badge",
+          "settings": {
+            "kind": "gift_cards"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the Aura circle",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "treatments": {
+      "type": "treatments",
+      "blocks": {
+        "t1": {
+          "type": "treatment",
+          "settings": {
+            "title": "Signature massage",
+            "duration": "90 min",
+            "price": "$180",
+            "description": "Our house massage with warm amber oil, from scalp to feet."
+          }
+        },
+        "t2": {
+          "type": "treatment",
+          "settings": {
+            "title": "Gold radiance facial",
+            "duration": "75 min",
+            "price": "$160",
+            "description": "Lifting massage and a 24-carat mask for luminous skin."
+          }
+        },
+        "t3": {
+          "type": "treatment",
+          "settings": {
+            "title": "Hot stone ritual",
+            "duration": "90 min",
+            "price": "$190",
+            "description": "Heated basalt stones melt deep tension layer by layer."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "eyebrow": "Signature care",
+        "heading": "Our treatments",
+        "subheading": "Unhurried rituals by our master therapists.",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "practitioners": {
+      "type": "practitioners",
+      "blocks": {
+        "p1": {
+          "type": "practitioner",
+          "settings": {
+            "name": "Maya Laurent",
+            "specialty": "Head therapist",
+            "bio": "Fifteen years in palace spas, specialist in deep tissue work."
+          }
+        },
+        "p2": {
+          "type": "practitioner",
+          "settings": {
+            "name": "Léo Martin",
+            "specialty": "Facial treatments",
+            "bio": "Expert in lifting massage and high-performance skincare."
+          }
+        },
+        "p3": {
+          "type": "practitioner",
+          "settings": {
+            "name": "Inès Duval",
+            "specialty": "Hot stone & aromatherapy",
+            "bio": "Blends warmth, scent and touch for deep relaxation."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-4"
+      }
+    },
+    "rituals": {
+      "type": "rituals",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Arrive & unwind",
+            "duration": "20 min",
+            "text": "Champagne tea and a warm foot bath in the lounge."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Your treatment",
+            "duration": "90 min",
+            "text": "Bespoke care from one of our master therapists."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Rest & restore",
+            "duration": "30 min",
+            "text": "Linger by the fire in the relaxation lounge."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "heading": "The Aura ritual",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "packages": {
+      "type": "spa-packages",
+      "blocks": {
+        "k1": {
+          "type": "package",
+          "settings": {
+            "featured": true,
+            "title": "Half-day indulgence",
+            "included": "Signature massage\nGold radiance facial\nHammam access",
+            "duration": "3 h",
+            "price": "$360",
+            "compare_price": "$410"
+          }
+        },
+        "k2": {
+          "type": "package",
+          "settings": {
+            "title": "Couples suite",
+            "included": "Side-by-side massage\nPrivate hammam\nChampagne & petits fours",
+            "duration": "2 h 30",
+            "price": "$520",
+            "compare_price": ""
+          }
+        },
+        "k3": {
+          "type": "package",
+          "settings": {
+            "title": "Full-day sanctuary",
+            "included": "Hot stone ritual\nGold radiance facial\nBody polish\nSpa lunch",
+            "duration": "6 h",
+            "price": "$780",
+            "compare_price": "$880"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
+    },
+    "guest_stories": {
+      "type": "guest-stories",
+      "settings": {
+        "heading": "What our guests say",
+        "subheading": "Real reviews from real guests",
+        "count": 3,
+        "min_rating": 5,
+        "verified_only": true,
+        "show_average": true,
+        "button_label": "Read all reviews",
+        "button_link": "shopify://pages/reviews",
+        "color_scheme": "scheme-1",
+        "spacing_top": "normal",
+        "spacing_bottom": "normal"
+      }
+    },
+    "hours": {
+      "type": "hours-location",
+      "blocks": {
+        "h1": {
+          "type": "hours",
+          "settings": {
+            "days": "Monday – Friday",
+            "hours": "9:00 – 21:00"
+          }
+        },
+        "h2": {
+          "type": "hours",
+          "settings": {
+            "days": "Saturday",
+            "hours": "9:00 – 21:00"
+          }
+        },
+        "h3": {
+          "type": "hours",
+          "settings": {
+            "days": "Sunday",
+            "hours": "10:00 – 19:00"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "settings": {
+        "address": "12 rue des Thermes\n75008 Paris, France",
+        "phone": "+33 1 23 45 67 89",
+        "email": "contact@aura-wellness-demo.com",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {}
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "When should I arrive?",
+            "answer": "<p>Please arrive 15 minutes early to settle in and complete a short health form.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "What should I wear?",
+            "answer": "<p>We provide robes and slippers. Just bring yourself.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I book a treatment while pregnant?",
+            "answer": "<p>Some treatments are not suitable during pregnancy or with certain health conditions. Please let us know when booking so we can advise you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-4"
+      }
+    },
+    "gift_cards": {
+      "type": "gift-cards",
+      "settings": {
+        "product": "aura-gift-card",
+        "heading": "Give the gift of calm",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "spa_story": {
+      "type": "spa-story",
+      "blocks": {
+        "m1": {
+          "type": "milestone",
+          "settings": {
+            "year": "2012",
+            "heading": "The first room",
+            "text": "One treatment room, two towels and a lot of heart."
+          }
+        },
+        "m2": {
+          "type": "milestone",
+          "settings": {
+            "year": "2016",
+            "heading": "Our signature ritual",
+            "text": "Born from a year of listening to every guest."
+          }
+        },
+        "m3": {
+          "type": "milestone",
+          "settings": {
+            "year": "2021",
+            "heading": "A bigger home",
+            "text": "Private suites, still lit by candles."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "A family sanctuary, born from one quiet morning",
+        "text": "<p>It began in 2012, in a small room above our grandmother’s tea house. Anaïs, our founder, had one simple idea: that caring for yourself should feel like being welcomed home.</p><p>She lit a candle, warmed the stones and listened. Guests came for an hour and stayed for the quiet, and the word travelled from one friend to the next.</p><p>Today the house is bigger, but the promise is the same: time that belongs only to you.</p>",
+        "image_position": "left",
+        "signature_name": "Anaïs Moreau",
+        "signature_role": "Founder",
+        "color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "treatments",
+    "story",
+    "spa_story",
+    "rituals",
+    "best_sellers",
+    "gift_cards",
+    "market",
+    "packages",
+    "practitioners",
+    "hours",
+    "guest_stories",
+    "faq",
+    "newsletter"
+  ]
+}

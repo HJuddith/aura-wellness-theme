@@ -1,0 +1,106 @@
+<section class="cart-page color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" data-cart-page>
+  <div class="page-width">
+    <h1>{{ 'cart.title' | t }}</h1>
+    {%- if cart.item_count == 0 -%}
+      <div class="empty">
+        <p class="empty__title h3">{{ 'cart.empty_title' | t }}</p>
+        <p>{{ 'cart.empty_text' | t }}</p>
+        {% render 'empty-actions' %}
+      </div>
+      {% render 'suggested-products', heading_key: 'onboarding.popular_treatments' %}
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart-page__grid">
+        <div>
+          {%- if section.settings.show_free_shipping %}{% render 'free-shipping-bar' %}{% endif %}
+          {% render 'cart-lines' %}
+          <label for="cart-note">{{ 'cart.note' | t }}</label>
+          <textarea id="cart-note" name="note" rows="3">{{ cart.note }}</textarea>
+        </div>
+        <aside class="cart-page__summary">
+          <p class="cart-total"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></p>
+          <p class="muted small">{{ 'cart.taxes_note' | t }}</p>
+          <button class="btn btn--block" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+          {%- if section.settings.show_trust %}{% render 'trust-badges', kinds: 'secure,shipping,returns,refund' %}{% endif -%}
+        </aside>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_free_shipping",
+      "label": "t:sections.main_cart.settings.show_free_shipping.label",
+      "info": "t:sections.main_cart.settings.show_free_shipping.info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust",
+      "label": "t:sections.all.show_trust.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header_spacing.content"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.all.spacing_top.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_top.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_top.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_top.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_top.options.airy"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.all.spacing_bottom.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.spacing_bottom.options.none"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.spacing_bottom.options.compact"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.all.spacing_bottom.options.normal"
+        },
+        {
+          "value": "airy",
+          "label": "t:sections.all.spacing_bottom.options.airy"
+        }
+      ],
+      "default": "normal"
+    }
+  ]
+}
+{% endschema %}

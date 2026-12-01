@@ -1,0 +1,36 @@
+{%- comment -%}
+  Formulaire destinataire des cartes cadeaux (fiche produit, dans le form 'product').
+  Les champs restent désactivés tant que la case n'est pas cochée : rien n'est envoyé au panier.
+  Noms de propriétés imposés par Shopify : https://shopify.dev/docs/storefronts/themes/product-merchandising/gift-cards
+{%- endcomment -%}
+{%- assign rid = 'recipient-' | append: section_id -%}
+{%- assign today = 'now' | date: '%Y-%m-%d' -%}
+{%- assign max_date = 'now' | date: '%s' | plus: 7776000 | date: '%Y-%m-%d' -%}
+<div class="recipient" data-recipient>
+  <label class="recipient__toggle" for="{{ rid }}-toggle">
+    <input type="checkbox" id="{{ rid }}-toggle" name="properties[__shopify_send_gift_card_to_recipient]" value="on" data-recipient-toggle>
+    <span>{{ 'products.recipient.toggle' | t }}</span>
+  </label>
+  <fieldset class="recipient__fields" data-recipient-fields hidden disabled>
+    <legend class="visually-hidden">{{ 'products.recipient.legend' | t }}</legend>
+    <div class="field">
+      <label for="{{ rid }}-name">{{ 'products.recipient.name' | t }}</label>
+      <input type="text" id="{{ rid }}-name" name="properties[Recipient name]" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="{{ rid }}-email">{{ 'products.recipient.email' | t }} <span aria-hidden="true">*</span></label>
+      <input type="email" id="{{ rid }}-email" name="properties[Recipient email]" autocomplete="off" required>
+    </div>
+    <div class="field">
+      <label for="{{ rid }}-message">{{ 'products.recipient.message' | t }}</label>
+      <textarea id="{{ rid }}-message" name="properties[Message]" rows="3" maxlength="200" aria-describedby="{{ rid }}-message-hint"></textarea>
+      <small id="{{ rid }}-message-hint" class="muted">{{ 'products.recipient.message_hint' | t: max: 200 }}</small>
+    </div>
+    <div class="field">
+      <label for="{{ rid }}-date">{{ 'products.recipient.send_on' | t }}</label>
+      <input type="date" id="{{ rid }}-date" name="properties[Send on]" min="{{ today }}" max="{{ max_date }}" pattern="\d{4}-\d{2}-\d{2}" aria-describedby="{{ rid }}-date-hint">
+      <small id="{{ rid }}-date-hint" class="muted">{{ 'products.recipient.send_on_hint' | t }}</small>
+    </div>
+    <input type="hidden" name="properties[__shopify_offset]" value="" data-recipient-offset>
+  </fieldset>
+</div>
