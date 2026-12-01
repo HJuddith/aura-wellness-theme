@@ -933,4 +933,4 @@ h3{font-size:1rem}
 .header-localization .select-premium:hover,.header-localization .select-premium:focus-within{border:0;box-shadow:inset 0 0 0 1px var(--color-text)}
 /* Sélecteurs en pilule : tout ce qui est à l'intérieur est rogné par les angles arrondis (rien ne dépasse sur la bordure) */
 .select-premium{overflow:hidden;isolation:isolate}
-.select-premium select{border-radius:inherit;background-color:transparent!important}
+.select-premium select{border-radius:0;background-color:transparent!important}
