@@ -1038,3 +1038,5 @@ input.qty__input[type=number]::-webkit-inner-spin-button,input.qty__input[type=n
 /* ---- Barre mobile : un peu plus d'espace entre les icônes de droite ---- */
 @media(max-width:749px){.site-header .header-actions{gap:.5rem}}
 @media(max-width:400px){.site-header .header-actions{gap:.375rem}}
+/* ---- Très petits écrans (320 px, iPhone 5) : icônes de droite un peu plus serrées et rapprochées du bord ---- */
+@media(max-width:360px){.site-header .header-actions{gap:.125rem;margin-right:-.375rem}}
