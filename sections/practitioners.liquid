@@ -13,7 +13,7 @@
         <li {{ block.shopify_attributes }} data-reveal style="--i:{{ forloop.index0 | modulo: section.settings.columns_desktop }}">
           <article class="practitioner">
             {%- if b.image != blank -%}
-              <div class="practitioner__photo">{{ b.image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240,360,480', sizes: '220px', alt: b.image.alt | default: b.name }}</div>
+              <div class="practitioner__photo">{{ b.image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240,360,480', sizes: '(min-width: 750px) 220px, 128px', alt: b.image.alt | default: b.name }}</div>
             {%- else -%}
               {% render 'placeholder', index: forloop.index, ratio: '1/1', class: 'practitioner__photo' %}
             {%- endif -%}
