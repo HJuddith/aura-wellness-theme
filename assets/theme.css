@@ -1007,5 +1007,4 @@ input.qty__input[type=number]::-webkit-inner-spin-button,input.qty__input[type=n
 @keyframes qty-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.qty[aria-busy="true"]::after{animation:none}}
 /* ---- Pastille du panier : décalée dans le coin haut droit pour ne plus recouvrir l'icône ---- */
-.cart-link .cart-count{top:-3px;right:-8px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;font-size:.75rem;line-height:1;font-weight:700;box-shadow:0 0 0 2px var(--color-bg)}
-@media(min-width:750px){.cart-link .cart-count{top:0;right:-6px}}
+.cart-link .cart-count{top:0;right:0;transform:translate(40%,-40%);min-width:16px;height:16px;padding:0 4px;border-radius:8px;font-size:.75rem;line-height:1;font-weight:700;box-shadow:0 0 0 2px var(--color-bg)}
