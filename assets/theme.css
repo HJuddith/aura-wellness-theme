@@ -835,3 +835,11 @@ input,textarea,.field-money{font-size:1rem}
 .sticky-atc{padding-block:.4rem;gap:.75rem}
 .sticky-atc .btn{min-height:2.25rem;padding:.35rem 1rem;font-size:.75rem}
 }
+
+/* ---- Bande de réassurance : défilement continu ---- */
+.trust .page-width.is-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.is-marquee .trust-badges{display:flex;flex-wrap:nowrap;justify-content:flex-start;width:max-content;gap:0;margin:0;animation:trust-marquee var(--marquee-s,24s) linear infinite}
+.is-marquee .trust-badges>li{flex:none;white-space:nowrap;padding-right:2.5rem}
+.is-marquee:hover .trust-badges,.is-marquee:focus-within .trust-badges{animation-play-state:paused}
+@keyframes trust-marquee{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.is-marquee .trust-badges{animation:none}}
