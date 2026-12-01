@@ -326,7 +326,7 @@
   });
   /* ---------- Avis : "Lire la suite" (texte coupé à 4 lignes) + lightbox <dialog> ---------- */
   function clampCheck(root) {
-    $('[data-rv-body]', root).forEach(function (b) {
+    $$('[data-rv-body]', root).forEach(function (b) {
       var btn = b.nextElementSibling; if (!btn || !btn.hasAttribute('data-rv-more') || b.classList.contains('is-expanded')) return;
       btn.hidden = !(b.offsetParent && b.scrollHeight > b.clientHeight + 1);
     });
@@ -351,7 +351,7 @@
     var d = e.target.closest && e.target.closest('[data-lightbox-dialog]');
     if (d && (e.target === d || e.target.closest('[data-lightbox-close]'))) d.close();
   });
-  $('[data-lightbox-dialog]').forEach(function (d) {
+  $$('[data-lightbox-dialog]').forEach(function (d) {
     d.addEventListener('close', function () { if (d._opener) d._opener.focus(); });
   });
   var rvResize; window.addEventListener('resize', function () { clearTimeout(rvResize); rvResize = setTimeout(function () { clampCheck(document); }, 200); });
