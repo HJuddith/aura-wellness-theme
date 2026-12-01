@@ -259,49 +259,49 @@
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "background": "#E3E9F7",
+            "background": "#E8EEFA",
             "text": "#0A1638",
             "muted": "#2A3A6E",
-            "border": "#BAC6E6",
-            "accent": "#14307A",
-            "button": "#14307A",
+            "border": "#C0CCEB",
+            "accent": "#1F45A8",
+            "button": "#1F45A8",
             "button_label": "#FFFFFF",
             "background_gradient": ""
           }
         },
         "scheme-2": {
           "settings": {
-            "background": "#B9C6EA",
+            "background": "#C2D0F0",
             "text": "#08122F",
             "muted": "#25346A",
-            "border": "#8E9FD3",
-            "accent": "#102A6E",
-            "button": "#102A6E",
+            "border": "#98ABDC",
+            "accent": "#1A3C98",
+            "button": "#1A3C98",
             "button_label": "#FFFFFF",
             "background_gradient": ""
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#F2F4FB",
+            "background": "#F4F6FC",
             "text": "#0A1638",
             "muted": "#2A3A6E",
-            "border": "#CFD7EE",
-            "accent": "#14307A",
-            "button": "#14307A",
+            "border": "#D3DBF0",
+            "accent": "#1F45A8",
+            "button": "#1F45A8",
             "button_label": "#FFFFFF",
             "background_gradient": ""
           }
         },
         "scheme-4": {
           "settings": {
-            "background": "#0B1F4D",
+            "background": "#1B3A82",
             "text": "#FFFFFF",
-            "muted": "#D5DCF2",
-            "border": "#2A3F7C",
-            "accent": "#E3C98A",
-            "button": "#E3C98A",
-            "button_label": "#0B1F4D",
+            "muted": "#DCE3F6",
+            "border": "#3A5AA6",
+            "accent": "#E8D3A0",
+            "button": "#E8D3A0",
+            "button_label": "#12285E",
             "background_gradient": ""
           }
         }
