@@ -920,3 +920,11 @@ h3{font-size:1rem}
 .header-cta.cta-book span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .header-localization .select-premium{font-size:.75rem;padding-left:.7rem}
 }
+
+/* ---- Netteté des bordures : l'en-tête reste sur des pixels entiers (le bandeau avait une hauteur fractionnaire) ---- */
+.announcement{padding:6px 0;line-height:22px}
+.announcement p{line-height:inherit}
+@media(max-width:749px){.announcement{padding:4px 0;line-height:18px}}
+.header-localization .select-premium{min-width:5.75rem;justify-content:center}
+.header-localization .select-premium{border-color:color-mix(in srgb,var(--color-text) 38%,transparent);transition:border-color .2s var(--ease),background-color .2s var(--ease)}
+.header-localization .select-premium:hover,.header-localization .select-premium:focus-within{border-color:var(--color-text)}
