@@ -278,19 +278,19 @@
             "accent": "#6FEBFF",
             "button": "#EAF9FF",
             "button_label": "#0A5AA0",
-            "background_gradient": "radial-gradient(circle at 90% 108%, rgba(36,196,214,0.22) 0%, rgba(36,196,214,0.10) 38%, rgba(36,196,214,0) 66%), linear-gradient(135deg, #0A5AA0 0%, #0A64A2 100%)"
+            "background_gradient": "radial-gradient(circle at 92% 108%, rgba(36,196,214,0.26) 0%, rgba(36,196,214,0.12) 42%, rgba(36,196,214,0) 74%), radial-gradient(circle at 6% -8%, rgba(36,196,214,0.20) 0%, rgba(36,196,214,0.08) 40%, rgba(36,196,214,0) 70%), linear-gradient(135deg, #0A5AA0 0%, #0A64A2 100%)"
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#0F6EB6",
+            "background": "#0D68B0",
             "text": "#FFFFFF",
             "muted": "#F4FAFF",
             "border": "#4D96D0",
             "accent": "#E4FAFF",
             "button": "#FFFFFF",
             "button_label": "#0A5AA0",
-            "background_gradient": "radial-gradient(circle at 90% 108%, rgba(36,196,214,0.16) 0%, rgba(36,196,214,0.08) 38%, rgba(36,196,214,0) 66%), linear-gradient(135deg, #0F6EB6 0%, #0D6AAE 100%)"
+            "background_gradient": "radial-gradient(circle at 92% 108%, rgba(36,196,214,0.18) 0%, rgba(36,196,214,0.08) 42%, rgba(36,196,214,0) 74%), radial-gradient(circle at 6% -8%, rgba(36,196,214,0.14) 0%, rgba(36,196,214,0.06) 40%, rgba(36,196,214,0) 70%), linear-gradient(135deg, #0D68B0 0%, #0C66AC 100%)"
           }
         },
         "scheme-4": {
