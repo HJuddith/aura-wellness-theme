@@ -459,6 +459,45 @@
         "fallback_description": {
           "label": "Description par défaut",
           "info": "Affichée quand un produit n’a pas de description."
+        },
+        "gallery_position": {
+          "label": "Position des photos",
+          "options": {
+            "left": "Gauche",
+            "right": "Droite"
+          }
+        },
+        "media_width": {
+          "label": "Largeur des photos",
+          "options": {
+            "narrow": "Étroite",
+            "normal": "Normale",
+            "wide": "Large"
+          }
+        },
+        "sticky_media": {
+          "label": "Garder les photos visibles au défilement (ordinateur)"
+        },
+        "show_back_link": {
+          "label": "Afficher le bouton « Retour » (mobile)"
+        },
+        "show_vendor": {
+          "label": "Afficher la marque / le fournisseur"
+        },
+        "show_description": {
+          "label": "Afficher la description du produit"
+        },
+        "show_subscriptions": {
+          "label": "Afficher les options d’abonnement"
+        },
+        "show_quantity": {
+          "label": "Afficher le sélecteur de quantité"
+        },
+        "show_installments": {
+          "label": "Afficher le message de paiement en plusieurs fois"
+        },
+        "show_pickup": {
+          "label": "Afficher la disponibilité en retrait en boutique"
         }
       },
       "blocks": {
@@ -484,7 +523,45 @@
               "label": "Texte du bouton"
             }
           }
+        },
+        "text": {
+          "name": "Texte",
+          "settings": {
+            "size": {
+              "label": "Taille du texte",
+              "options": {
+                "small": "Petite",
+                "normal": "Normale",
+                "large": "Grande"
+              }
+            }
+          }
+        },
+        "button": {
+          "name": "Bouton",
+          "settings": {
+            "label": {
+              "label": "Libellé"
+            },
+            "link": {
+              "label": "Lien"
+            },
+            "style": {
+              "label": "Style",
+              "options": {
+                "solid": "Plein",
+                "outline": "Contour"
+              }
+            },
+            "new_tab": {
+              "label": "Ouvrir dans un nouvel onglet"
+            }
+          }
         }
+      },
+      "headers": {
+        "layout": "Mise en page",
+        "elements": "Éléments à afficher"
       }
     },
     "main_search": {

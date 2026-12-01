@@ -47,6 +47,22 @@ Cliquez sur une section dans l'éditeur, puis réglez **Palette de couleurs**. C
 
 **Exemple : 2 colonnes au lieu de 3.** Dans la section concernée (Treatments, Best sellers, grille de collection…), réglez **Colonnes (ordinateur)**.
 
+### Fiche produit : choisir ce qui s'affiche
+Ouvrez une fiche produit dans l'éditeur, puis cliquez sur la section **Produit**. Tout est optionnel :
+
+| Réglage | Ce que ça fait |
+|---|---|
+| Position et largeur des photos | Photos à gauche ou à droite, étroites, normales ou larges |
+| Garder les photos visibles | Les photos suivent le défilement sur ordinateur |
+| Bouton « Retour » (mobile) | Revenir à la page précédente |
+| Marque, description | Afficher ou masquer |
+| Options d'abonnement | Masquées sauf si le produit en impose un |
+| **Sélecteur de quantité** | À masquer pour un soin qu'on réserve une seule fois (la quantité vaut alors 1) |
+| Paiement en plusieurs fois, retrait en boutique | Afficher ou masquer |
+| Badges de confiance, bouton collant (mobile) | Afficher ou masquer |
+
+Vous pouvez aussi **ajouter, déplacer ou supprimer** des blocs sous le bouton d'achat : **Détails dépliables**, **Détails en fenêtre**, **Texte** (horaires, préparation, ce qu'il faut apporter) et **Bouton** (par exemple « Nous appeler », avec le lien de votre choix). Les produits proposés et les avis du produit sont des sections à part : masquez-les avec l'icône œil.
+
 ## 5. Traduire votre contenu
 
 Le thème est livré en **anglais et en français**. Ce qui est traduit par le thème, et ce qui ne l'est pas :

@@ -1008,3 +1008,18 @@ input.qty__input[type=number]::-webkit-inner-spin-button,input.qty__input[type=n
 @media(prefers-reduced-motion:reduce){.qty[aria-busy="true"]::after{animation:none}}
 /* ---- Pastille du panier : décalée dans le coin haut droit pour ne plus recouvrir l'icône ---- */
 .cart-link .cart-count{top:0;right:0;transform:translate(40%,-40%);min-width:16px;height:16px;padding:0 4px;border-radius:8px;font-size:.75rem;line-height:1;font-weight:700;box-shadow:0 0 0 2px var(--color-bg)}
+
+/* ---- Fiche produit flexible : position et largeur des photos, blocs texte et bouton ---- */
+.product--media-right .product__media{order:2}
+@media(min-width:990px){
+.product--w-narrow .product__grid{grid-template-columns:.8fr 1fr}.product--w-wide .product__grid{grid-template-columns:1.45fr 1fr}
+.product--media-right .product__grid{grid-template-columns:1fr 1.1fr}.product--media-right.product--w-narrow .product__grid{grid-template-columns:1fr .8fr}.product--media-right.product--w-wide .product__grid{grid-template-columns:1fr 1.45fr}
+}
+.product--no-sticky .product__media{position:static}
+.product__text{margin-top:1rem}.product__text--small{font-size:.8125rem}.product__text--large{font-size:1.125rem}
+.product__link-btn{margin-top:1rem;width:100%;max-width:24rem}
+/* ---- Panier (tiroir) : rien n'est épinglé en bas ; le contenu et le pied de page défilent ensemble, seul l'en-tête reste accessible ---- */
+.cart-drawer__panel{overflow-y:auto;overscroll-behavior:contain}
+.cart-drawer__head{position:sticky;top:0;z-index:2;background:var(--color-bg)}
+.cart-drawer__body{flex:none;overflow:visible}
+.cart-drawer__foot{flex:none}

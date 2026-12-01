@@ -459,6 +459,45 @@
         "fallback_description": {
           "label": "Default description",
           "info": "Shown when a product has no description of its own."
+        },
+        "gallery_position": {
+          "label": "Photos position",
+          "options": {
+            "left": "Left",
+            "right": "Right"
+          }
+        },
+        "media_width": {
+          "label": "Photos width",
+          "options": {
+            "narrow": "Narrow",
+            "normal": "Normal",
+            "wide": "Wide"
+          }
+        },
+        "sticky_media": {
+          "label": "Keep photos in view while scrolling (desktop)"
+        },
+        "show_back_link": {
+          "label": "Show the \"Back\" button (mobile)"
+        },
+        "show_vendor": {
+          "label": "Show the brand / vendor"
+        },
+        "show_description": {
+          "label": "Show the product description"
+        },
+        "show_subscriptions": {
+          "label": "Show subscription options"
+        },
+        "show_quantity": {
+          "label": "Show the quantity selector"
+        },
+        "show_installments": {
+          "label": "Show the pay-in-installments message"
+        },
+        "show_pickup": {
+          "label": "Show in-store pickup availability"
         }
       },
       "blocks": {
@@ -484,7 +523,45 @@
               "label": "Button label"
             }
           }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "size": {
+              "label": "Text size",
+              "options": {
+                "small": "Small",
+                "normal": "Normal",
+                "large": "Large"
+              }
+            }
+          }
+        },
+        "button": {
+          "name": "Button",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "style": {
+              "label": "Style",
+              "options": {
+                "solid": "Solid",
+                "outline": "Outline"
+              }
+            },
+            "new_tab": {
+              "label": "Open in a new tab"
+            }
+          }
         }
+      },
+      "headers": {
+        "layout": "Layout",
+        "elements": "Elements to show"
       }
     },
     "main_search": {

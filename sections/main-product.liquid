@@ -7,12 +7,14 @@
 {%- assign current = product.selected_or_first_available_variant -%}
 {%- assign product_form_id = 'product-form-' | append: section.id -%}
 <script type="application/ld+json">{{ product | structured_data }}</script>
-<section class="product color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" data-product-section data-product-id="{{ product.id }}">
+<section class="product product--media-{{ section.settings.gallery_position }} product--w-{{ section.settings.media_width }}{% unless section.settings.sticky_media %} product--no-sticky{% endunless %} color-{{ section.settings.color_scheme }} section-pad pt-{{ section.settings.spacing_top }} pb-{{ section.settings.spacing_bottom }}" data-product-section data-product-id="{{ product.id }}">
+  {%- if section.settings.show_back_link -%}
   <div class="page-width product__back-wrap">
     <a class="product__back" href="{{ collection.url | default: routes.all_products_collection_url }}" data-back-link>
       {% render 'icon', name: 'arrow', size: 18 %}<span>{{ 'general.back' | t }}</span>
     </a>
   </div>
+  {%- endif -%}
 
   <div class="page-width product__grid">
 
@@ -36,7 +38,7 @@
     </div>
 
     <div class="product__info">
-      {%- if product.vendor != blank %}<p class="eyebrow">{{ product.vendor }}</p>{% endif -%}
+      {%- if product.vendor != blank and section.settings.show_vendor %}<p class="eyebrow">{{ product.vendor }}</p>{% endif -%}
       <h1>{{ product.title }}</h1>
       <div data-price>{% render 'price', product: product, variant: current %}</div>
 
@@ -58,7 +60,7 @@
           {%- endfor -%}
         {%- endunless -%}
 
-        {%- if product.selling_plan_groups.size > 0 -%}
+        {%- if product.selling_plan_groups.size > 0 and section.settings.show_subscriptions or product.requires_selling_plan -%}
           {%- assign default_plan = '' -%}
           {%- if current.selected_selling_plan_allocation %}{% assign default_plan = current.selected_selling_plan_allocation.selling_plan.id %}{% elsif product.requires_selling_plan %}{% assign default_plan = product.selling_plan_groups.first.selling_plans.first.id %}{% endif -%}
           <fieldset class="selling-plans" data-selling-plans>
@@ -88,29 +90,41 @@
         {%- if product.gift_card? %}{% render 'gift-card-recipient-form', section_id: section.id %}{% endif -%}
 
         <div class="product-form__row">
+          {%- if section.settings.show_quantity -%}
           <div class="qty" role="group" aria-label="{{ 'cart.quantity' | t }}">
             <button type="button" class="qty__btn" data-qty-product="-1" aria-label="{{ 'cart.decrease' | t }}">{% render 'icon', name: 'minus', size: 16 %}</button>
             <input class="qty__input" type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="{{ 'cart.quantity' | t }}" data-qty-input>
             <button type="button" class="qty__btn" data-qty-product="1" aria-label="{{ 'cart.increase' | t }}">{% render 'icon', name: 'plus', size: 16 %}</button>
           </div>
+          {%- else -%}
+          <input type="hidden" name="quantity" value="1" data-qty-input>
+          {%- endif -%}
           <button type="submit" class="btn btn--block" data-add-to-cart {% unless current.available %}disabled{% endunless %}>
             {%- if current.available %}{{ 'products.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif -%}
           </button>
         </div>
-        <div class="product__installments">{{ form | payment_terms }}</div>
+        {%- if section.settings.show_installments %}<div class="product__installments">{{ form | payment_terms }}</div>{% endif %}
         <p class="form-error" role="alert" data-product-error hidden></p>
       {%- endform -%}
 
-      <div class="product__pickup" data-pickup>{% render 'pickup-availability', variant: current %}</div>
+      {%- if section.settings.show_pickup %}<div class="product__pickup" data-pickup>{% render 'pickup-availability', variant: current %}</div>{% endif -%}
       {%- if section.settings.show_trust %}{% render 'trust-badges', kinds: 'secure,shipping,returns,refund,support' %}{% endif -%}
-      {%- if product.description != blank -%}
-        <div class="rte product__desc">{{ product.description }}</div>
-      {%- elsif section.settings.fallback_description != blank -%}
-        <div class="rte product__desc">{{ section.settings.fallback_description }}</div>
+      {%- if section.settings.show_description -%}
+        {%- if product.description != blank -%}
+          <div class="rte product__desc">{{ product.description }}</div>
+        {%- elsif section.settings.fallback_description != blank -%}
+          <div class="rte product__desc">{{ section.settings.fallback_description }}</div>
+        {%- endif -%}
       {%- endif -%}
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when '@app' -%}{% render block %}
+          {%- when 'text' -%}
+            <div class="rte product__text product__text--{{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.content }}</div>
+          {%- when 'button' -%}
+            {%- if block.settings.label != blank -%}
+              <a class="btn {% if block.settings.style == 'outline' %}btn--outline{% endif %} product__link-btn" href="{{ block.settings.link | default: '#' }}"{% if block.settings.new_tab %} target="_blank" rel="noopener"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+            {%- endif -%}
           {%- when 'details' -%}
             <details class="product__details" {{ block.shopify_attributes }}>
               <summary>{{ block.settings.heading }}{% render 'icon', name: 'chevron', size: 16 %}</summary>
@@ -162,6 +176,83 @@
       "id": "fallback_description",
       "label": "t:sections.main_product.settings.fallback_description.label",
       "info": "t:sections.main_product.settings.fallback_description.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_product.headers.layout"
+    },
+    {
+      "type": "select",
+      "id": "gallery_position",
+      "label": "t:sections.main_product.settings.gallery_position.label",
+      "options": [
+        { "value": "left", "label": "t:sections.main_product.settings.gallery_position.options.left" },
+        { "value": "right", "label": "t:sections.main_product.settings.gallery_position.options.right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "media_width",
+      "label": "t:sections.main_product.settings.media_width.label",
+      "options": [
+        { "value": "narrow", "label": "t:sections.main_product.settings.media_width.options.narrow" },
+        { "value": "normal", "label": "t:sections.main_product.settings.media_width.options.normal" },
+        { "value": "wide", "label": "t:sections.main_product.settings.media_width.options.wide" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_media",
+      "label": "t:sections.main_product.settings.sticky_media.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_product.headers.elements"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_back_link",
+      "label": "t:sections.main_product.settings.show_back_link.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:sections.main_product.settings.show_vendor.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:sections.main_product.settings.show_description.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_subscriptions",
+      "label": "t:sections.main_product.settings.show_subscriptions.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "t:sections.main_product.settings.show_quantity.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_installments",
+      "label": "t:sections.main_product.settings.show_installments.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pickup",
+      "label": "t:sections.main_product.settings.show_pickup.label",
+      "default": true
     },
     {
       "type": "checkbox",
@@ -231,6 +322,31 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "text",
+      "name": "t:sections.main_product.blocks.text.name",
+      "settings": [
+        { "type": "richtext", "id": "content", "label": "t:sections.main_product.blocks.all.content.label", "default": "<p>Add a few words: opening hours, preparation, what to bring…</p>" },
+        { "type": "select", "id": "size", "label": "t:sections.main_product.blocks.text.settings.size.label", "options": [
+          { "value": "small", "label": "t:sections.main_product.blocks.text.settings.size.options.small" },
+          { "value": "normal", "label": "t:sections.main_product.blocks.text.settings.size.options.normal" },
+          { "value": "large", "label": "t:sections.main_product.blocks.text.settings.size.options.large" }
+        ], "default": "normal" }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "t:sections.main_product.blocks.button.name",
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:sections.main_product.blocks.button.settings.label.label", "default": "Call us" },
+        { "type": "url", "id": "link", "label": "t:sections.main_product.blocks.button.settings.link.label" },
+        { "type": "select", "id": "style", "label": "t:sections.main_product.blocks.button.settings.style.label", "options": [
+          { "value": "solid", "label": "t:sections.main_product.blocks.button.settings.style.options.solid" },
+          { "value": "outline", "label": "t:sections.main_product.blocks.button.settings.style.options.outline" }
+        ], "default": "outline" },
+        { "type": "checkbox", "id": "new_tab", "label": "t:sections.main_product.blocks.button.settings.new_tab.label", "default": false }
+      ]
     },
     {
       "type": "details",
