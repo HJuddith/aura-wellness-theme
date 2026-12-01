@@ -1050,3 +1050,8 @@ input.qty__input[type=number]::-webkit-inner-spin-button,input.qty__input[type=n
 @media(min-width:1200px) and (max-width:1259px){.site-header .nav{gap:.75rem}}
 /* ---- Pied de page mobile : 2 colonnes dès 320 px (marque et dernier bloc impair en pleine largeur), bas de page centré ---- */
 @media(max-width:749px){.footer__cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1rem}.footer__cols>.footer__brand{grid-column:1/-1}.footer__cols>.footer__col:last-child:nth-child(even){grid-column:1/-1}.footer__links a,.footer__contact address{overflow-wrap:anywhere}.footer__bottom{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.75rem}.footer__legal ul{justify-content:center;gap:0 1rem}.footer__legal li+li::before{display:none}.footer__legal a{min-height:2.25rem}.footer__bottom .payment-icons{justify-content:center}.footer__copyright{text-align:center}}
+
+/* Bande de réassurance sous le hero : plus fine */
+.trust{padding-block:.75rem}
+.trust .trust-badges{margin-block:.25rem}
+.trust .trust-item{gap:.3rem}
