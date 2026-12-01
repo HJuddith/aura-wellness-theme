@@ -1,8 +1,22 @@
 # Aura Wellness — Checklist de soumission Theme Store
 
-État au 2026-10-10 (branche `feat/spa-service-first`). Légende : ✅ fait · ⚠️ à vérifier / partiel · ❌ à faire.
+État au 2026-12-01 (branche `feat/spa-service-first`). Légende : ✅ fait · ⚠️ à vérifier / partiel · ❌ à faire.
 Les exigences marquées « à confirmer » doivent être relues dans les
 [Theme Store requirements](https://shopify.dev/docs/storefronts/themes/store/requirements) au moment de soumettre (elles évoluent).
+
+## Bilan au 2026-12-01
+
+**Verdict : code prêt, soumission pas encore.** Reste à faire, par ordre de risque :
+
+1. ❌ **Lighthouse officiel** sur la boutique publiée (seuil Performance ≥ 60). Dernière mesure mobile complète : 54, avant optimisations ; le JS du thème est négligeable, le reste vient des scripts Shopify (~4,4 Mo). Mesurer accueil, produit, collection, mobile et ordinateur.
+2. ❌ **3 démos** (une boutique par preset) avec contenu réaliste et images sous licence. Une seule boutique existe (`aura-wellness-demo`) ; Organic Retreat et Coastal Escape n'existent qu'en aperçu.
+3. ⚠️ **Revue visuelle des 3 presets** sur toutes les pages, mobile et ordinateur.
+4. ⚠️ **Documentation, support, auteur, version** : URL de la boutique démo à remplacer, `theme_author` à aligner avec le compte partenaire, version 1.0.0.
+5. ⚠️ **Tests avec de vraies apps** : Shopify Subscriptions, Judge.me, Translate & Adapt.
+6. ⚠️ **Non testés dans un navigateur** : seuil de livraison offerte à 0 et barre de livraison décochée (tiroir et page panier).
+7. ⚠️ **Comptes clients** : confirmer que le composant natif suffit (pas de `customers/*`).
+
+Fait depuis la dernière version : Theme Check à 0 infraction (89 fichiers, plus d'avertissement), en-tête mobile et ordinateur retravaillé (320 à 1440 px), barre de livraison offerte facultative, tiroir panier en une seule étape.
 
 ## 1. Thème
 
