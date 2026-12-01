@@ -64,6 +64,7 @@
   /* Sélecteurs langue / pays : soumission automatique */
   document.addEventListener('change', function (e) {
     var el = e.target; if (!el.matches || !el.matches('[data-autosubmit]')) return;
+    document.documentElement.classList.add('is-navigating');
     if (el.closest('.localization-form')) { el.form.submit(); return; }
     var f = document.getElementById(el.getAttribute('form')); if (f) { submitPg(f); return; }
     /* Tri sans filtres (pas de formulaire) : navigation directe */

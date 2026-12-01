@@ -869,3 +869,14 @@ h3{font-size:1rem}
 /* ---- Promo : badge vert dégradé et prix soldé en vert ---- */
 .badge--promo{background:#137A3E;background:linear-gradient(135deg,#0E6A35 0%,#17803F 100%);color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:0 2px 8px -2px rgba(14,106,53,.55),inset 0 1px 0 rgba(255,255,255,.2);letter-spacing:.08em;font-weight:700;text-shadow:0 1px 0 rgba(0,0,0,.18)}
 .price--sale .price__current{color:var(--color-promo,#0F7A3D);font-weight:700}
+
+/* ---- Sélecteurs : largeur ajustée au texte choisi (flèche près du mot), réaction immédiate au clic ---- */
+.select-premium{padding-right:1.75rem}
+.select-premium select{field-sizing:content;width:auto;flex:none}
+.select-premium>.icon{right:.6rem}
+.select-premium--field{padding-right:2.25rem}.select-premium--field select{field-sizing:fixed;width:100%;flex:1}
+.header-localization .select-premium{padding-right:1.4rem}
+.select-premium select{transition:none}
+.select-premium select::picker(select){transition-duration:.1s}
+.is-navigating .pg__results{opacity:.45;pointer-events:none;transition:opacity .15s}
+.is-navigating .pg__sort{cursor:progress}
