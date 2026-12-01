@@ -477,4 +477,13 @@
     var pt; ul.addEventListener('touchstart', function () { wrap.classList.add('is-paused'); clearTimeout(pt); }, { passive: true });
     ul.addEventListener('touchend', function () { clearTimeout(pt); pt = setTimeout(function () { wrap.classList.remove('is-paused'); }, 2500); }, { passive: true });
   });
+
+  /* ---------- Sélecteurs en pilule : un clic sur la flèche ou les marges ouvre la liste ---------- */
+  document.addEventListener('click', function (e) {
+    var pill = e.target.closest && e.target.closest('.select-premium');
+    if (!pill || e.target.closest('select, option')) return;
+    var sel = pill.querySelector('select'); if (!sel || sel.disabled) return;
+    sel.focus();
+    try { if (sel.showPicker) sel.showPicker(); } catch (err) { /* déjà ouvert ou non pris en charge */ }
+  });
 })();
