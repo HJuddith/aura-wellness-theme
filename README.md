@@ -159,6 +159,33 @@ The settings also include body size, heading scale, letter spacing and uppercase
 
 Every section has a **Color scheme** setting. Alternate light and dark schemes to create rhythm on the home page.
 
+### Section spacing and columns
+
+Every section has **Space above** and **Space below** settings (none, compact, normal, airy). Grid sections (Treatments, Best sellers, collection grid and so on) also have a **Columns (desktop)** setting.
+
+**Example: a "powder pink" spa.** Edit color scheme 2: background `#F6E7E4`, text `#3A2A2A`, muted text `#5A4646`, border `#E6CFCB`, accent `#9C4F5C`, button `#3A2A2A`, button label `#FFFFFF`. Check the text/background contrast (4.5:1 minimum, 7:1 recommended).
+
+### Product page: choose what is shown
+
+Open a product in the theme editor and click the **Product** section. Everything is optional:
+
+| Setting | What it does |
+|---|---|
+| Media position and width | Photos on the left or right; narrow, normal or wide |
+| Keep photos in view | Photos follow the scroll on desktop |
+| Back button (mobile) | Go back to the previous page |
+| Brand, description | Show or hide |
+| Subscription options | Hidden unless the product requires one |
+| **Quantity selector** | Hide it for a treatment that is booked only once (the quantity is then 1) |
+| Pay in installments, store pickup | Show or hide |
+| Trust badges, sticky buy bar (mobile) | Show or hide |
+
+You can also **add, move or delete** blocks under the buy button: **Collapsible details**, **Details in a modal**, **Text** (opening hours, preparation, what to bring) and **Button** (for example "Call us", with any link). Recommended products and product reviews are separate sections: hide them with the eye icon.
+
+### Free shipping bar
+
+The cart drawer and the cart page each have a **Show the free shipping bar** setting. It needs a free shipping threshold above 0 in **Theme settings > Trust & shipping**; with a threshold of 0 the bar and the "free shipping" trust badge are hidden.
+
 ### Advanced CSS
 
 Each section supports Shopify's native **Custom CSS** field in the theme editor, scoped to that section. Use it for one-off adjustments without editing theme files.
@@ -355,7 +382,7 @@ The **Market content** section adds blocks visible only to the countries you lis
 ## Support
 
 - Documentation and help center: https://aura-wellness-demo.myshopify.com
-- Contact: https://aura-wellness-demo.myshopify.com/pages/contact
+- Support: https://github.com/HJuddith/aura-wellness-theme/issues
 
 Please include your store URL and theme version when contacting support.
 
