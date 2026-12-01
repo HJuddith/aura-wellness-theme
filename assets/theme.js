@@ -493,4 +493,11 @@
     if (pickWasOpen) return; /* la liste était ouverte : ce clic la ferme */
     try { if (sel.showPicker) sel.showPicker(); } catch (err) { /* non pris en charge */ }
   });
+
+  /* ---------- Sélecteurs en pilule : marque les libellés trop longs (fondu avant la flèche) ---------- */
+  function markClipped() { $$('.select-premium select').forEach(function (s) { if (s.scrollWidth > s.clientWidth + 1) s.setAttribute('data-clipped', ''); else s.removeAttribute('data-clipped'); }); }
+  markClipped();
+  window.addEventListener('resize', markClipped);
+  document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('.select-premium')) markClipped(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(markClipped);
 })();

@@ -970,3 +970,24 @@ h3{font-size:1rem}
 .product-card__title a{display:inline-block;min-height:1.5rem;padding-block:.125rem}
 .link-arrow{display:inline-flex;align-items:center;min-height:1.5rem}
 .footer__links a,.footer__legal a{min-width:1.5rem}
+
+/* ==== Boutons ovales / pilules : plus de bordure ni de contour au focus/clic. Fond doux teinté de l'accent du preset, plus soutenu au survol/clic ==== */
+.select-premium:not(.select-premium--field),.pg-pill,.pill,.filter__list--pills .filter__label,.search-history button,.carousel-nav__btn,.btn--outline,.qty,.field-money{--pill-bg:color-mix(in srgb,var(--color-accent) 10%,var(--color-bg));--pill-bg-hi:color-mix(in srgb,var(--color-accent) 22%,var(--color-bg));border:0!important;outline:none!important;background-image:none;background-color:var(--pill-bg);color:var(--color-text);box-shadow:none;transition:background-color .2s var(--ease),box-shadow .2s var(--ease),color .2s var(--ease)}
+.select-premium:not(.select-premium--field):hover,.select-premium:not(.select-premium--field):focus-within,.select-premium:not(.select-premium--field):active,.pg-pill:hover,.pg-pill:active,.pill:hover,.search-history button:hover,.carousel-nav__btn:hover:not([disabled]),.qty:focus-within,.field-money:focus-within{background-color:var(--pill-bg-hi)}
+.filter__list--pills .filter__item:hover input:not(:checked)+.filter__label{background-color:var(--pill-bg-hi)}
+/* le focus ne dessine plus rien autour : au clavier seulement, un anneau intérieur (il ne peut pas déborder de l'ovale) */
+.select-premium:focus,.select-premium:focus-within,.select-premium select:focus,.select-premium select:focus-visible,.pg-pill:focus,.pg-pill:focus-visible,.pill:focus-visible,.filter__list--pills input:focus-visible+.filter__label,.search-history button:focus-visible,.carousel-nav__btn:focus-visible,.btn:focus,.btn:focus-visible,.qty__btn:focus-visible,.qty__input:focus-visible{outline:none!important}
+.select-premium:not(.select-premium--field):has(select:focus-visible),.pg-pill:focus-visible,.pill:focus-visible,.filter__list--pills input:focus-visible+.filter__label,.search-history button:focus-visible,.carousel-nav__btn:focus-visible,.btn:focus-visible{box-shadow:inset 0 0 0 2px var(--color-accent)}
+.btn:focus-visible{box-shadow:inset 0 0 0 2px var(--color-bg),inset 0 0 0 3px var(--color-text)}
+.btn:not(.btn--outline):not(.cta-book){border:0!important}
+/* libellés longs (« Date, de la plus ancienne… ») : le texte se coupe avec « … » avant la flèche, qui garde sa place à droite */
+.select-premium:not(.select-premium--field){min-width:0;max-width:100%;padding-right:2rem}
+.select-premium:not(.select-premium--field) select{flex:0 1 auto;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.select-premium>.icon{right:.75rem}
+.pg__actions>.select-premium,.pg__actions>.pg-pill{min-width:0}
+@media(max-width:749px){.pg__sort.select-premium{flex:1 1 0;min-width:0}.pg__sort select{max-width:100%}}
+
+/* ---- Libellés longs du tri : mobile = une ligne dédiée à pleine largeur ; flèche toujours dégagée ; fondu si le texte est quand même trop long ---- */
+.select-premium:not(.select-premium--field){padding-right:2.25rem}
+.select-premium select[data-clipped]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)}
+@media(max-width:749px){.pg__actions{flex-direction:column;align-items:stretch;gap:.5rem}.pg__actions>.pg-pill,.pg__actions>.pg__sort{flex:none;width:100%;max-width:100%;justify-content:flex-start}.pg__actions>.pg__open{justify-content:center}.pg__sort.select-premium{flex:none}.pg__sort select{flex:1 1 auto}}
