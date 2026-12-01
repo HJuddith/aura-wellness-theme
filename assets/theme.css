@@ -1035,5 +1035,6 @@ input.qty__input[type=number]::-webkit-inner-spin-button,input.qty__input[type=n
 /* ---- Barre de navigation mobile : un peu plus grande (touches de 36 px, barre de 56-60 px) ---- */
 @media(max-width:749px){html:root{--header-h:64px}}
 @media(max-width:400px){html:root{--header-h:58px}.site-header .site-logo img{max-height:38px}.site-header .site-logo__text{font-size:1.0625rem}.site-header .header-actions .icon-btn,.site-header .header-actions .header-account,.site-header .header-actions shopify-account{min-width:2.25rem;min-height:2.25rem}.site-header .header-actions .icon-btn svg{width:22px;height:22px}}
-/* ---- Mobile : zones tactiles de 44 px pour les icônes (doigts), icônes de 24 px, quantité à 40 px ---- */
-@media(max-width:749px){.icon-btn,.site-header .header-actions .icon-btn,.site-header .header-actions .header-account,.site-header .header-actions shopify-account{min-width:2.75rem;min-height:2.75rem}.site-header .header-actions .icon-btn svg{width:24px;height:24px}.qty .qty__btn{min-width:2.5rem;min-height:2.5rem}.qty .qty__input{min-height:2.5rem}}
+/* ---- Barre mobile : un peu plus d'espace entre les icônes de droite ---- */
+@media(max-width:749px){.site-header .header-actions{gap:.5rem}}
+@media(max-width:400px){.site-header .header-actions{gap:.375rem}}
