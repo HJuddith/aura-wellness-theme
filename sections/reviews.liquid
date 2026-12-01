@@ -124,7 +124,7 @@
               {%- endif -%}
               <div class="review__head">{% render 'stars', rating: rating %}
                 {%- if r.verified.value %}<span class="badge">{{ 'reviews.verified' | t }}</span>{% endif -%}</div>
-              {%- if r.title != blank %}<h3>{{ r.title }}</h3>{% endif -%}
+              {%- if r.title != blank %}<h2 class="review__title">{{ r.title }}</h2>{% endif -%}
               <div class="rte review__body" id="rv-body-{{ section.id }}-{{ forloop.index }}" data-rv-body>{{ r.body | escape | newline_to_br }}</div>
               <button type="button" class="review__more" data-rv-more aria-expanded="false" aria-controls="rv-body-{{ section.id }}-{{ forloop.index }}" data-more="{{ 'reviews.read_more' | t | escape }}" data-less="{{ 'reviews.read_less' | t | escape }}" hidden>{{ 'reviews.read_more' | t }}</button>
               <p class="review__meta">

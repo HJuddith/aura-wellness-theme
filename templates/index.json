@@ -21,7 +21,7 @@
     "best_sellers": {
       "type": "best-sellers",
       "settings": {
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-4"
       }
     },
     "story": {
@@ -88,7 +88,7 @@
         "m2"
       ],
       "settings": {
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-3"
       }
     },
     "trust": {
@@ -139,7 +139,7 @@
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-2"
       }
     },
     "treatments": {
@@ -207,7 +207,7 @@
         "p3"
       ],
       "settings": {
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-4"
       }
     },
     "rituals": {
@@ -240,7 +240,7 @@
         "s3"
       ],
       "settings": {
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-1"
       }
     },
     "packages": {
@@ -293,7 +293,7 @@
         "show_average": true,
         "button_label": "Read all reviews",
         "button_link": "shopify://pages/reviews",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "spacing_top": "normal",
         "spacing_bottom": "normal"
       }
@@ -368,14 +368,14 @@
         "q4"
       ],
       "settings": {
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-4"
       }
     },
     "gift_cards": {
       "type": "gift-cards",
       "settings": {
         "product": "aura-gift-card",
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-2"
       }
     },
     "spa_story": {

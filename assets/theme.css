@@ -964,3 +964,9 @@ h3{font-size:1rem}
 }
 .header-localization .select-premium{width:6.75rem;min-width:0;max-width:none;justify-content:center}
 @media(min-width:990px) and (max-width:1199px){.site-header .nav{padding-left:1.25rem}.header-localization .select-premium{width:6.25rem}}
+
+/* ---- Audit : titres d'avis (h2 au style des anciens h3) et zones tactiles ≥ 24 px ---- */
+.review .review__title{font-family:var(--font-heading);font-weight:var(--font-heading-weight);font-size:clamp(1.0625rem,4vw,1.25rem);line-height:1.25;margin:0 0 .5rem;letter-spacing:inherit;text-transform:none}
+.product-card__title a{display:inline-block;min-height:1.5rem;padding-block:.125rem}
+.link-arrow{display:inline-flex;align-items:center;min-height:1.5rem}
+.footer__links a,.footer__legal a{min-width:1.5rem}

@@ -58,6 +58,8 @@
   }
 
   {%- comment -%} Un bloc de variables par schéma de couleurs (classe .color-scheme-N) {%- endcomment -%}
+  {%- assign danger_list = '#C62828,#9B1C1C,#6F0E0E,#FFB3AB,#FFD6D2' | split: ',' -%}
+  {%- assign promo_list = '#0F7A3D,#0B6030,#064A22,#86E3A8,#C8F5D8' | split: ',' -%}
   {%- for scheme in settings.color_schemes -%}
     {%- assign s = scheme.settings -%}
     .color-{{ scheme.id }}{
@@ -68,9 +70,12 @@
       --color-accent: {{ s.accent }};
       --color-button: {{ s.button }};
       --color-button-label: {{ s.button_label }};
-      {%- assign bri = s.background | color_brightness -%}
-      --color-danger: {% if bri > 200 %}#C62828{% elsif bri > 128 %}#8F1717{% else %}#FFB3AB{% endif %};
-      --color-promo: {% if bri > 128 %}#0F7A3D{% else %}#86E3A8{% endif %};
+      {%- assign danger = '#FFD6D2' -%}
+      {%- for cand in danger_list -%}{%- assign ct = s.background | color_contrast: cand -%}{%- if ct >= 4.6 -%}{%- assign danger = cand -%}{%- break -%}{%- endif -%}{%- endfor -%}
+      {%- assign promo = '#C8F5D8' -%}
+      {%- for cand in promo_list -%}{%- assign ct = s.background | color_contrast: cand -%}{%- if ct >= 4.6 -%}{%- assign promo = cand -%}{%- break -%}{%- endif -%}{%- endfor -%}
+      --color-danger: {{ danger }};
+      --color-promo: {{ promo }};
       background-color: var(--color-bg);
       {%- if s.background_gradient != blank %}
       background-image: {{ s.background_gradient }};

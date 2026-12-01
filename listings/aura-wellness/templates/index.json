@@ -17,13 +17,13 @@
         "button_link": "shopify://collections/all",
         "eyebrow": "Hotel spa & wellness",
         "text": "<p>An urban sanctuary of candlelight, warm stone and expert hands.</p>",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-1"
       }
     },
     "best_sellers": {
       "type": "best-sellers",
       "settings": {
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-4"
       }
     },
     "story": {
@@ -58,7 +58,7 @@
       ],
       "settings": {
         "heading": "The Aura promise",
-        "color_scheme": "scheme-3",
+        "color_scheme": "scheme-4",
         "eyebrow": "Our philosophy",
         "text": "<p>Every visit begins with a conversation: how you feel, what you need, how much time you have. From there, your therapist shapes the treatment around you.</p><p>Warm stone, 24-carat gold and unhurried hands, in a calm urban sanctuary designed for deep rest.</p><ul><li>Personalised treatments, never one size fits all</li><li>Precious, skin-loving formulas</li><li>Private suites, booked just for you</li></ul>",
         "button_label": "Discover our treatments",
@@ -135,7 +135,7 @@
         "b5"
       ],
       "settings": {
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       }
     },
     "newsletter": {
@@ -222,7 +222,7 @@
         "p3"
       ],
       "settings": {
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-4"
       }
     },
     "rituals": {
@@ -260,7 +260,7 @@
       ],
       "settings": {
         "heading": "The Aura ritual",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-1"
       }
     },
     "packages": {
@@ -318,7 +318,7 @@
         "show_average": true,
         "button_label": "Read all reviews",
         "button_link": "shopify://pages/reviews",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "spacing_top": "normal",
         "spacing_bottom": "normal"
       }
@@ -396,7 +396,7 @@
         "q4"
       ],
       "settings": {
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-4"
       }
     },
     "gift_cards": {
@@ -404,7 +404,7 @@
       "settings": {
         "product": "aura-gift-card",
         "heading": "Give the gift of calm",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       }
     },
     "spa_story": {

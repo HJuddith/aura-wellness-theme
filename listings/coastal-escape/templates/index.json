@@ -24,7 +24,7 @@
     "best_sellers": {
       "type": "best-sellers",
       "settings": {
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-3"
       }
     },
     "story": {
@@ -59,7 +59,7 @@
       ],
       "settings": {
         "heading": "Why the sea heals",
-        "color_scheme": "scheme-4",
+        "color_scheme": "scheme-3",
         "eyebrow": "Our philosophy",
         "text": "<p>Salt, light and the sound of the waves: the sea has always known how to slow us down. We built every treatment around that simple idea.</p><p>Seawater, ocean minerals and long, rhythmic gestures, in rooms that open onto the horizon.</p><ul><li>Seawater and marine minerals in every ritual</li><li>Rooms with a view of the sea</li><li>Slow tempo, unhurried time</li></ul>",
         "button_label": "Discover our treatments",
@@ -136,14 +136,14 @@
         "b5"
       ],
       "settings": {
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-4"
       }
     },
     "newsletter": {
       "type": "newsletter",
       "settings": {
         "heading": "News from the coast",
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-4"
       }
     },
     "treatments": {
@@ -223,7 +223,7 @@
         "p3"
       ],
       "settings": {
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       }
     },
     "rituals": {
@@ -261,7 +261,7 @@
       ],
       "settings": {
         "heading": "The tide ritual",
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-1"
       }
     },
     "packages": {
@@ -319,7 +319,7 @@
         "show_average": true,
         "button_label": "Read all reviews",
         "button_link": "shopify://pages/reviews",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "spacing_top": "normal",
         "spacing_bottom": "normal"
       }
@@ -358,7 +358,7 @@
         "address": "3 boulevard de la Plage\n64200 Biarritz, France",
         "phone": "+33 5 59 12 34 56",
         "email": "ocean@aura-wellness-demo.com",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-3"
       }
     },
     "faq": {
@@ -448,7 +448,7 @@
         "image_position": "right",
         "signature_name": "Mathilde Laurent",
         "signature_role": "Founder",
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-1"
       }
     }
   },

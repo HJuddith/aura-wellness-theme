@@ -161,6 +161,7 @@
 
       <div class="pg__results">
         {%- if collection.products.size > 0 -%}
+          <h2 class="visually-hidden">{{ collection.title }}</h2>
           <ul class="product-list product-list--grid" role="list" style="--cols:{{ section.settings.columns_desktop }};--cols-m:{{ section.settings.columns_mobile }}">
             {%- for product in collection.products -%}
               {%- liquid
@@ -179,6 +180,7 @@
         {%- elsif collections.all.products_count == 0 or request.design_mode -%}
           {%- comment -%} Boutique sans produits (ou éditeur) : cartes d'exemple pour prévisualiser la grille. {%- endcomment -%}
           {%- if request.design_mode %}<p class="onboarding-note">{{ 'onboarding.collection_note' | t }}</p>{% endif -%}
+          <h2 class="visually-hidden">{{ collection.title }}</h2>
           <ul class="product-list product-list--grid" role="list" style="--cols:{{ section.settings.columns_desktop }};--cols-m:{{ section.settings.columns_mobile }}">
             {%- for i in (1..8) -%}
               <li>{% render 'sample-card', index: i %}</li>

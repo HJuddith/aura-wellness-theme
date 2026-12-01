@@ -132,9 +132,9 @@ Aura Wellness is a service-first theme for day spas, urban wellness centers, ret
 
 | Preset | Mood | Ideal for | Display / headings / body |
 |---|---|---|---|
-| **Aura Wellness** | Deep espresso and gold, editorial, square corners | Hotel spas, premium day spas | Cormorant / Playfair Display / Montserrat |
-| **Organic Retreat** | Cream and olive, warm and natural, 12 px rounded corners | Retreats, holistic and natural care centers | Cormorant / Lora / Nunito Sans |
-| **Coastal Escape** | White and navy, airy and clean, 4 px rounded corners | Thalassotherapy, seaside and urban wellness studios | Cormorant / Josefin Sans / Karla |
+| **Aura Wellness** | Warm sand, espresso and gold, editorial, square corners | Hotel spas, premium day spas | Cormorant / Cormorant / DM Sans |
+| **Organic Retreat** | Emerald and jade greens, fresh and natural, 12 px rounded corners | Retreats, holistic and natural care centers | Lora / Nunito Sans |
+| **Coastal Escape** | Sea turquoise, sunlit highlights and sand, airy, 4 px rounded corners | Thalassotherapy, seaside and urban wellness studios | Josefin Sans / Karla |
 
 ## Customization
 
@@ -298,8 +298,32 @@ Reviews are metaobjects, so they can be translated like any other store content.
 
 The theme ships in English and French, including all editor settings.
 1. **Settings > Languages > Add language**.
-2. Install **Translate & Adapt** to translate your content.
-3. Publish the language. The language selector appears in the footer automatically.
+2. Install **Translate & Adapt** to translate your content (see below).
+3. Publish the language. The language selector appears in the header (and in the mobile menu) automatically, only when 2 or more languages are published.
+
+#### What is translated by the theme, and what is not
+
+| | Where it lives | How it is translated |
+|---|---|---|
+| **Interface text**: menu labels, buttons, filters, cart, search, error messages, accessibility labels | `locales/*.json` | Already done in English and French. Nothing to do. |
+| **Theme editor labels** (the settings you see while customizing) | `locales/*.schema.json` | Already done in English and French. |
+| **Your content**: headings, paragraphs, button labels, FAQ answers, treatment names, product and page text, reviews | Theme settings, products, pages, metaobjects | Translate it with **Translate & Adapt** (free, by Shopify). |
+
+The demo content that comes with each preset (for example "Your spa ritual" or "Signature massage") is stored in the section settings. A setting holds one value per store, so it cannot switch language by itself: Shopify translates it through Translate & Adapt, like any other store content.
+
+#### Translate your content in 5 minutes
+
+1. In the Shopify admin, install **Translate & Adapt** (free).
+2. Open **Apps > Translate & Adapt** and pick the language you added.
+3. Choose **Online Store theme** (your texts, section by section) and run **Auto-translate**, or translate by hand.
+4. Check the result, then save. A saved translation is live right away.
+5. Do the same for **Products**, **Collections**, **Pages**, **Blog posts**, **Navigation** (menus) and **Metaobjects** (reviews).
+
+Tips
+- Translate again after you change a text in the theme editor: the new text starts without a translation.
+- Keep brand names, people's names and prices as they are.
+- Open your store in each language (the language selector, or add `/fr` to the address) and read the pages once.
+- If one word stays in the default language, it is almost always content that has no translation yet in Translate & Adapt.
 
 ### Multi-market
 

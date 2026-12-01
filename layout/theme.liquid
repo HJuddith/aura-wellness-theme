@@ -2,7 +2,7 @@
 {%- comment -%}
   Aura Wellness — layout/theme.liquid
   - Tokens CSS (snippet css-variables) + CSS critique inline (snippet critical-css)
-  - theme.css chargé sans bloquer le rendu (media=print -> all)
+  - theme.css chargé de façon synchrone (évite le flash de contenu non stylé et le CLS)
   - Un seul fichier JS (defer), budget < 50 KB
   - Détection d'appareil lent AVANT le premier rendu (animations coupées)
 {%- endcomment -%}
@@ -26,16 +26,16 @@
     {%- if current_page != 1 %} – {{ 'general.page' | t: page: current_page }}{% endif -%}
     {%- unless page_title contains shop.name %} – {{ shop.name }}{% endunless -%}
   </title>
-  {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif -%}
+  {%- assign meta_desc = page_description -%}
+  {%- if meta_desc == blank and request.page_type == 'index' %}{% assign meta_desc = shop.description %}{% endif -%}
+  {%- if meta_desc != blank %}<meta name="description" content="{{ meta_desc | escape }}">{% endif -%}
   {% render 'meta-tags' %}
 
   {{ content_for_header }}
 
   {% render 'css-variables' %}
   {% render 'critical-css' %}
-  {{ 'theme.css' | asset_url | preload_tag: as: 'style' }}
-  <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="{{ 'theme.css' | asset_url }}"></noscript>
+  <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
 
   <script>
     (function(){

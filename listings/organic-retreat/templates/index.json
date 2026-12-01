@@ -23,7 +23,7 @@
     "best_sellers": {
       "type": "best-sellers",
       "settings": {
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-1"
       }
     },
     "story": {
@@ -90,7 +90,7 @@
         "m2"
       ],
       "settings": {
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       }
     },
     "trust": {
@@ -135,7 +135,7 @@
         "b5"
       ],
       "settings": {
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-4"
       }
     },
     "newsletter": {
@@ -260,7 +260,7 @@
       ],
       "settings": {
         "heading": "The garden ritual",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-3"
       }
     },
     "packages": {
@@ -304,7 +304,7 @@
         "k3"
       ],
       "settings": {
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-1"
       }
     },
     "guest_stories": {
@@ -318,7 +318,7 @@
         "show_average": true,
         "button_label": "Read all reviews",
         "button_link": "shopify://pages/reviews",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "spacing_top": "normal",
         "spacing_bottom": "normal"
       }
@@ -357,7 +357,7 @@
         "address": "8 chemin des Simples\n84220 Gordes, France",
         "phone": "+33 4 90 12 34 56",
         "email": "hello@aura-wellness-demo.com",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       }
     },
     "faq": {
@@ -396,7 +396,7 @@
         "q4"
       ],
       "settings": {
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-3"
       }
     },
     "gift_cards": {
@@ -447,7 +447,7 @@
         "image_position": "left",
         "signature_name": "Camille Roche",
         "signature_role": "Founder",
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-2"
       }
     }
   },
