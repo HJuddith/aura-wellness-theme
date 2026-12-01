@@ -880,3 +880,11 @@ h3{font-size:1rem}
 .select-premium select::picker(select){transition-duration:.1s}
 .is-navigating .pg__results{opacity:.45;pointer-events:none;transition:opacity .15s}
 .is-navigating .pg__sort{cursor:progress}
+
+/* ---- Sélecteurs : toute la pilule (texte + flèche + marges) est la zone de clic du <select> ---- */
+.select-premium:not(.select-premium--field){--sy:.45rem;--sl:1.15rem;--sr:1.75rem;padding:var(--sy) var(--sr) var(--sy) var(--sl)}
+.select-premium.pg-pill{--sy:.3rem;--sl:.95rem}
+.header-localization .select-premium{--sy:.15rem;--sl:.7rem;--sr:1.4rem}
+.select-premium:not(.select-premium--field) select{align-self:stretch;margin:calc(var(--sy)*-1) calc(var(--sr)*-1) calc(var(--sy)*-1) calc(var(--sl)*-1);padding:var(--sy) var(--sr) var(--sy) var(--sl);min-height:0}
+@media(max-width:749px){.select-premium.pg-pill{--sy:.25rem;--sl:.8rem}}
+@media(max-width:400px){.select-premium.pg-pill{--sy:.2rem;--sl:.6rem}.header-localization .select-premium{--sl:.55rem}}
