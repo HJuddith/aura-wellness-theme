@@ -890,3 +890,7 @@ h3{font-size:1rem}
 .cta-book:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
 @media(min-width:990px){.header-cta.cta-book{padding:.3rem 1rem .3rem .85rem;min-height:2.125rem;font-size:.75rem}}
 .mobile-menu__cta.cta-book{min-height:2.5rem;padding:.5rem 1.25rem;font-size:.8125rem}
+
+/* ---- Sans bordure : bouton « Book now » de la navigation et badges promo ---- */
+.cta-book,.cta-book:hover,.cta-book:active{border:0}
+.badge--promo{border:0}
