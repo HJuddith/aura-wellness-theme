@@ -1038,6 +1038,5 @@ input.qty__input[type=number]::-webkit-inner-spin-button,input.qty__input[type=n
 /* ---- Barre mobile : un peu plus d'espace entre les icônes de droite ---- */
 @media(max-width:749px){.site-header .header-actions{gap:.5rem}}
 @media(max-width:400px){.site-header .header-actions{gap:.375rem}}
-/* ---- Écrans de 320 px uniquement (iPhone 5) : icônes de droite un peu plus serrées et rapprochées du bord ---- */
-@media(max-width:320px){.site-header .header-actions{gap:.125rem;margin-right:-.375rem}}
-@media(max-width:320px){.site-header .header-actions{gap:0}.site-header .header-actions .icon-btn,.site-header .header-actions .header-account,.site-header .header-actions shopify-account{min-width:2rem}}
+/* ---- Icônes de droite de la barre mobile : l'écart grandit progressivement avec la largeur (0 à 320 px, 8 px dès ~373 px) ---- */
+@media(max-width:749px){.site-header .header-actions{gap:clamp(0px,calc((100vw - 320px) * .15),.5rem);margin-right:clamp(-.375rem,calc(-.375rem + (100vw - 320px) * .15),0px)}.site-header .header-actions .icon-btn,.site-header .header-actions .header-account,.site-header .header-actions shopify-account{min-width:clamp(2rem,calc(2rem + (100vw - 320px) * .1),2.25rem)}}
