@@ -70,6 +70,7 @@
       --color-button-label: {{ s.button_label }};
       {%- assign bri = s.background | color_brightness -%}
       --color-danger: {% if bri > 200 %}#C62828{% elsif bri > 128 %}#8F1717{% else %}#FFB3AB{% endif %};
+      --color-promo: {% if bri > 128 %}#0F7A3D{% else %}#86E3A8{% endif %};
       background-color: var(--color-bg);
       color: var(--color-text);
     }
