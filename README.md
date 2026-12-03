@@ -167,7 +167,7 @@ Every section has a **Color scheme** setting. Alternate light and dark schemes t
 
 ### Page background effect
 
-**Theme settings > Layout > Page background effect**. Choose **VIP gradient** to add a soft gradient, a glow in the corner and a fine line between sections, all derived from each color scheme and the preset accent color (gold on Aura Wellness, mint on Organic Retreat, aqua on Coastal Escape). Choose **None** for flat colors. All presets use the VIP gradient by default.
+**Theme settings > Layout > Page background effect**. Choose **VIP gradient** to add a soft gradient, a glow in the corner and a fine line between sections, all derived from each color scheme and the preset accent color (gold on Aura Wellness, mint on Organic Retreat, aqua on Coastal Escape). A soft light sheen also crosses the sections now and then (disabled when the visitor prefers reduced motion). Choose **None** for flat colors. All presets use the VIP gradient by default.
 
 ### Section spacing and columns
 
