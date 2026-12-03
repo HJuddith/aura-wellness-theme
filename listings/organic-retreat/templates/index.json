@@ -356,7 +356,7 @@
       "settings": {
         "address": "8 chemin des Simples\n84220 Gordes, France",
         "phone": "+33 4 90 12 34 56",
-        "email": "hello@aura-wellness-demo.com",
+        "email": "contact@example.com",
         "color_scheme": "scheme-2"
       }
     },
@@ -402,7 +402,7 @@
     "gift_cards": {
       "type": "gift-cards",
       "settings": {
-        "product": "aura-gift-card",
+        "product": "gift-card",
         "heading": "Share a moment in nature",
         "color_scheme": "scheme-4"
       }

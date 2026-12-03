@@ -11,6 +11,11 @@
   {%- if settings.type_display_font != blank %}{{ display_font | font_face: font_display: 'swap' }}{% endif %}
   {%- assign display_italic = display_font | font_modify: 'style', 'italic' -%}
   {%- if display_italic %}{{ display_italic | font_face: font_display: 'swap' }}{% endif %}
+  {%- comment -%} Texte du menu mobile en gras moyen (500) : variantes chargées seulement si elles existent et ne servent qu'à l'ouverture du tiroir {%- endcomment -%}
+  {%- assign menu_display_font = display_font | font_modify: 'weight', '500' -%}
+  {%- assign menu_body_font = settings.type_body_font | font_modify: 'weight', '500' -%}
+  {%- if menu_display_font and menu_display_font.weight != display_font.weight %}{{ menu_display_font | font_face: font_display: 'swap' }}{% endif %}
+  {%- if menu_body_font and menu_body_font.weight != settings.type_body_font.weight %}{{ menu_body_font | font_face: font_display: 'swap' }}{% endif %}
   {%- for i in (1..3) -%}
     {%- assign ck = 'market_' | append: i | append: '_codes' -%}
     {%- assign codes = settings[ck] | upcase | remove: ' ' | split: ',' -%}

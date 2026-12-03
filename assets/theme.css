@@ -1106,3 +1106,6 @@ body.menu-open .mobile-menu__nav>ul>li:nth-child(2){animation-delay:.05s}body.me
 
 /* Logo en-tête mobile : les logos larges (Organic Retreat, Coastal Escape) prennent moins de place */
 @media(max-width:749px){.site-header .site-logo img{max-width:min(var(--logo-w,140px),30vw)}}
+
+/* Menu mobile : texte en gras moyen (500) dans tous les presets */
+.mobile-menu .mobile-menu__nav a,.mobile-menu .mobile-menu__nav summary{font-weight:500}
