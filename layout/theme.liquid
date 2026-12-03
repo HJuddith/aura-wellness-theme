@@ -49,7 +49,7 @@
   </script>
 </head>
 
-<body class="color-{{ settings.default_scheme }} template-{{ request.page_type | handle }}">
+<body class="color-{{ settings.default_scheme }} fx-{{ settings.background_effect | default: 'none' }} template-{{ request.page_type | handle }}">
   {%- comment -%} Skip links (accessibilité AAA) {%- endcomment -%}
   <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
   <a class="skip-link" href="#footer">{{ 'accessibility.skip_to_footer' | t }}</a>

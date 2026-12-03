@@ -181,6 +181,17 @@
         "unit": "px"
       },
       {
+        "type": "select",
+        "id": "background_effect",
+        "label": "t:settings_schema.layout.settings.background_effect.label",
+        "info": "t:settings_schema.layout.settings.background_effect.info",
+        "options": [
+          { "value": "none", "label": "t:settings_schema.layout.settings.background_effect.options.none" },
+          { "value": "vip", "label": "t:settings_schema.layout.settings.background_effect.options.vip" }
+        ],
+        "default": "none"
+      },
+      {
         "type": "range",
         "id": "radius",
         "min": 0,

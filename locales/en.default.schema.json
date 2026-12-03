@@ -1286,6 +1286,14 @@
         "section_spacing": {
           "label": "Vertical spacing between sections"
         },
+        "background_effect": {
+          "label": "Page background effect",
+          "info": "Adds a soft golden gradient and fine gold lines to the sections of the page, based on each color scheme.",
+          "options": {
+            "none": "None (flat colors)",
+            "vip": "VIP gradient"
+          }
+        },
         "radius": {
           "label": "Card and field corner radius"
         }
