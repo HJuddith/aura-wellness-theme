@@ -49,14 +49,16 @@ Aura Wellness is a service-first theme for day spas, urban wellness centers, ret
 
 ### Ease of use
 
-- **3 presets** with distinct color, typography and shape systems.
+- **3 presets** with distinct color, typography and shape systems, each with 3 color variants (12 styles in total).
+- **Mobile menu drawer** with large serif links, a gold current-page marker, staggered entrance and a Book now button.
 - **Focused settings**: each section exposes its content first, then a color scheme and top/bottom spacing. Nothing technical.
 - **Pre-filled blocks**: every section arrives with realistic spa content (treatments, durations, prices, ritual steps, FAQ) so the store looks complete before editing.
 - **Smart defaults**: footer menus, the 404 page and empty search results only link to pages that exist.
 
 ### Flexibility
 
-- **4 color schemes** per preset, assignable to any section.
+- **5 color schemes** per preset, assignable to any section, including a soft neutral (scheme-5) that makes cards and packages stand out.
+- **Page background effect**: an optional soft gradient and fine lines tinted with the preset accent color.
 - **Accent color, heading font, display font and body font** set globally, with optional overrides per market.
 - **Per-section control**: color scheme, top and bottom spacing (none, compact, normal, airy) and Shopify's native custom CSS.
 - **Layout density**: page width, gutter, section spacing, corner radius and button style.
@@ -76,10 +78,10 @@ Aura Wellness is a service-first theme for day spas, urban wellness centers, ret
 1. **Native mega menu** — 2 to 4 link columns, promo image, featured product and a "New" or "Sale" badge. A mega menu block is linked to a top-level menu item by its handle or URL.
 2. **Mobile sticky add-to-cart** — appears when the main button scrolls out of view, with a 48 px touch target, native swipe galleries and automatic reduced motion on slow devices.
 3. **Spa trust badges** — certified therapists, premium products, hygiene, flexible booking and gift cards, with custom text per badge. Available on the product page, cart, cart drawer, home page and footer.
-4. **Performance budget** — one vanilla JavaScript file under 50 KB, inline critical CSS, non-blocking stylesheet and lazy-loaded media.
+4. **Performance budget** — one vanilla JavaScript file under 50 KB, inline critical CSS, a stylesheet loaded before the page paints (no flash of unstyled content) and lazy-loaded media.
 5. **Multi-market content** — per-market announcement, accent color and fonts, plus content blocks shown only to selected countries.
 6. **Predictive search** — products with image, price and availability, collections and suggestions, on-the-fly filters by type, price and stock, color swatches and recent search history.
-7. **AAA accessibility** — every preset color scheme reaches a 7:1 contrast ratio, with customizable focus ring, skip links and live regions.
+7. **AAA accessibility** — body text in every preset color scheme reaches a 7:1 contrast ratio, with customizable focus ring, skip links and live regions.
 
 ## Sections
 
@@ -148,7 +150,7 @@ Every preset and variant also includes a fifth color scheme, **scheme-5**, a sof
 
 ### Customize colors
 
-**Theme settings > Colors**. Each of the 4 color schemes defines background, text, muted text, border, accent, button and button label colors. Keep text at a 7:1 contrast ratio or higher to stay AAA.
+**Theme settings > Colors**. Each of the 5 color schemes defines background, text, muted text, border, accent, button and button label colors. Keep text at a 7:1 contrast ratio or higher to stay AAA.
 
 ### Customize fonts
 
@@ -162,6 +164,10 @@ The settings also include body size, heading scale, letter spacing and uppercase
 ### Mix color schemes per section
 
 Every section has a **Color scheme** setting. Alternate light and dark schemes to create rhythm on the home page.
+
+### Page background effect
+
+**Theme settings > Layout > Page background effect**. Choose **VIP gradient** to add a soft gradient, a glow in the corner and a fine line between sections, all derived from each color scheme and the preset accent color (gold on Aura Wellness, mint on Organic Retreat, aqua on Coastal Escape). Choose **None** for flat colors. All presets use the VIP gradient by default.
 
 ### Section spacing and columns
 
@@ -368,7 +374,7 @@ The **Market content** section adds blocks visible only to the countries you lis
 
 ## Accessibility
 
-- **Contrast**: every color scheme in the 3 presets reaches a 7:1 contrast ratio or higher for text, muted text, accent and buttons (WCAG 2.2 AAA, 1.4.6).
+- **Contrast**: the 9 color variants keep body text at 7:1 or higher and muted text, accent and button labels at 4.8:1 or higher. Every color scheme in the 3 main presets reaches a 7:1 contrast ratio or higher for text, muted text, accent and buttons (WCAG 2.2 AAA, 1.4.6).
 - **Keyboard**: skip links to content and footer, full keyboard navigation of menus, mega menu, drawers and search, and focus trapping in dialogs.
 - **Focus**: a visible focus ring everywhere, with color and width set in **Theme settings > Accessibility**. Forced-colors mode is supported.
 - **Screen readers**: semantic landmarks, labelled controls, and live regions for cart updates, search results, filters and variant changes.
@@ -377,8 +383,9 @@ The **Market content** section adds blocks visible only to the countries you lis
 
 ## Performance
 
-- **JavaScript**: one vanilla script of about 27 KB (8 KB gzipped), loaded with `defer`. No framework and no jQuery, well under the 50 KB budget.
-- **CSS**: critical styles inline. The main stylesheet loads without blocking rendering.
+- **JavaScript**: one vanilla script of about 40 KB (12 KB gzipped), loaded with `defer`. No framework and no jQuery, well under the 50 KB budget.
+- **CSS**: critical styles inline, then one stylesheet of about 120 KB (25 KB gzipped) loaded before the first paint, so the page never flashes unstyled.
+- **Shopify scripts**: analytics pixels, the account component and Shopify performance scripts load on every store and account for most of the main-thread blocking time on mobile. Measure in a private window without browser extensions.
 - **Images**: responsive `srcset`, lazy-loading below the fold, and an eager, high-priority hero image for a fast LCP.
 - **Maps and third parties**: the map loads only when the guest asks for it. Recommendations load when scrolled into view.
 - **Fonts**: Shopify font library with `font-display: swap` and a preloaded body font.
@@ -391,6 +398,15 @@ The **Market content** section adds blocks visible only to the countries you lis
 Please include your store URL and theme version when contacting support.
 
 ## Changelog
+
+### Unreleased
+
+- 9 color variants (Rosewood, Plum, Olive, Clay, Lagoon Blue, Coral and the neutral Ivory, Linen and Pearl) and a fifth color scheme, scheme-5.
+- Page background effect setting (VIP gradient).
+- Redesigned mobile menu drawer and a lighter Book now button.
+- Lighter hero gradient, thinner trust band and smaller practitioner names at 320 px.
+- Image sizes aligned with their real display size: about 18% fewer image bytes on mobile and sharper images on tablets.
+- Responsive header and footer polish from 320 px to desktop.
 
 ### Version 1.0.0 — 2026-10-09
 
