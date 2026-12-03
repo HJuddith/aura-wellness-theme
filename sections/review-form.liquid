@@ -10,7 +10,7 @@
   if section.settings.heading != blank
     assign heading = section.settings.heading
   endif
-  assign text = 'reviews.share_text' | t
+  assign text = 'reviews.share_text' | t: shop: shop.name
   if section.settings.text != blank
     assign text = section.settings.text
   endif

@@ -155,7 +155,7 @@
     "reply_label": "Réponse du spa",
     "write_review": "Laisser un avis",
     "share_experience": "Partagez votre expérience",
-    "share_text": "Vous êtes venu chez Aura Wellness ? Racontez-nous votre visite et aidez les autres clients à choisir leur prochain rituel.",
+    "share_text": "Vous êtes venu chez {{ shop }} ? Racontez-nous votre visite et aidez les autres clients à choisir leur prochain rituel.",
     "form_name": "Nom",
     "form_email": "E-mail",
     "form_rating": "Votre note",
