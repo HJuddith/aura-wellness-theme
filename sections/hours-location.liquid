@@ -36,7 +36,7 @@
     </div>
     <div class="location__map" data-map>
       {%- if section.settings.image != blank -%}
-        {{ section.settings.image | image_url: width: 1500 | image_tag: loading: 'lazy', widths: '550,650,800,1100,1500', sizes: '(min-width: 990px) 45vw, calc(100vw - 48px)', alt: section.settings.image.alt | default: section.settings.heading }}
+        {% assign img_alt = section.settings.image.alt | default: section.settings.heading %}{{ section.settings.image | image_url: width: 1500 | image_tag: loading: 'lazy', widths: '550,650,800,1100,1500', sizes: '(min-width: 990px) 45vw, calc(100vw - 48px)', alt: img_alt }}
       {%- else -%}
         {% render 'placeholder', type: 'editorial', ratio: '4/3' %}
       {%- endif -%}

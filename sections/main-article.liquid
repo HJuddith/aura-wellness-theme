@@ -2,7 +2,7 @@
   <div class="page-width page--narrow">
     <h1>{{ article.title }}</h1>
     <p class="muted small"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time>{% if article.author != blank %} · {{ article.author }}{% endif %}</p>
-    {%- if article.image -%}{{ article.image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '600,900,1200', sizes: '(min-width: 990px) 800px, 100vw', alt: article.image.alt | default: article.title }}{%- endif -%}
+    {%- if article.image -%}{% assign img_alt = article.image.alt | default: article.title %}{{ article.image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '600,900,1200', sizes: '(min-width: 990px) 800px, 100vw', alt: img_alt }}{%- endif -%}
     <div class="rte">{{ article.content }}</div>
     <a class="link-arrow" href="{{ blog.url }}">{{ 'general.back_to' | t: title: blog.title }}</a>
   </div>

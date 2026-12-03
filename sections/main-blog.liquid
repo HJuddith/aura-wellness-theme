@@ -5,7 +5,7 @@
     <ul class="product-list product-list--grid" role="list" style="--cols:3;--cols-m:1">
       {%- for article in blog.articles -%}
         <li class="article-card">
-          {%- if article.image -%}<a href="{{ article.url }}" tabindex="-1" aria-hidden="true">{{ article.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,800', sizes: '(min-width: 990px) 33vw, 100vw', alt: article.image.alt | default: article.title }}</a>{%- else -%}<a href="{{ article.url }}" tabindex="-1" aria-hidden="true">{% render 'placeholder', type: 'article', ratio: '3/2' %}</a>{%- endif -%}
+          {%- if article.image -%}<a href="{{ article.url }}" tabindex="-1" aria-hidden="true">{% assign img_alt = article.image.alt | default: article.title %}{{ article.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,800', sizes: '(min-width: 990px) 33vw, 100vw', alt: img_alt }}</a>{%- else -%}<a href="{{ article.url }}" tabindex="-1" aria-hidden="true">{% render 'placeholder', type: 'article', ratio: '3/2' %}</a>{%- endif -%}
           <h2><a href="{{ article.url }}">{{ article.title }}</a></h2>
           <p class="muted small"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time></p>
           <p>{{ article.excerpt_or_content | strip_html | truncate: 140 }}</p>
