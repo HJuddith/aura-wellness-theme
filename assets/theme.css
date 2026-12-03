@@ -1103,3 +1103,6 @@ body.menu-open .mobile-menu__nav>ul>li:nth-child(2){animation-delay:.05s}body.me
 .fx-vip main>.shopify-section:nth-child(even)>[class*="color-scheme-"]:not(.banner)::after{animation-delay:-5s}
 @keyframes fx-shine{0%,62%{opacity:0;transform:translate3d(-130%,0,0) skewX(-18deg)}70%{opacity:.16}88%{opacity:.16}100%{opacity:0;transform:translate3d(330%,0,0) skewX(-18deg)}}
 }
+
+/* Logo en-tête mobile : les logos larges (Organic Retreat, Coastal Escape) prennent moins de place */
+@media(max-width:749px){.site-header .site-logo img{max-width:min(var(--logo-w,140px),30vw)}}
