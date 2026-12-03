@@ -343,10 +343,12 @@
   });
   /* ---------- Avis : "Lire la suite" (texte coupé à 4 lignes) + lightbox <dialog> ---------- */
   function clampCheck(root) {
+    var todo = [];
     $$('[data-rv-body]', root).forEach(function (b) {
       var btn = b.nextElementSibling; if (!btn || !btn.hasAttribute('data-rv-more') || b.classList.contains('is-expanded')) return;
-      btn.hidden = !(b.offsetParent && b.scrollHeight > b.clientHeight + 1);
+      todo.push([btn, !!(b.offsetParent && b.scrollHeight > b.clientHeight + 1)]);
     });
+    todo.forEach(function (t) { t[0].hidden = !t[1]; }); // écritures après toutes les lectures : pas de mise en page forcée en boucle
   }
   idle(function () { clampCheck(document); });
   document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('[data-reviews]')) clampCheck(document); });
@@ -511,7 +513,12 @@
   });
 
   /* ---------- Sélecteurs en pilule : marque les libellés trop longs (fondu avant la flèche) ---------- */
-  function markClipped() { $$('.select-premium select').forEach(function (s) { if (s.scrollWidth > s.clientWidth + 1) s.setAttribute('data-clipped', ''); else s.removeAttribute('data-clipped'); }); }
+  function markClipped() {
+    // Lectures groupées avant toute écriture : une seule mise en page forcée au lieu d'une par liste
+    var list = $$('.select-premium select');
+    var clipped = list.map(function (s) { return s.scrollWidth > s.clientWidth + 1; });
+    list.forEach(function (s, i) { if (clipped[i]) s.setAttribute('data-clipped', ''); else s.removeAttribute('data-clipped'); });
+  }
   idle(markClipped);
   window.addEventListener('resize', markClipped);
   document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('.select-premium')) markClipped(); });
