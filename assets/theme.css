@@ -446,7 +446,7 @@ html{scroll-padding-top:calc(var(--header-h) + 1rem);scroll-behavior:smooth}
 /* Apparition au scroll (theme.js ajoute .is-revealed). Sans JS ou en cas d'échec : visible après 3 s (filet de sécurité). */
 .js [data-reveal]{transition:opacity var(--transition-slow) var(--ease),transform var(--transition-slow) var(--ease);transition-delay:calc(var(--i,0)*90ms)}
 .js [data-reveal]:not(.is-revealed){opacity:0;transform:translateY(24px);animation:reveal-failsafe .2s 3s forwards}
-@keyframes reveal-failsafe{to{opacity:1}}
+@keyframes reveal-failsafe{to{opacity:1;transform:none}}
 .reduce-motion [data-reveal]{opacity:1!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1!important;transform:none!important}}
 /* Cartes produit et praticiens : zoom léger de l'image */
