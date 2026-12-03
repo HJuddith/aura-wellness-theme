@@ -30,6 +30,7 @@ h1{font-size:calc(clamp(2.5rem,5vw,3.5rem)*var(--heading-scale))}
 .banner--left::after{background:linear-gradient(to top,color-mix(in srgb,var(--color-bg) calc(68%*var(--fade,1)),transparent) 0%,color-mix(in srgb,var(--color-bg) calc(34%*var(--fade,1)),transparent) 35%,transparent 80%),linear-gradient(to right,color-mix(in srgb,var(--color-bg) calc(56%*var(--fade,1)),transparent) 0%,color-mix(in srgb,var(--color-bg) calc(18%*var(--fade,1)),transparent) 55%,transparent 85%)}
 .banner--has-image .banner__img{filter:brightness(calc(1 - var(--overlay)))}
 .banner__content{padding-block:clamp(7rem,16vw,12rem) clamp(3rem,7vw,6rem)}
+.banner--has-image .banner__inner{position:relative;isolation:isolate}.banner--has-image .banner__inner::before{content:"";position:absolute;z-index:-1;inset:-1.5rem -1.75rem;border-radius:2rem;background:color-mix(in srgb,var(--color-bg) 74%,transparent);filter:blur(14px);pointer-events:none}.banner--has-image .eyebrow{color:color-mix(in srgb,var(--color-accent) 62%,var(--color-text))}
 .banner__inner{max-width:46rem}.banner--center .banner__inner{margin-inline:auto;text-align:center}.banner--right .banner__inner{margin-left:auto;text-align:right}
 .banner__title{font-family:var(--font-display);font-weight:var(--font-display-weight);font-size:clamp(3rem,5vw,4rem);line-height:1;letter-spacing:-.01em;margin:0 0 1.5rem}
 .banner__text{font-size:1.125rem;max-width:36rem;margin-bottom:2rem}.banner--center .banner__text{margin-inline:auto}.banner--right .banner__text{margin-left:auto}
