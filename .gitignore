@@ -7,8 +7,17 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 
+# ─── Agents IA ─────────────────────────────────────────────
+.claude/
+CLAUDE.md
+AGENTS.md
+SUBMISSION_CHECKLIST.md
+CUSTOMIZATION.md
+# Outils internes (seed, démo, mesures) : conservés en local, hors dépôt public
 scripts/
 dist/
+.cursor/
+.aider*
 
 # ─── CLI Shopify ───────────────────────────────────────────
 .shopify/
