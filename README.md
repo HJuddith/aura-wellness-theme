@@ -1,7 +1,13 @@
+<p align="center">
+  <img src="docs/brand/aura-wellness-logo.png" alt="Aura Wellness logo" width="150">
+</p>
+
 # Aura Wellness
 
 > A Shopify Online Store 2.0 theme built for spas and wellness centers.
 > Service-first: treatments, rituals, and practitioners come before products.
+
+![Aura Wellness preset: home page on desktop](docs/images/aura-wellness-desktop.jpg)
 
 ## Table of contents
 
@@ -132,11 +138,33 @@ Aura Wellness is a service-first theme for day spas, urban wellness centers, ret
 
 ## Presets
 
+<p align="center">
+  <img src="docs/brand/aura-wellness-logo.png" alt="Aura Wellness logo" height="110">&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/brand/organic-retreat-logo.png" alt="Organic Retreat logo" height="110">&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/brand/coastal-escape-logo.png" alt="Coastal Escape logo" height="110">
+</p>
+
 | Preset | Mood | Ideal for | Display / headings / body |
 |---|---|---|---|
 | **Aura Wellness** | Warm sand, espresso and gold, editorial, square corners | Hotel spas, premium day spas | Cormorant / Cormorant / DM Sans |
 | **Organic Retreat** | Emerald and jade greens, fresh and natural, 12 px rounded corners | Retreats, holistic and natural care centers | Lora / Nunito Sans |
 | **Coastal Escape** | Sea turquoise, sunlit highlights and sand, airy, 4 px rounded corners | Thalassotherapy, seaside and urban wellness studios | Josefin Sans / Karla |
+
+### Organic Retreat
+
+![Organic Retreat preset: home page on desktop](docs/images/organic-retreat-desktop.jpg)
+
+### Coastal Escape
+
+![Coastal Escape preset: home page on desktop](docs/images/coastal-escape-desktop.jpg)
+
+### On mobile
+
+Aura Wellness, Organic Retreat and Coastal Escape on a phone.
+
+![The three presets on mobile](docs/images/presets-mobile.jpg)
+
+### Color variants
 
 Each preset also comes in two color variants with the same fonts, corners and layout: **Aura Wellness Rosewood** and **Plum**, **Organic Retreat Olive** and **Clay**, **Coastal Escape Lagoon Blue** and **Coral**. Each preset also has a neutral version with off-white and light grey backgrounds and a dark band, keeping its accent color: **Aura Wellness Ivory**, **Organic Retreat Linen** and **Coastal Escape Pearl**. Pick one under **Theme settings > Presets**, then fine-tune any color in **Theme settings > Colors**. Every text, muted, accent and button color in the variants keeps a contrast of at least 4.8:1 against its background.
 

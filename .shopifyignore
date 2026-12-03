@@ -3,3 +3,5 @@ scripts/**
 *.md
 CLAUDE.md
 AGENT.md
+docs/**
+LICENSE
