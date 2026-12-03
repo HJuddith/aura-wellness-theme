@@ -414,7 +414,7 @@ Please include your store URL and theme version when contacting support.
 
 ## License
 
-Commercial license. Each purchase through the Shopify Theme Store entitles one store to use the theme. Redistribution or resale of the theme, in whole or in part, is not permitted.
+Commercial license. Each purchase through the Shopify Theme Store entitles one store to use the theme. Redistribution or resale of the theme, in whole or in part, is not permitted. See the [LICENSE](LICENSE) file for the full terms. The source is public for review only.
 
 ## Credits
 
