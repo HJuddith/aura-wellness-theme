@@ -8,7 +8,7 @@
 
     <div class="spa-story__media arch">
       {%- if section.settings.image != blank -%}
-        {{ section.settings.image | image_url: width: 900, height: 1125, crop: 'center' | image_tag: loading: 'lazy', widths: '450,675,900', sizes: '(min-width: 990px) 40vw, 320px', alt: section.settings.image.alt | default: section.settings.heading }}
+        {% assign img_alt = section.settings.image.alt | default: section.settings.heading %}{{ section.settings.image | image_url: width: 900, height: 1125, crop: 'center' | image_tag: loading: 'lazy', widths: '450,675,900', sizes: '(min-width: 990px) 40vw, 320px', alt: img_alt }}
       {%- else -%}
         {% render 'placeholder', type: 'editorial', ratio: '4/5' %}
       {%- endif -%}

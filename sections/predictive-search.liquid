@@ -12,7 +12,7 @@
       {%- for product in products -%}
         <li class="predictive__item" data-available="{{ product.available }}" data-price="{{ product.price }}" data-type="{{ product.type | escape }}">
           <a href="{{ product.url }}">
-            {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80,160', sizes: '80px', alt: product.featured_image.alt | default: product.title }}{%- else -%}{% render 'placeholder', type: 'image', ratio: '1/1' %}{%- endif -%}
+            {%- if product.featured_image -%}{% assign img_alt = product.featured_image.alt | default: product.title %}{{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80,160', sizes: '80px', alt: img_alt }}{%- else -%}{% render 'placeholder', type: 'image', ratio: '1/1' %}{%- endif -%}
             <span class="predictive__info">
               <span class="predictive__name">{{ product.title }}</span>
               {% render 'price', product: product %}

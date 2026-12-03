@@ -21,7 +21,7 @@
           {%- if section.settings.fixed_video != blank -%}
             {{ section.settings.fixed_video | video_tag: image_size: '1100x', loop: true, muted: true, autoplay: false, controls: true, preload: 'none' }}
           {%- elsif section.settings.fixed_image != blank -%}
-            {{ section.settings.fixed_image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '550,800,1100', sizes: '(min-width: 990px) 50vw, 100vw', alt: section.settings.fixed_image.alt | default: section.settings.heading }}
+            {% assign img_alt = section.settings.fixed_image.alt | default: section.settings.heading %}{{ section.settings.fixed_image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '550,800,1100', sizes: '(min-width: 990px) 50vw, 100vw', alt: img_alt }}
           {%- else -%}{% render 'placeholder', type: 'editorial', ratio: '4/5' %}{%- endif -%}
         </div>
       {%- endif -%}
@@ -35,7 +35,7 @@
               {%- if block.settings.video != blank -%}
                 <div class="scroll-card__media">{{ block.settings.video | video_tag: image_size: '800x', loop: true, muted: true, controls: true, preload: 'none' }}</div>
               {%- elsif block.settings.image != blank -%}
-                <div class="scroll-card__media">{{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400,550,600,700,800,1100,1400', sizes: '(min-width: 990px) 44vw, (min-width: 750px) 94vw, 88vw', alt: block.settings.image.alt | default: block.settings.heading }}</div>
+                <div class="scroll-card__media">{% assign img_alt = block.settings.image.alt | default: block.settings.heading %}{{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400,550,600,700,800,1100,1400', sizes: '(min-width: 990px) 44vw, (min-width: 750px) 94vw, 88vw', alt: img_alt }}</div>
               {%- else -%}
                 <div class="scroll-card__media">{% render 'placeholder', type: 'editorial', ratio: '4/3' %}</div>
               {%- endif -%}

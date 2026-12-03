@@ -120,7 +120,7 @@
                   {%- if mega -%}
                     {%- if mega.settings.promo_image != blank -%}
                       <a class="mega__promo" href="{{ mega.settings.promo_link | default: link.url }}">
-                        {{ mega.settings.promo_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '300px', alt: mega.settings.promo_heading | default: link.title }}
+                        {% assign img_alt = mega.settings.promo_heading | default: link.title %}{{ mega.settings.promo_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '300px', alt: img_alt }}
                         {%- if mega.settings.promo_heading != blank %}<span class="mega__promo-title">{{ mega.settings.promo_heading }}</span>{% endif -%}
                       </a>
                     {%- endif -%}

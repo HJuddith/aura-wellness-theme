@@ -25,7 +25,7 @@
               {%- if forloop.first %}{% assign img_loading = 'eager' %}{% assign img_priority = 'high' %}{% else %}{% assign img_loading = 'lazy' %}{% assign img_priority = 'auto' %}{% endif -%}
             {%- case media.media_type -%}
               {%- when 'image' -%}
-                {{ media | image_url: width: 1200 | image_tag: loading: img_loading, fetchpriority: img_priority, widths: '480,720,960,1200', sizes: '(min-width: 990px) 50vw, 100vw', alt: media.alt | default: product.title }}
+                {% assign img_alt = media.alt | default: product.title %}{{ media | image_url: width: 1200 | image_tag: loading: img_loading, fetchpriority: img_priority, widths: '480,720,960,1200', sizes: '(min-width: 990px) 50vw, 100vw', alt: img_alt }}
               {%- when 'video' -%}{{ media | video_tag: controls: true, preload: 'none', image_size: '1200x' }}
               {%- when 'external_video' -%}{{ media | external_video_tag }}
               {%- when 'model' -%}{{ media | model_viewer_tag }}
