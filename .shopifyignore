@@ -1,3 +1,5 @@
 # Fichiers du dépôt qui ne font pas partie du thème (jamais envoyés par shopify theme dev / push)
 scripts/**
 *.md
+docs/**
+LICENSE
