@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/brand/aura-wellness-logo.png" alt="Aura Wellness logo" width="150">
+  <img src="docs/brand/aura-wellness-logo.png" alt="Aura Wellness logo" width="280">
 </p>
 
 # Aura Wellness
@@ -139,9 +139,9 @@ Aura Wellness is a service-first theme for day spas, urban wellness centers, ret
 ## Presets
 
 <p align="center">
-  <img src="docs/brand/aura-wellness-logo.png" alt="Aura Wellness logo" height="110">&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/brand/organic-retreat-logo.png" alt="Organic Retreat logo" height="110">&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/brand/coastal-escape-logo.png" alt="Coastal Escape logo" height="110">
+  <img src="docs/brand/aura-wellness-logo.png" alt="Aura Wellness logo" height="70">&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/brand/organic-retreat-logo.png" alt="Organic Retreat logo" height="70">&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/brand/coastal-escape-logo.png" alt="Coastal Escape logo" height="70">
 </p>
 
 | Preset | Mood | Ideal for | Display / headings / body |
