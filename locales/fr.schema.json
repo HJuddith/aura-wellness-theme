@@ -1286,6 +1286,14 @@
         "section_spacing": {
           "label": "Espacement vertical des sections"
         },
+        "background_effect": {
+          "label": "Effet de fond des pages",
+          "info": "Ajoute un dégradé doré doux et de fines lignes dorées aux sections de la page, à partir de chaque schéma de couleurs.",
+          "options": {
+            "none": "Aucun (couleurs unies)",
+            "vip": "Dégradé VIP"
+          }
+        },
         "radius": {
           "label": "Arrondi des cartes et champs"
         }

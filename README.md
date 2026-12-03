@@ -136,6 +136,10 @@ Aura Wellness is a service-first theme for day spas, urban wellness centers, ret
 | **Organic Retreat** | Emerald and jade greens, fresh and natural, 12 px rounded corners | Retreats, holistic and natural care centers | Lora / Nunito Sans |
 | **Coastal Escape** | Sea turquoise, sunlit highlights and sand, airy, 4 px rounded corners | Thalassotherapy, seaside and urban wellness studios | Josefin Sans / Karla |
 
+Each preset also comes in two color variants with the same fonts, corners and layout: **Aura Wellness Rosewood** and **Plum**, **Organic Retreat Olive** and **Clay**, **Coastal Escape Lagoon Blue** and **Coral**. Each preset also has a neutral version with off-white and light grey backgrounds and a dark band, keeping its accent color: **Aura Wellness Ivory**, **Organic Retreat Linen** and **Coastal Escape Pearl**. Pick one under **Theme settings > Presets**, then fine-tune any color in **Theme settings > Colors**. Every text, muted, accent and button color in the variants keeps a contrast of at least 4.8:1 against its background.
+
+Every preset and variant also includes a fifth color scheme, **scheme-5**, a soft neutral (off-white with a faint tint of the preset) that makes cards, treatments and packages stand out. It is used on the treatments and packages sections of the home page, and any section can pick it in its **Color scheme** setting.
+
 ## Customization
 
 ### Choose a preset
@@ -381,7 +385,7 @@ The **Market content** section adds blocks visible only to the countries you lis
 
 ## Support
 
-- Documentation and help center: https://github.com/HJuddith/aura-wellness-theme#readme
+- Documentation and help center: https://aura-wellness-demo.myshopify.com
 - Support: https://github.com/HJuddith/aura-wellness-theme/issues
 
 Please include your store URL and theme version when contacting support.

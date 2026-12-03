@@ -74,6 +74,16 @@
       {%- for cand in danger_list -%}{%- assign ct = s.background | color_contrast: cand -%}{%- if ct >= 4.6 -%}{%- assign danger = cand -%}{%- break -%}{%- endif -%}{%- endfor -%}
       {%- assign promo = '#C8F5D8' -%}
       {%- for cand in promo_list -%}{%- assign ct = s.background | color_contrast: cand -%}{%- if ct >= 4.6 -%}{%- assign promo = cand -%}{%- break -%}{%- endif -%}{%- endfor -%}
+      {%- assign bri = s.background | color_brightness -%}
+      {%- if bri > 128 %}
+      --fx-hi: {{ s.background | color_lighten: 9 }};
+      --fx-lo: {{ s.background | color_darken: 9 }};
+      --fx-gold: {{ s.accent | color_lighten: 36 | color_mix: s.background, 40 }};
+      {%- else %}
+      --fx-hi: {{ s.background | color_lighten: 7 }};
+      --fx-lo: {{ s.background | color_darken: 4 }};
+      --fx-gold: {{ s.background | color_mix: s.accent, 78 }};
+      {%- endif %}
       --color-danger: {{ danger }};
       --color-promo: {{ promo }};
       background-color: var(--color-bg);

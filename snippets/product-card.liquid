@@ -6,7 +6,7 @@
 {%- endcomment -%}
 {%- assign loading = 'lazy' -%}
 {%- if eager %}{% assign loading = 'eager' %}{% endif -%}
-{%- assign card_sizes = sizes | default: '(min-width: 990px) 25vw, 50vw' -%}
+{%- assign card_sizes = sizes | default: '(min-width: 750px) 25vw, calc(50vw - 32px)' -%}
 {%- assign main_alt = product.featured_media.alt | default: product.title -%}
 <article class="product-card" data-product-card data-available="{{ product.available }}" data-price="{{ product.price }}" data-type="{{ product.type | escape }}">
   <a href="{{ product.url }}" class="product-card__media" tabindex="-1" aria-hidden="true">

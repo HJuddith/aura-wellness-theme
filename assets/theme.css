@@ -1050,3 +1050,48 @@ input.qty__input[type=number]::-webkit-inner-spin-button,input.qty__input[type=n
 @media(min-width:1200px) and (max-width:1259px){.site-header .nav{gap:.75rem}}
 /* ---- Pied de page mobile : 2 colonnes dès 320 px (marque et dernier bloc impair en pleine largeur), bas de page centré ---- */
 @media(max-width:749px){.footer__cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1rem}.footer__cols>.footer__brand{grid-column:1/-1}.footer__cols>.footer__col:last-child:nth-child(even){grid-column:1/-1}.footer__links a,.footer__contact address{overflow-wrap:anywhere}.footer__bottom{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.75rem}.footer__legal ul{justify-content:center;gap:0 1rem}.footer__legal li+li::before{display:none}.footer__legal a{min-height:2.25rem}.footer__bottom .payment-icons{justify-content:center}.footer__copyright{text-align:center}}
+
+/* Bande de réassurance sous le hero : plus fine */
+.trust{padding-block:.75rem}
+.trust .trust-badges{margin-block:.25rem}
+.trust .trust-item{gap:.3rem}
+
+/* Praticiens : nom plus petit sur les très petits écrans (320 px) */
+@media(max-width:359px){.practitioner h3{font-size:calc(1.0625rem*var(--heading-scale));overflow-wrap:anywhere}.practitioner .eyebrow{font-size:.6875rem;letter-spacing:.08em;overflow-wrap:anywhere}}
+
+/* Effet de fond « VIP » : dégradé doré doux sur les sections du main (réglage Mise en page > Effet de fond) */
+.fx-vip main>.shopify-section>[class*="color-scheme-"]{background-image:radial-gradient(ellipse 70% 90% at 92% 0%,color-mix(in srgb,var(--fx-gold) 75%,transparent),transparent 62%),radial-gradient(ellipse 60% 80% at 4% 100%,color-mix(in srgb,var(--fx-lo) 85%,transparent),transparent 65%),linear-gradient(168deg,var(--color-bg) 0%,var(--fx-hi) 48%,var(--fx-lo) 100%)}
+.fx-vip main>.shopify-section+.shopify-section>[class*="color-scheme-"]{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--fx-gold) 70%,transparent)}
+
+/* Bouton « Book now » : texte et icône plus clairs (nav mobile et tiroir) */
+.cta-book{color:color-mix(in srgb,var(--color-button-label) 55%,#fff)}
+.cta-book svg{color:inherit;stroke:currentColor}
+
+/* Tiroir de navigation mobile : plus de style */
+.mobile-menu{border-left:1px solid color-mix(in srgb,var(--color-accent) 32%,transparent);background-image:radial-gradient(ellipse 90% 45% at 100% 0%,color-mix(in srgb,var(--color-accent) 16%,transparent),transparent 70%),radial-gradient(ellipse 80% 40% at 0% 100%,color-mix(in srgb,var(--color-accent) 10%,transparent),transparent 70%);box-shadow:-24px 0 60px -20px rgba(20,14,8,.35)}
+.mobile-menu__head{position:relative;padding:.75rem var(--gutter) .75rem .5rem;border-bottom:0}
+.mobile-menu__head::after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--color-accent) 55%,transparent),transparent)}
+.mobile-menu__nav{padding:.75rem 0 1rem}
+.mobile-menu__nav>ul>li{border-bottom:1px solid color-mix(in srgb,var(--color-border) 70%,transparent)}
+.mobile-menu__nav>ul>li:last-child{border-bottom:0}
+.mobile-menu__nav>ul>li>a,.mobile-menu__nav>ul>li>details>summary{min-height:3rem;padding:.55rem .25rem;font-family:var(--font-display,var(--font-heading));font-size:1.2rem;line-height:1.2;letter-spacing:.01em;transition:color .2s,padding-left .25s var(--ease,ease)}
+.mobile-menu__nav>ul>li>a::after{content:"";flex:none;width:.6rem;height:.6rem;border-top:1.5px solid var(--color-accent);border-right:1.5px solid var(--color-accent);transform:rotate(45deg);opacity:.55;transition:transform .25s var(--ease,ease),opacity .2s}
+.mobile-menu__nav>ul>li>a:hover,.mobile-menu__nav>ul>li>a:active,.mobile-menu__nav>ul>li>details>summary:hover{color:var(--color-accent);padding-left:.6rem}
+.mobile-menu__nav>ul>li>a:hover::after{opacity:1;transform:translateX(4px) rotate(45deg)}
+.mobile-menu__nav>ul>li>a[aria-current="page"]{text-decoration:none;color:var(--color-accent);box-shadow:inset 3px 0 0 var(--color-accent);padding-left:.75rem;background:linear-gradient(90deg,color-mix(in srgb,var(--color-accent) 12%,transparent),transparent 75%)}
+.mobile-menu details[open]>summary{color:var(--color-accent)}
+.mobile-menu details[open]>summary svg{transform:rotate(180deg)}
+.mobile-menu details ul{padding:.25rem 0 .75rem 1rem;border-left:1px solid color-mix(in srgb,var(--color-accent) 35%,transparent);margin-left:.4rem}
+.mobile-menu details ul a{min-height:2.5rem;font-size:.9375rem;color:var(--color-muted)}
+.mobile-menu__footer{margin-top:auto;gap:.9rem;padding-top:1.25rem;border-top:0;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--color-accent) 8%,transparent));position:relative}
+.mobile-menu__footer::before{content:"";position:absolute;left:var(--gutter);right:var(--gutter);top:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--color-accent) 55%,transparent),transparent)}
+.mobile-menu__cta.cta-book{min-height:3rem;font-size:.875rem;letter-spacing:.08em;box-shadow:0 12px 28px -12px color-mix(in srgb,var(--color-button) 80%,transparent)}
+@keyframes mm-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+body.menu-open .mobile-menu__nav>ul>li{animation:mm-in .45s var(--ease,ease) both}
+body.menu-open .mobile-menu__nav>ul>li:nth-child(2){animation-delay:.05s}body.menu-open .mobile-menu__nav>ul>li:nth-child(3){animation-delay:.1s}body.menu-open .mobile-menu__nav>ul>li:nth-child(4){animation-delay:.15s}body.menu-open .mobile-menu__nav>ul>li:nth-child(5){animation-delay:.2s}body.menu-open .mobile-menu__nav>ul>li:nth-child(6){animation-delay:.25s}body.menu-open .mobile-menu__nav>ul>li:nth-child(n+7){animation-delay:.3s}
+@media(prefers-reduced-motion:reduce){body.menu-open .mobile-menu__nav>ul>li{animation:none}}
+.mobile-menu__cta.cta-book{justify-content:center}
+.mobile-menu__cta.cta-book{background:linear-gradient(135deg,color-mix(in srgb,var(--color-accent) 48%,#000),color-mix(in srgb,var(--color-accent) 28%,#000));border-color:color-mix(in srgb,var(--color-accent) 55%,#000);color:#EBDDC6}
+.mobile-menu__cta.cta-book span,.mobile-menu__cta.cta-book svg{color:#EBDDC6}
+.mobile-menu__cta.cta-book{min-height:2.75rem;font-size:.75rem;letter-spacing:.08em}
+.mobile-menu__cta.cta-book svg{width:15px;height:15px}
