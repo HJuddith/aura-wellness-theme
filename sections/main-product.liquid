@@ -41,6 +41,7 @@
       {%- if product.vendor != blank and section.settings.show_vendor %}<p class="eyebrow">{{ product.vendor }}</p>{% endif -%}
       <h1>{{ product.title }}</h1>
       <div data-price>{% render 'price', product: product, variant: current %}</div>
+      {%- if cart.taxes_included %}<p class="muted small product__tax-note">{{ 'products.tax_included' | t }}</p>{% endif -%}
 
       {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-product-form: '' -%}
         <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>

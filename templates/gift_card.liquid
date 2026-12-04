@@ -26,6 +26,9 @@
         });
       </script>
     {%- endif -%}
+    {%- if gift_card.pass_url -%}
+      <a class="gift-wallet" href="{{ gift_card.pass_url }}" style="display:block;margin:1rem auto"><img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="{{ 'gift_card.add_to_apple_wallet' | t }}" loading="lazy"></a>
+    {%- endif -%}
     <a class="btn" href="{{ shop.url }}">{{ 'gift_card.use' | t }}</a>
   </main>
 </body>

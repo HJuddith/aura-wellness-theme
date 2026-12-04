@@ -1109,3 +1109,14 @@ body.menu-open .mobile-menu__nav>ul>li:nth-child(2){animation-delay:.05s}body.me
 
 /* Menu mobile : texte en gras moyen (500) dans tous les presets */
 .mobile-menu .mobile-menu__nav a,.mobile-menu .mobile-menu__nav summary{font-weight:500}
+
+/* Menu mobile : tiroir plus opaque et texte plus contrasté (moins « fade ») */
+:root{--drawer-opacity:78%}
+.mobile-menu{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.mobile-menu .mobile-menu__nav a,.mobile-menu .mobile-menu__nav summary{color:var(--color-text);font-weight:600}
+.mobile-menu .mobile-menu__nav details ul a{color:var(--color-text);font-weight:500;opacity:.9}
+.mobile-menu .mobile-menu__nav>ul>li>a::after{opacity:.85}
+.mobile-menu .mobile-menu__nav a[aria-current="page"],.mobile-menu details[open]>summary{color:var(--color-accent)}
+
+/* Très grands écrans (≥ 1920px) : palier supplémentaire, desktop et mobile inchangés */
+@media(min-width:1920px){.page-width{max-width:max(var(--page-width),min(1800px,88vw))}}

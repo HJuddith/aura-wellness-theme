@@ -422,7 +422,7 @@
         },
         "fade_strength": {
           "label": "Gradient strength",
-          "info": "100 % = solid fade into the page colour. Lower it for a more transparent gradient over the photo."
+          "info": "100 % = solid fade into the page color. Lower it for a more transparent gradient over the photo."
         }
       }
     },

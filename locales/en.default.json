@@ -62,6 +62,7 @@
   "products": {
     "add_to_cart": "Add to cart",
     "sold_out": "Sold out",
+    "tax_included": "Tax included.",
     "sale": "Sale",
     "from": "From",
     "regular_price": "Regular price",
@@ -97,6 +98,7 @@
     "view_cart": "View cart",
     "subtotal": "Subtotal",
     "taxes_note": "Taxes and shipping calculated at checkout.",
+    "taxes_included_note": "Tax included. Shipping calculated at checkout.",
     "quantity": "Quantity",
     "decrease": "Decrease quantity",
     "increase": "Increase quantity",
@@ -227,7 +229,8 @@
     "title": "Your gift card",
     "use": "Shop now",
     "expires": "Expires on {{ date }}",
-    "message": "A message for you"
+    "message": "A message for you",
+    "add_to_apple_wallet": "Add to Apple Wallet"
   },
   "date_formats": {
     "date": "%m/%d/%Y"

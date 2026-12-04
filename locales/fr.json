@@ -62,6 +62,7 @@
   "products": {
     "add_to_cart": "Ajouter au panier",
     "sold_out": "Épuisé",
+    "tax_included": "Taxes incluses.",
     "sale": "Promo",
     "from": "À partir de",
     "regular_price": "Prix habituel",
@@ -97,6 +98,7 @@
     "view_cart": "Voir le panier",
     "subtotal": "Sous-total",
     "taxes_note": "Taxes et frais de livraison calculés à l'étape suivante.",
+    "taxes_included_note": "Taxes incluses. Frais de livraison calculés à l'étape suivante.",
     "quantity": "Quantité",
     "decrease": "Diminuer la quantité",
     "increase": "Augmenter la quantité",
@@ -227,7 +229,8 @@
     "title": "Votre carte cadeau",
     "use": "Utiliser ma carte",
     "expires": "Expire le {{ date }}",
-    "message": "Un message pour vous"
+    "message": "Un message pour vous",
+    "add_to_apple_wallet": "Ajouter à Apple Wallet"
   },
   "date_formats": {
     "date": "%d/%m/%Y"

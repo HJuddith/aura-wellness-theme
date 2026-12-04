@@ -31,7 +31,7 @@
           </div>
         {%- endif -%}
         <p class="cart-total"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></p>
-        <p class="muted small">{{ 'cart.taxes_note' | t }}</p>
+        <p class="muted small">{% if cart.taxes_included %}{{ 'cart.taxes_included_note' | t }}{% else %}{{ 'cart.taxes_note' | t }}{% endif %}</p>
         <button class="btn btn--block" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
         {% render 'trust-badges', kinds: 'secure,returns' %}
       </form>
